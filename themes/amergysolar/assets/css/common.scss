@@ -1,0 +1,115 @@
+html{
+  margin-top: 0 !important;
+}
+a{
+  text-decoration: none;
+}
+.fusion-footer-parallax {
+  position: relative;
+}
+
+.mt-30 {
+  margin-top: 30px;
+}
+.mt-40 {
+  margin-top: 40px;
+}
+.mb-20 {
+  margin-bottom: 20px;
+}
+.mb-30 {
+  margin-bottom: 30px;
+}
+
+.header {
+  margin: 20px auto;
+  position: absolute;
+  width: 100%;
+  z-index: 9999;
+  nav{
+    width: 100%;
+    a{
+      color: #fff;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+    .phone-header{
+      text-decoration: none;
+      margin-left: 30px;
+    }
+    .nav-link{
+      color: #fff;
+      padding: 5px 13px !important;
+      &:hover{
+        color: #f6bb20;
+      }
+    }
+    .dropdown-item{
+      color: #000;
+    }
+    .nav-item{
+      .dropdown-menu{
+        top: 99%;
+        transition-delay: 0s, 0s, 500ms;
+        border-top-width: 0;
+        border-right-width: 0;
+        border-bottom-width: 0;
+        border-left-width: 0;
+        padding: 1em 0;
+        background-color: rgb(255, 255, 255);
+        transition-duration: 500ms, 500ms, 0s;
+        transition-timing-function: cubic-bezier(0.400,0.000,0.200,1.000);
+        .dropdown-item{
+          &:active{
+            color: #fff;
+            background-color: #565da3;
+          }
+        }
+      }
+    }
+    .active{
+      .nav-link{
+        color: #f6bb20;
+      }
+    }
+  }
+}
+
+.header-fixed {
+  position: fixed;
+  background-color: #565da3;
+  box-shadow: #0000001e 0 1px 3px;
+  //padding: 20px 0;
+  margin: 0;
+}
+
+
+@media (max-width: 768px) {
+  .header {
+    position: relative;
+    nav{
+      .phone-header{
+        display: none;
+      }
+      .navbar-toggler{
+        border: 1px solid #fff;
+        &:focus{
+          outline: none;
+        }
+      }
+      .navbar-toggler-icon {
+        color: #fff;
+        background-image: url("../img/menu.svg");
+      }
+      .nav-item{
+        text-align: center;
+        padding: 5px 0 !important;
+      }
+    }
+
+  }
+  .header-fixed{
+    position: relative;
+  }
+
+}

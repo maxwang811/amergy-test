@@ -1,0 +1,30 @@
+import { Routes, Route } from 'react-router-dom';
+import Header from './layout/Header.jsx';
+import Footer from './layout/Footer.jsx';
+import FloatingActions from './components/FloatingActions.jsx';
+import Home from './pages/Home.jsx';
+import MeetTheTeam from './pages/MeetTheTeam.jsx';
+import ProjectsGallery from './pages/ProjectsGallery.jsx';
+import ContactUs from './pages/ContactUs.jsx';
+import News from './pages/News.jsx';
+import NewsPost from './pages/NewsPost.jsx';
+
+function App() {
+  return (
+    <>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/meet-the-team" element={<MeetTheTeam />} />
+        <Route path="/projects-gallery" element={<ProjectsGallery />} />
+        <Route path="/contact-us" element={<ContactUs />} />
+        <Route path="/news-list" element={<News />} />
+        <Route path="/news-list/:slug" element={<NewsPost />} />
+      </Routes>
+      <FloatingActions />
+      <Footer />
+    </>
+  );
+}
+
+export default App;

@@ -1,0 +1,137 @@
+.footer-section {
+  background-color: #575D9E;
+  color: #fff;
+  padding: 20px 0 30px 0;
+  font-size: 14px;
+  a {
+    color: #fff;
+    text-decoration: none;
+  }
+  .footer-menu {
+    border-bottom: 1px solid #fff;
+    padding: 20px 0;
+    width: 100%;
+    ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+      display: flex;
+      flex-wrap: wrap;
+      li {
+        a {
+          margin-right: 50px;
+        }
+      }
+    }
+  }
+  .footer-social {
+    width: 100%;
+    text-align: right;
+    a {
+      img {
+        width: 30px;
+        margin: 0 0 10px 25px;
+      }
+    }
+  }
+  .footer-info {
+    display: flex;
+    width: 100%;
+    .footer-info-left {
+      margin-top: 35px;
+      width: 85%;
+      .footer-item {
+        margin-bottom: 15px;
+        img {
+          width: 18px;
+          margin-right: 10px;
+          vertical-align: middle;
+        }
+        .dot {
+          margin: 0 15px;
+          font-weight: 100;
+        }
+      }
+      .footer-item-address {
+        img {
+          vertical-align: top;
+        }
+        .address-info {
+          display: inline-block;
+          span {
+            display: inline-block;
+            margin-bottom: 6px;
+          }
+        }
+      }
+    }
+    .footer-info-right {
+      width: 15%;
+      margin-top: 7%;
+      img {
+        max-width: 100%;
+      }
+    }
+  }
+  .footer-bottom {
+    width: 100%;
+    display: flex;
+    padding-top: 20px;
+    border-top: 1px solid #fff;
+    margin-top: 20px;
+    .copyright {
+      width: 60%;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-section {
+    padding: 10px;
+    .footer-menu {
+      padding: 10px 0;
+      ul {
+        li {
+          a {
+            margin-right: 20px;
+          }
+        }
+      }
+    }
+    .footer-social {
+      text-align: center;
+    }
+    .footer-info {
+      display: block;
+      .footer-info-left {
+        margin-top: 5px;
+        width: 100%;
+        .footer-item {
+          .dot {
+            display: none;
+          }
+        }
+        .footer-item-address {
+          .address-info {
+            width: 90%;
+          }
+        }
+      }
+      .footer-info-right {
+        width: 100%;
+        text-align: center;
+      }
+    }
+    .footer-bottom {
+      display: block;
+      .copyright {
+        width: 100%;
+        text-align: center;
+        line-height: 24px;
+      }
+      .footer-social {
+        margin-top: 5px;
+      }
+    }
+  }
+}

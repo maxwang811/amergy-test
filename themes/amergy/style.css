@@ -1,0 +1,6129 @@
+/*
+
+
+
+
+
+
+
+Theme Name: Twenty Eleven
+
+
+
+
+
+
+
+Theme URI: http://wordpress.org/extend/themes/twentyeleven
+
+
+
+
+
+
+
+Author: the WordPress team
+
+
+
+
+
+
+
+Author URI: http://wordpress.org/
+
+
+
+
+
+
+
+Description: The 2011 theme for WordPress is sophisticated, lightweight, and adaptable. Make it yours with a custom menu, header image, and background -- then go further with available theme options for light or dark color scheme, custom link colors, and three layout choices. Twenty Eleven comes equipped with a Showcase page template that transforms your front page into a showcase to show off your best content, widget support galore (sidebar, three footer areas, and a Showcase page widget area), and a custom "Ephemera" widget to display your Aside, Link, Quote, or Status posts. Included are styles for print and for the admin editor, support for featured images (as custom header images on posts and pages and as large images on featured "sticky" posts), and special styles for six different post formats.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Version: 1.5
+
+
+
+
+
+
+
+License: GNU General Public License v2 or later
+
+
+
+
+
+
+
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+
+
+
+
+
+
+
+Tags: dark, light, white, black, gray, one-column, two-columns, left-sidebar, right-sidebar, fixed-width, flexible-width, custom-background, custom-colors, custom-header, custom-menu, editor-style, featured-image-header, featured-images, flexible-header, full-width-template, microformats, post-formats, rtl-language-support, sticky-post, theme-options, translation-ready
+
+
+
+
+
+
+
+Text Domain: twentyeleven
+
+
+
+
+
+
+
+*/
+
+
+
+
+
+
+
+/* =Reset default browser CSS. Based on work by Eric Meyer: http://meyerweb.com/eric/tools/css/reset/index.html
+
+
+
+
+
+
+
+-------------------------------------------------------------- */
+
+
+
+
+
+
+
+body {
+	margin: 0;
+	padding: 0;
+	font-family: Arial, Helvetica, sans-serif;
+	border-top: solid 5px #555aa4;
+	border-bottom: solid 13px #555aa4;
+}
+@font-face {
+	font-family: 'museon';
+	src: url('fonts/museo.eot');
+	src: url('fonts/museo.eot?#iefix') format('embedded-opentype'), url('fonts/museo.svg#museo') format('svg'), url('fonts/museo.woff') format('woff'), url('fonts/museo.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+}
+@font-face {
+	font-family: 'calibrib';
+	src: url('fonts/381347657-calibrib.eot');
+	src: url('fonts/381347657-calibrib.eot?#iefix') format('embedded-opentype'), url('fonts/381347657-calibrib.svg#Calibri') format('svg'), url('fonts/381347657-calibrib.woff') format('woff'), url('fonts/381347657-calibrib.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+}
+@font-face {
+	font-family: "calibriregular";
+	src: url('fonts/685363770-calibriregular.eot');
+	src: url('fonts/685363770-calibriregular.eot?#iefix') format('embedded-opentype'), url('fonts/685363770-calibriregular.svg#Calibri') format('svg'), url('fonts/685363770-calibriregular.woff') format('woff'), url('fonts/685363770-calibriregular.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+}
+@font-face {
+	font-family: 'MyriadProSemibold_1';
+	src: url('fonts/MyriadProSemibold_1.eot');
+	src: url('fonts/MyriadProSemibold_1.eot') format('embedded-opentype'), url('fonts/MyriadProSemibold_1.woff2') format('woff2'), url('fonts/MyriadProSemibold_1.woff') format('woff'), url('fonts/MyriadProSemibold_1.ttf') format('truetype'), url('fonts/MyriadProSemibold_1.svg#MyriadProSemibold_1') format('svg');
+}
+img {
+	border: none;
+}
+p, h1, h2, h3, h4 {
+	margin: 0;
+	padding: 0;
+}
+.group:before, .group:after {
+	content: "";
+	display: table;
+}
+.group:after {
+	clear: both;
+}
+.group {
+}
+a {
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+#wrapper {
+	width: 100%;
+	float: left;
+}
+#header {
+	width: 100%;
+	min-height: 126px;
+	float: left;
+}
+.header {
+	width: 1140px;
+	margin: auto;
+}
+.logo {
+	width: 239px;
+	height: 86px;
+	float: left;
+	margin-top: 15px;
+}
+.top-right {
+	float: right;
+	padding-top: 35px;
+	width: 360px;
+}
+.contact_link {
+  background-color: #343974;
+  border: 2px solid #fff;
+  border-radius: 14px;
+  color: #fff;
+  float: left;
+  font-family: "museon";
+  font-size: 17px;
+  margin: 32px 0 0;
+  padding: 7px 10px;
+  text-decoration: none;
+  width: auto;
+}
+
+.contact_link a {
+	font-family: "museon";
+	font-size: 17px;
+	color: #343974;
+	text-decoration: none;
+}
+.contact_link:hover a{
+  background-color: #fff;
+  border: 2px solid #343974;
+  text-decoration: none;
+  color: #fff;
+}
+.email-top {
+	float: left;
+	font-family: "museon";
+	font-size: 17px;
+	color: #343974;
+	padding-left: 24px;
+	background-image: url(images/email.png);
+	background-repeat: no-repeat;
+	background-position: left 9px;
+}
+.email-top a {
+	color: #343974;
+}
+.email-top a:hover {
+	color: #d69b06;
+}
+.follow {
+	float: right;
+}
+.follow span {
+	font-family: 'museon';
+	font-size: 17px;
+	color: #343974;
+	float: left;
+	margin-right: 12px;
+}
+.follow a {
+	width: 25px;
+	height: 25px;
+	float: left;
+	margin-right: 5px;
+}
+.call_us {
+	background-image: url("images/icn-call.png");
+	background-position: 1px 2px;
+	background-repeat: no-repeat;
+	color: #faba12;
+	float: right;
+	font-family: "museon";
+	font-size: 27px;
+	height: 34px;
+	margin-top: 8px;
+	padding: 0 0 0 28px;
+	text-align: left;
+	width: 200px;
+}
+/*.call_us span {
+
+
+
+	color: #d69c0a;
+
+
+
+}
+
+
+
+.call_us span a {
+
+
+
+	color: #d69c0a;
+
+
+
+}*/
+
+
+
+#nav-home {
+	width: 100%;
+	float: left;
+	height: 54px;
+	background-image: url(images/nav-bg.jpg);
+}
+.nav-home {
+	width: 1056px;
+	margin: auto;
+	height: 54px;
+	font-family: 'museon';
+	font-size: 15px;
+	font-weight: bold;
+}
+.nav-home ul {
+	list-style-type: none;
+	margin: 0;
+	padding: 0;
+}
+.nav-home ul li {
+	float: left;
+	background-image: url(images/li-bg.png);
+	background-repeat: no-repeat;
+	background-position: right 10px;
+	padding: 0 18px;
+}
+.nav-home ul li a {
+	color: #fff;
+	float: left;
+	height: 47px;
+	line-height: 55px;
+	padding: 0 14px;
+	text-transform: capitalize;
+}
+.nav-home ul li a:hover, .nav-home ul li.current-menu-item > a {
+	background-image: url(images/li-hover.jpg);
+	background-repeat: repeat-x;
+	background-color: #f9b911;
+	text-decoration: none;
+	border-radius: 0 0 7px 7px;
+}
+.nav-home ul li:last-child {
+	background-image: none;
+}
+#banner {
+	width: 100%;
+	float: left;
+	height: auto;
+}
+#banner img {
+	width: 100%;
+	float: left;
+	height: auto;
+}
+#sideSlideToggle {
+	display: none;
+}
+#column-2 {
+	width: 100%;
+	min-height: 400px;
+	float: left;
+	/*background-image:url(images/column-2-bg.jpg);*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	background-repeat: repeat-x;
+	background-position: bottom left;
+	background-color: #f0f0f0;
+}
+.column-2 {
+	width: 1000px;
+	margin: auto;
+}
+.solar {
+	width: 642px;
+	float: left;
+	margin-top: 45px;
+}
+.solar-left {
+	width: 180px;
+	float: left;
+}
+.solar-right {
+	width: 456px;
+	float: left;
+}
+.arr-ow {
+	float: right;
+	margin-right: 15px;
+	margin-top: 23px;
+}
+.men {
+	float: left;
+	margin-top: 18px;
+}
+.solar-right h1 {
+	font-family: "museon";
+	font-size: 31px;
+	float: left;
+	width: 100%;
+	color: #555555;
+	font-weight: normal;
+}
+.solar-right p {
+	font-size: 14px;
+	color: #494848;
+	line-height: 24px;
+	margin-top: 15px;
+	float: left;
+}
+.solar-right p span {
+	font-weight: bold;
+}
+.solar-right ul {
+	list-style-type: none;
+	float: left;
+	padding: 0;
+	margin-top: 20px;
+}
+.solar-right ul li {
+	font-size: 15px;
+	font-family: 'MyriadProSemibold_1';
+	color: #3a3e75;
+	padding-left: 30px;
+	float: left;
+	background-image: url(images/check.png);
+	background-repeat: no-repeat;
+	background-position: left center;
+	margin-bottom: 21px;
+	clear: both;
+}
+.free-quote {
+	width: 285px;
+	float: right;
+	margin-top: 45px;
+}
+.free-quote h1 {
+	font-family: "museon";
+	font-size: 25px;
+	float: left;
+	width: 100%;
+	color: #555555;
+	font-weight: bold;
+}
+.wpcf7-text {
+	width: 100%;
+	float: left;
+	height: 40px;
+	border: solid 1px #d5d2d2;
+	border-radius: 4px;
+	-webkit-appearance: none;
+	font-size: 13px;
+	color: #000;
+	text-indent: 8px;
+	margin-bottom: 11px;
+	float: none;
+	box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+}
+.wpcf7-textarea {
+	width: 100%;
+	float: left;
+	height: 80px;
+	border: solid 1px #d5d2d2;
+	border-radius: 4px;
+	-webkit-appearance: none;
+	font-size: 13px;
+	color: #000;
+	text-indent: 8px;
+	margin-bottom: 11px;
+	float: none;
+	box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+}
+.wpcf7-submit {
+	width: 100%;
+	float: left;
+	height: 40px;
+	border: solid 1px #d5d2d2;
+	border-radius: 4px;
+	-webkit-appearance: none;
+	cursor: pointer;
+	font-family: "museon";
+	font-size: 21px;
+	color: #fff;
+	text-indent: 8px;
+	margin-bottom: 0px;
+	float: none;
+	box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	background: #f0aa16 none repeat scroll 0 0;
+}
+.wpcf7-submit:hover {
+	background-color: #434c98;
+	text-decoration: none;
+}
+.name {
+	float: left;
+	margin-right: 1%;
+	width: 49%;
+}
+.phone {
+	float: left;
+	width: 50%;
+}
+.address {
+	float: left;
+	margin-right: 1%;
+	width: 49%;
+}
+.page-id-669 .address {
+	float: left;
+	margin-right: 0%;
+	width: 50%;
+}
+.page-id-669 .email {
+	float: left;
+	margin-right: 1%;
+	width: 49%;
+}
+.bill {
+	float: left;
+	width: 50%;
+}
+.home .phone {
+	float: left;
+	width: 100%;
+}
+.home .address {
+	float: left;
+	margin-right: 0%;
+	width: 100%;
+}
+.single .phone {
+	float: left;
+	width: 100%;
+}
+.single .address {
+	float: left;
+	margin-right: 0%;
+	width: 100%;
+}
+.page-template-blog-page-php .phone {
+	float: left;
+	width: 100%;
+}
+.page-template-blog-page-php .address {
+	float: left;
+	margin-right: 0%;
+	width: 100%;
+}
+#wpcf7-f591-p590-o1 {
+	float: left;
+	margin: 14px 0 0;
+	width: 100%;
+}
+.free-quote input[type="text"], .free-quote input[type="email"], .free-quote input[type="tel"] {
+	width: 100%;
+	float: left;
+	height: 40px;
+	border: solid 1px #d5d2d2;
+	border-radius: 4px;
+	-webkit-appearance: none;
+	font-size: 13px;
+	color: #000;
+	text-indent: 8px;
+	margin-bottom: 11px;
+	float: none;
+	box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+}
+.free-quote div.wpcf7 {
+	width: 100%;
+	float: left;
+	margin-top: 15px;
+}
+.free-quote input[type="submit"] {
+	background: #f0aa16;
+	border: solid 1px #f0aa16;
+	height: 45px;
+	text-transform: uppercase;
+	cursor: pointer;
+	border: none;
+	border-radius: 4px;
+	color: #FFF;
+	font-family: 'museon';
+	font-size: 21px;
+	width: 100%;
+	-webkit-appearance: none;
+	box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+}
+.free-quote input[type="submit"]:hover {
+	background-color: #434c98;
+	text-decoration: none;
+}
+.free-quote span.wpcf7-not-valid-tip {
+	background: none repeat scroll 0 0 #fff;
+	border: 1px solid #ff0000;
+	font-size: 10pt;
+	left: 3%;
+	padding: 2px;
+	position: absolute;
+	top: -7%;
+	width: 263px;
+	z-index: 100;
+}
+.free-quote div.wpcf7-validation-errors {
+	border: 1px solid #f0aa16;
+	font-size: 12px;
+	margin-top: 0;
+}
+.free-quote div.wpcf7-mail-sent-ng {
+	border: 2px solid #ff0000;
+	font-size: 12px;
+	margin-top: 0;
+}
+#column-3 {
+	width: 100%;
+	float: left;
+	min-height: 450px;
+	background-image: url(images/solar-bg.jpg);
+	background-repeat: no-repeat;
+	background-size: cover;
+	position: relative;
+}
+.column-3 {
+	width: 1000px;
+	margin: auto;
+	margin-top: 45px;
+}
+.column-3 h1 {
+	font-family: "museon";
+	font-size: 31px;
+	float: left;
+	width: 100%;
+	color: #000;
+	text-transform: uppercase;
+	font-weight: normal;
+	text-align: center;
+	margin-bottom: 25px;
+}
+.column-3 h2 {
+	font-family: "museon";
+	font-size: 28px;
+	float: left;
+	width: 100%;
+	color: #000;
+	text-transform: uppercase;
+	font-weight: normal;
+	text-align: center;
+	margin-bottom: 25px;
+}
+.pannels {
+	width: 770px;
+	min-height: 294px;
+	margin: auto;
+	background-image: url(images/cal-bg.png);
+	background-repeat: repeat-x;
+	clear: both;
+	border-radius: 10px;
+	box-shadow: 0 3px 5px 1px #595959;
+}
+.pannels h2 {
+	width: 734px;
+	height: 38px;
+	background-image: url(images/cal-h1.png);
+	background-repeat: no-repeat;
+	margin: auto;
+	color: #fff;
+	font-family: 'museon';
+	font-size: 19px;
+	text-align: center;
+	line-height: 25px;
+	font-weight: normal;
+	margin-top: -6px;
+	float: none;
+	text-decoration: none;
+}
+.pannels h4 {
+	float: left;
+	width: 100%;
+	text-align: center;
+	font-family: "museon";
+	font-size: 14px;
+	color: #555555;
+	margin-top: 20px;
+	font-weight: normal;
+}
+.pannels h4 span {
+	color: #f00;
+}
+.calculation {
+	margin: auto;
+	margin-top: 20px;
+	width: 66%;
+	font-family: 'museon';
+}
+.value-1, #forfive, #forten, #fortwenty {
+	float: left;
+	margin-right: 1%;
+	width: 49%;
+	margin-bottom: 20px;
+}
+.value-1 span, #forfive span, #forten span, #fortwenty span {
+	color: #555555;
+	line-height: 16px;
+	float: left;
+	font-size: 15px;
+	margin-bottom: 5px;
+	width: 100%;
+	font-family: "museon";
+}
+.calculation input[type="text"], .lstdiv {
+	background: none repeat scroll 0 0 rgba(0, 0, 0, 0);
+	border: 2px solid #c1e1f0;
+	color: #666;
+	float: left;
+	font-family: "museon";
+	font-size: 23px;
+	font-weight: bold;
+	height: 35px;
+	margin: 0;
+	padding: 0;
+	text-indent: 8px;
+	width: 100%;
+	box-sizing: border-box;
+	-webkit-appearance: none;
+}
+.monthly {
+	width: 157px;
+	float: left;
+	height: 115px;
+	font-size: 23px;
+	color: #4b4b4b;
+}
+.monthly span {
+	color: #5860b0;
+	float: left;
+	font-size: 29px;
+	margin-top: 13px;
+	width: 100%;
+}
+.yearly {
+	width: 157px;
+	display: inline-block;
+	height: 115px;
+	font-size: 23px;
+	color: #4b4b4b;
+}
+.yearly span {
+	color: #5860b0;
+	float: left;
+	font-size: 29px;
+	margin-top: 13px;
+	width: 100%;
+}
+.or {
+	width: 38px;
+	height: 89px;
+	background-image: url(images/or.png);
+	background-repeat: no-repeat;
+	float: left;
+}
+#column-4 {
+	width: 100%;
+	float: left;
+	padding: 10px 0 50px 0;
+	background: #FFF;
+}
+.column-4 {
+	width: 1005px;
+	margin: auto;
+}
+.column-4 h1 {
+	font-family: "museon";
+	font-size: 31px;
+	float: left;
+	width: 100%;
+	color: #555555;
+	font-weight: normal;
+	text-align: center;
+	margin-bottom: 5px;
+}
+.column-4 h2 {
+	color: #424141;
+	float: left;
+	font-size: 15px;
+	font-weight: normal;
+	text-align: center;
+	width: 100%;
+}
+.box {
+	width: 332px;
+	float: left;
+	text-align: center;
+	min-height: 360px;
+	border-right: solid 2px #d2d2d2;
+	margin-top: 55px;
+}
+.box-pic {
+	margin-top: 27px;
+	width: 100%;
+	float: left;
+	text-align: center;
+	min-height: 91px;
+}
+.box h3 {
+	width: 100%;
+	float: left;
+	text-align: center;
+	font-family: 'museon';
+	font-size: 21px;
+	font-weight: normal;
+	color: #555aa4;
+	margin-top: 35px;
+}
+.box h4 {
+	color: #555aa4;
+	font-size: 18px;
+	font-family: "museon";
+	width: 100%;
+	text-align: center;
+	font-weight: normal;
+	float: left;
+}
+.box p {
+	text-align: center;
+	color: #494848;
+	font-size: 15px;
+	float: left;
+	padding: 0 40px;
+	margin-top: 20px;
+}
+.box a {
+	display: inline-block;
+	height: 32px;
+	color: #FFF;
+	font-family: 'museon';
+	text-align: center;
+	background: #f0aa16;
+	font-size: 14px;
+	padding: 0 18px;
+	line-height: 32px;
+	margin-top: 20px;
+	border-radius: 3px;
+}
+.box a:hover {
+	background: #555555;
+	text-decoration: none;
+}
+.boxclass3 {
+	border: none;
+}
+#column-5 {
+	width: 100%;
+	float: left;
+	padding: 30px 0 30px 0;
+	background-image: url(images/solar-bg.jpg);
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+.column-5 {
+	width: 1005px;
+	margin: auto;
+}
+.column-5 h1 {
+	font-family: "museon";
+	font-size: 36px;
+	float: left;
+	width: 100%;
+	color: #000;
+	font-weight: normal;
+	text-align: center;
+	margin-bottom: 5px;
+}
+.column-5 h2 {
+	color: #000;
+	float: left;
+	font-size: 15px;
+	font-weight: normal;
+	text-align: center;
+	width: 100%;
+}
+.achived {
+	width: 333px;
+	float: left;
+	margin-top: 60px;
+	text-align: center;
+}
+.achived h3 {
+	font-family: 'museon';
+	font-weight: normal;
+	text-transform: uppercase;
+	font-size: 21px;
+	color: #000000;
+	width: 100%;
+	float: left;
+	text-align: center;
+	margin-top: 25px;
+}
+#testimonials {
+	background-image: url("images/solar-bg.jpg");
+	background-position: 0 0;
+	background-size: cover;
+	width: 100%;
+	float: left;
+	padding: 45px 0 20px 0;/*background:#e8e8e8;*/
+}
+.testimonials {
+	width: 1000px;
+	margin: auto;
+}
+.testi {
+	width: 344px;
+	float: left;
+}
+.testimonial-right {
+	width: 656px;
+	float: right;
+}
+.testimonial-right h1 {
+	color: #292b2d;
+	font-size: 31px;
+	font-family: "museon";
+	font-weight: normal;
+	margin-bottom: 30px;
+}
+.test_monial {
+	float: left;
+	width: 100%;
+}
+.testi-image {
+	width: 59px;
+	height: 59px;
+	float: left;
+	display: none;
+}
+.testi-right {
+	float: left;
+	width: 585px;
+}
+.testi-right h3 {
+	font-family: 'museon';
+	font-size: 18px;
+	font-weight: normal;
+	width: 100%;
+	float: left;
+	color: #414040;
+}
+.testi-right p {
+	float: left;
+	font-size: 16px;
+	line-height: 26px;
+	margin-top: 8px;
+	width: 100%;
+	color: #494848;
+}
+.testi-right a {
+	color: #f0aa16;
+	float: left;
+	font-size: 13px;
+	font-weight: bold;
+}
+.testimonial_main {
+	float: left;
+	width: 100%;
+	margin-bottom: 55px;
+}
+#social_media {
+	width: 100%;
+	float: left;
+	min-height: 170px;
+	background-image: url(images/social-bg.jpg);
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+.social_media {
+	width: 830px;
+	margin: auto;
+	text-align: center;
+}
+.social_media > a {
+	display: inline-block;
+	margin-right: 10px;
+	margin-top: 10px;
+}
+.l-left {
+	width: 256px;
+	float: left;
+	margin-top: 50px;
+}
+.l-right {
+	width: 229px;
+	float: right;
+	margin-top: 50px;
+}
+.l-left img, .l-right img {
+	width: 100%;
+	float: left;
+}
+.social-media-icons {
+	display: inline-block;
+	margin: 65px auto auto;
+	width: 320px;
+}
+.social-media-icons a img {
+	margin-right: 10px;
+	width: 50px;
+}
+.social-media-icons a:last-child img {
+	margin-right: 0;
+}
+.social_media h1 {
+	font-family: "museon";
+	font-size: 28px;
+	float: left;
+	width: 100%;
+	color: #FFF;
+	font-weight: normal;
+	text-align: center;
+	margin-top: 45px;
+}
+#footer {
+	width: 100%;
+	float: left;
+	padding: 28px 0;
+	background: #FFF;
+	font-size: 12px;
+	color: #252424;
+	text-align: center;
+}
+#footer a {
+	color: #252424;
+}
+output {
+	display: block;
+	font-size: 30px;
+	font-weight: bold;
+	text-align: center;
+	margin: 30px 0;
+	width: 100%;
+}
+.featured {
+	float: left;
+	height: 250px;
+	text-align: center;
+	width: 100%;
+}
+.page-template-default .featured {
+	background-color: #6fa4da;
+}
+.page-id-4 .featured {
+	background-color: #5797e6;
+}
+.page-id-6 .featured {
+	background-color: #a3c3f6;
+}
+.page-id-10 .featured {
+	background-color: #3b83d7;
+}
+.page-id-178 .featured {
+	background-color: #529aca;
+}
+.page-id-181 .featured {
+	background-color: #6690ae;
+}
+.page-id-184 .featured {
+	background-color: #bdd3ea;
+}
+.page-id-186 .featured {
+	background-color: #161c40;
+}
+.page-id-188 .featured {
+	background-color: #3b3653;
+}
+.page-id-253 .featured {
+	background-color: #cdd2d6;
+}
+.page-id-12 .featured {
+	background-color: #14336c;
+}
+.page-id-101 .featured {
+	background-color: #1d3e5f;
+}
+.page-id-107 .featured {
+	background-color: #f1f1f1;
+}
+.page-id-109 .featured {
+	background-color: #6fa4da;
+}
+.page-id-464 .featured {
+	background-color: #6fa4da;
+}
+.page-id-467 .featured {
+	background-color: #6fa4da;
+}
+.page-id-53 .featured {
+	background-color: #c5c7d0;
+}
+.page-id-605 .featured {
+	background-color: #c5c7d0;
+}
+.page-id-315 .featured {
+	background-color: #3b83d7;
+}
+.blogpost {
+	border-bottom: 1px dotted #ccc;
+	float: left;
+	margin-bottom: 20px;
+	padding-bottom: 24px;
+}
+.blogexc {
+	float: left;
+	margin: 3% 0 0;
+	width: 100%;
+}
+.featured img {
+	float: none;
+	width: 1100px;
+	height: 250px;
+}
+#main-conetent {
+	width: 100%;
+	float: left;
+	background: #f0f0f0;
+}
+.single #main-conetent {
+	background: #fff;
+}
+.page-id-4 #main-conetent {
+	background: #fff;
+}
+.page-id-6 #main-conetent {
+	background: #fff;
+}
+.page-id-10 #main-conetent {
+	background: #fff;
+}
+.page-id-12 #main-conetent {
+	background: #fff;
+}
+.page-id-53 #main-conetent {
+	background: #fff;
+}
+.page-id-101 #main-conetent {
+	background: #fff;
+}
+.page-id-107 #main-conetent {
+	background: #fff;
+}
+.page-id-109 #main-conetent {
+	background: #fff;
+}
+.page-id-178 #main-conetent {
+	background: #fff;
+}
+.page-id-181 #main-conetent {
+	background: #fff;
+}
+.page-id-184 #main-conetent {
+	background: #fff;
+}
+.page-id-186 #main-conetent {
+	background: #fff;
+}
+.page-id-188 #main-conetent {
+	background: #fff;
+}
+.page-id-253 #main-conetent {
+	background: #fff;
+}
+.page-id-605 #main-conetent {
+	background: #fff;
+}
+.page-id-315 #main-conetent {
+	background: #fff;
+}
+.page-id-315 .main-conetent {
+	width: 1100px;
+}
+.single-post .main-conetent {
+	width: 1100px;
+}
+.main-conetent {
+	width: 1000px;
+	margin: auto;
+	padding: 0px 0 15px 0;
+}
+#main-conetent .cashback {
+	width: 1000px;
+	text-align: right;
+	height: auto;
+	margin: 0px auto;
+	padding: 0px 0px 0px 0px;
+}
+.home .main-conetent {
+	padding: 0px 0 15px 0;
+}
+.home #primary {
+	width: 100%;
+	background-color: #fff;
+}
+.single-post #primary {
+	width: 68%;
+	padding-right: 2%;
+}
+.page-template-blog-page #primary {
+	width: 68%;
+}
+#primary #contact {
+	width: 100%;
+	float: left;
+	margin: 0% 0% 0% 0%;
+	padding: 0% 0% 0% 0%;
+	color: #666;
+	font-family: "calibriregular";
+	font-size: 19px;
+	line-height: 25px;
+}
+#primary #contact #left {
+	width: 48%;
+	float: left;
+	margin: 0% 0% 0% 0%;
+	padding: 0% 2% 0% 0%;
+}
+#primary #contact #left ul {
+	width: 100%;
+	float: left;
+	margin: 0% 0% 0% 0%;
+	padding: 0% 0% 0% 0%;
+	list-style-type: none;
+}
+#primary #contact #left ul li {
+	background-image: url("images/check.png");
+	background-position: left center;
+	background-repeat: no-repeat;
+	color: #3a3e75;
+	float: left;
+	font-family: "MyriadProSemibold_1";
+	font-size: 15px;
+	margin-bottom: 15px;
+	padding-left: 30px;
+	width: 100%;
+}
+#primary #contact #left ul li span {
+	font-size: 20px;
+}
+#primary #contact #right {
+	width: 46%;
+	float: left;
+	margin: 0% 0% 0% 0%;
+	padding: 0% 2% 0% 2%;
+}
+#primary #new_jersey {
+	width: 100%;
+	float: left;
+	margin: 0% 0% 0% 0%;
+	padding: 0% 0% 0% 0%;
+	font-family: "calibriregular";
+	color: #666;
+	font-size: 19px;
+	line-height: 25px;
+}
+#primary #new_jersey #left {
+	width: 48%;
+	float: left;
+	margin: 0% 0% 0% 0%;
+	padding: 0% 2% 0% 0%;
+	font-family: "calibriregular";
+	color: #666;
+	font-size: 19px;
+	line-height: 25px;
+}
+#primary #new_jersey #right {
+	width: 46%;
+	float: left;
+	margin: 0% 0% 0% 0%;
+	padding: 0% 2% 0% 2%;
+	font-family: "calibriregular";
+	color: #666;
+	font-size: 19px;
+	line-height: 25px;
+}
+#primary {
+	width: 100%;
+	float: left;
+}
+#primary h2 table tr td img {
+	width: auto;
+	float: left;
+	height: auto;
+	margin-right: 14px;
+}
+#new_content {
+	padding: 2% 0% 4% 0%;
+	margin: 0% 0% 3% 0%;
+	width: 100%;
+	float: left;
+	border-bottom: dotted 1px #ccc;
+}
+#new_content #full {
+	padding: 0% 0% 0% 0%;
+	width: 100%;
+	float: left;
+	text-align: left;
+}
+#new_content #full h2 {
+	padding: 0% 0% 2% 0%;
+}
+#new_content #left {
+	padding: 0% 4% 0% 0%;
+	width: 46%;
+	float: left;
+	text-align: left;
+}
+#new_content #left #cform7 {
+  background-color: #eee;
+  border-radius: 14px;
+  float: left;
+  padding: 4%;
+  width: 92%;
+  border: dashed 2px #ccc;
+}
+
+
+
+#new_content #left #mar_bot {
+	float: left;
+	margin-bottom: 6%;
+	padding-bottom: 4%;
+	border-bottom: 2px dotted #ccc;
+	font-family: "museon";
+	color: #666;
+	font-size: 19px;
+	line-height: 25px;
+}
+#new_content #left h2 img {
+	float: left;
+	height: auto;
+	margin: 0 20px 0 0;
+	padding: 0;
+	width: auto;
+}
+#new_content #right {
+	padding: 0% 0% 0% 0%;
+	width: 50%;
+	float: left;
+	text-align: left;
+}
+#new_content #right #mar_bot {
+	float: left;
+	margin-bottom: 6%;
+	padding-bottom: 4%;
+	border-bottom: 2px dotted #ccc;
+	font-family: "museon";
+	color: #666;
+	font-size: 19px;
+	line-height: 25px;
+}
+#new_content #left img {
+	float: left;
+	margin-right: 14px;
+}
+#new_content #right img {
+	float: right;
+	margin-right: 14px;
+}
+#new_content #right h2 img {
+	float: left;
+	height: auto;
+	margin: 0 20px 0 0;
+	padding: 0;
+	width: auto;
+}
+.single-post #primary h1 {
+	font-size: 38px;
+	margin-bottom: 22px;
+}
+#primary h1 {
+	color: #595c99;
+	float: left;
+	font-family: "museon";
+	font-size: 42px;
+	font-weight: normal;
+	width: 100%;
+	border-bottom: solid 0px;
+	margin: 20px 0px;
+}
+
+.refe{
+	width: 100%;
+	float: left;
+}
+.refe p{
+    font-family: "museon"  !important;
+    font-size: 14px  !important;
+	font-weight: normal  !important;
+	color: #666 !important;
+	text-decoration: none  !important;
+}
+.refe p span{
+	color: #f00000 !important;
+}
+
+
+.single-post #primary h2 {
+	padding: 1% 0% 2% 0%;
+}
+.page-id-10 #primary h2 {
+	padding: 2% 0% 2% 0%;
+}
+.page-id-53 #primary h2 {
+	padding: 2% 0% 2% 0%;
+	color: #595c99;
+	font-family: "museon";
+	font-size: 46px;
+}
+.page-id-253 #primary h2 {
+	padding: 2% 0% 2% 0%;
+}
+.page-id-464 #primary h2 {
+	padding: 2% 0% 2% 0%;
+}
+.page-id-467 #primary h2 {
+	padding: 2% 0% 2% 0%;
+}
+#primary h2 {
+	border-bottom: 0px dotted #595c99;
+	color: #666;
+	float: left;
+	font-family: "museon";
+	font-size: 28px;
+	font-weight: normal;
+	margin: 0 0 0px;
+	padding: 0% 0% 2% 0%;
+	width: 100%;
+	line-height: 40px;
+}
+#primary h2 a {
+	color: #595c99;
+	font-family: "museon";
+	font-size: 24px;
+}
+.page-id-10 #primary p {
+	background-color: #f4f3f3;
+	border-radius: 14px;
+	color: #666;
+	float: left;
+	font-family: "museon";
+	font-size: 19px;
+	line-height: 25px;
+	margin: 0 0 10px;
+	padding: 2%;
+	width: 94%;
+}
+#feature_list #primary p {
+	font-size: 14px;
+	line-height: 20px;
+	font-family: "calibriregular";
+	color: #666;
+	font-weight: normal !important;
+}
+#primary p {
+	float: left;
+	margin: 0px 0 10px 0;
+	width: 100%;
+	font-size: 18px;
+	line-height: 25px;
+	font-family: "museon";
+	color: #666;
+}
+#primary ul {
+	float: left;
+	list-style-type: none;
+	margin-top: 5px;
+	padding: 0;
+}
+#primary ul li {
+	background-image: url("images/check.png");
+	background-position: left center;
+	background-repeat: no-repeat;
+	color: #3a3e75;
+	float: left;
+	font-family: "MyriadProSemibold_1";
+	font-size: 15px;
+	margin-bottom: 15px;
+	padding-left: 30px;
+	width: 100%;
+}
+
+
+.sd-content{
+	margin: 0px 0px 0px 0px;
+	padding: 0px 0px 0px 0px;
+	float: left;
+	width: 100%;
+}
+.sd-content ul{
+	margin: 0px 0px 0px 0px;
+	padding: 0px 0px 0px 0px;
+	float: left;
+	width: 100%;
+	list-style: none;
+}
+.sd-content ul li{
+	margin: 0px 0px 0px 0px !important;
+	padding: 0px 0px 0px 0px !important;
+	width: auto !important;
+	float: left;
+	list-style-type: none;
+	background: none !important;
+}
+
+
+
+#secondary {
+	width: 30%;
+	float: right;
+}
+#secondary h1 {
+	color: #555555;
+	float: left;
+	font-family: "museon";
+	font-size: 24px;
+	font-weight: normal;
+	width: 100%;
+	border-bottom: solid 1px;
+	padding-bottom: 9px;
+}
+#secondary h2 {
+	color: #555555;
+	float: left;
+	font-family: "museon";
+	font-size: 28px;
+	font-weight: normal;
+	width: 100%;
+	margin-top: 15px;
+}
+
+@media only screen and (min-width:951px) and (max-width: 1920px) {
+#secondary .box {
+	width: 100%;
+	float: left;
+	border: none;
+	text-align: left;
+	margin-top: 0;
+	min-height: inherit;
+}
+#secondary .box-pic {
+	width: 59px;
+	height: 59px;
+	float: left;
+	min-height: 59px;
+}
+#secondary .box-pic img {
+	width: 100%;
+	height: auto;
+}
+#secondary .box a {
+	float: right;
+	margin-top: 5px;
+}
+#secondary .box h3 {
+	width: auto;
+	font-size: 18px;
+	padding-left: 20px;
+}
+#secondary .box h4 {
+	width: auto;
+	font-size: 14px;
+	padding-left: 20px;
+}
+#secondary .box p {
+	text-align: left;
+	font-size: 13px;
+	margin-top: 10px;
+	padding: 0;
+}
+#secondary .free-quote {
+	width: 100%;
+	float: left;
+	margin-top: 0;
+}
+}
+.testimonial_page_temp-late {
+	width: 100% !important;
+}
+.testi-bg {
+	float: left;
+	margin-bottom: 0px;
+	padding-top: 0px;
+	width: 100%;
+}
+.frame_round {
+	background: url("images/featured-img-bg.png") repeat scroll left top transparent;
+	border-radius: 150px;
+	float: left;
+	padding: 5px;
+	width: 150px;
+	display: none;
+}
+.frame_round img {
+	border-radius: 150px;
+	float: left;
+}
+.testi-text {
+	float: left;
+	margin-left: 0px;
+	width: 100%;
+}
+.page-id-53 .testi-text p {
+	background-color: #f4f4f4 !important;
+	width: 96% !important;
+	padding: 2% 2% !important;
+	border: 3px solid #fff !important;
+	box-shadow: 0 0 10px #ccc !important;
+	border-radius: 14px !important;
+}
+.page-id-53 #primary h3 {
+	padding: 10px 10px;
+}
+.home #primary h3 {
+	font-size: 18px;
+	color: #333;
+	text-decoration: none;
+	padding: 0px;
+}
+.home #primary .current h3 {
+	color: #fff;
+}
+#primary h3 {
+	color: #555555;
+	float: left;
+	font-family: "museon";
+	font-size: 24px;
+	font-weight: normal;
+	margin: 0;
+	padding: 10px 0 0;
+	width: 100%;
+}
+#primary ul li:last-child {
+	margin-bottom: 0;
+}
+#primary p a {
+	font-family: 'museon';
+	color: #f0aa16;
+}
+.page-id-10 #contact-new {
+	display: none;
+}
+.page-id-101 #contact-new {
+	display: none;
+}
+.page-id-107 #contact-new {
+	display: none;
+}
+.page-id-109 #contact-new {
+	display: none;
+}
+.page-id-12 #contact-new {
+	display: none;
+}
+.page-id-178 #contact-new {
+	display: none;
+}
+.page-id-181 #contact-new {
+	display: none;
+}
+.page-id-184 #contact-new {
+	display: none;
+}
+.page-id-186 #contact-new {
+	display: none;
+}
+.page-id-188 #contact-new {
+	display: none;
+}
+.page-id-253 #contact-new {
+	display: none;
+}
+#contact-new {
+	width: 100%;
+	float: left;
+}
+#contact-new img {
+	width: 100%;
+	height: auto;
+	float: left;
+}
+.ph-cont {
+	background-image: url("images/ph-cont.png");
+	background-position: left 14px;
+	background-repeat: no-repeat;
+	float: left;
+	font-family: "museon";
+	font-size: 15px;
+	padding: 12px 0 10px 26px;
+	width: 100%;
+}
+.ph-cont strong {
+	font-family: 'museon';
+	font-weight: normal;
+}
+#firstinp {
+	background: none repeat scroll 0 0 #fdfdfd;
+	box-shadow: 0px 1px 4px #ccc;
+}
+.res {
+	float: left;
+	width: 100%;
+}
+.res a {
+	background: none repeat scroll 0 0 #f0aa16;
+	border: medium none;
+	border-radius: 4px;
+	box-sizing: border-box;
+	color: #fff;
+	cursor: pointer;
+	display: inline-block;
+	float: left;
+	font-family: "museon";
+	font-size: 13px;
+	height: 37px;
+	line-height: 37px;
+	margin-bottom: 5px;
+	margin-right: 9px;
+	padding: 0 15px;
+	text-align: center;
+	text-transform: uppercase;
+}
+.res a:hover {
+	background-color: #434c98;
+	text-decoration: none;
+}
+#primary .res {
+	margin-top: 15px;
+}
+.achived img {
+	border-radius: 6px;
+}
+.e-c-b {
+	font-family: "museon" !important;
+}
+.column-4 h2 {
+	border-bottom: 0px dotted #595c99;
+	color: #666;
+	float: left;
+	font-family: "museon";
+	font-size: 30px;
+	font-weight: normal;
+	margin: 0 0 0px;
+	padding: 0% 0% 4% 0%;
+	width: 100%;
+	line-height: 22px;
+	text-align: left;
+}
+.column-4 h2 a {
+	color: #595c99;
+	font-family: "museon";
+	font-size: 26px;
+}
+.column-4 p {
+	float: left;
+	margin: 0px 0 10px 0;
+	width: 100%;
+	font-size: 19px;
+	line-height: 25px;
+	font-family: "museon";
+	color: #666;
+}
+.column-4 ul {
+	float: left;
+	list-style-type: none;
+	margin-top: 5px;
+	padding: 0;
+}
+.column-4 ul li {
+	background-image: url("images/check.png");
+	background-position: left center;
+	background-repeat: no-repeat;
+	color: #3a3e75;
+	float: left;
+	font-family: "MyriadProSemibold_1";
+	font-size: 15px;
+	margin-bottom: 15px;
+	padding-left: 30px;
+	width: 100%;
+}
+.sub-menu a {
+	background: #4c4f92;
+	color: #FFF !important;
+	float: left;
+	font-family: 'museon';
+	font-size: 16px !important;
+	height: 34px;
+	text-transform: capitalize;
+	width: 100% !important;
+	border-radius: 10px !important;
+	margin: 8px 0;
+	text-indent: 10px;
+	line-height: 34px;
+	text-transform: uppercase;
+	text-indent: 8px;
+	padding: 0 !important;
+	transition: all 0.6s ease-in-out 0s;
+	-webkit-transition: all 0.6s ease-in-out 0s;
+	-moz-transition: all 0.6s ease-in-out 0s;
+	-o-transition: all 0.6s ease-in-out 0s;
+}
+.sub-menu a:hover {
+	color: #FFF !important;
+}
+.sub-menu li:last-child a {
+	border-bottom: 0 none;
+}
+.nav-home ul ul {
+	background-color: #4c4f92 !important;
+	border-radius: 0 0 10px 10px !important;
+	box-shadow: 1px 1px 8px #21246a inset;
+	float: left;
+	left: -999em;
+	margin: 45px 0 0 0px;
+	padding: 0 10px 10px !important;
+	position: absolute;
+	width: 197px;
+	z-index: 999999;
+}
+.sub-menu li {
+	float: left;
+	width: 100%;
+	border-bottom: 1px solid #b4b4b4;
+	padding: 0 !important;
+}
+.nav-home ul ul ul {
+	background-image: none;
+	border-top: 1px solid #b4b4b4;
+	left: -999em;
+	margin-left: -1px !important;
+	margin-top: -1px;
+	padding: 0;
+	top: auto;
+}
+.nav-home ul li:hover > ul, .nav-home ul li.focus > ul {
+	left: auto;
+}
+.nav-home ul ul li:hover > ul, .nav-home ul ul li.focus > ul {
+	left: 100%;
+}
+.nav-home .menu-item-has-children > a:after, .nav-home .page_item_has_children > a:after {
+	-webkit-font-smoothing: antialiased;
+	content: '\25bc';
+	display: inline-block;
+	font: normal 10px/1 Genericons;
+	position: absolute;
+	right: 11px;
+	top: 15px;
+	vertical-align: text-bottom;
+}
+.nav-home .menu-item-has-children li.menu-item-has-children > a:after, .nav-home .menu-item-has-children li.page_item_has_children > a:after, .nav-home .page_item_has_children li.menu-item-has-children > a:after, .nav-home .page_item_has_children li.page_item_has_children > a:after {
+	content: "\25b6";
+	margin-top: 5px;
+	right: 8px;
+	top: auto;
+	color: #000;
+}
+.alignright {
+	float: right;
+}
+.alignleft {
+	float: left;
+}
+.acc {
+	margin: 0px 0px 0px 0px;
+	padding: 0% 0%;
+	float: left;
+	width: 100%;
+}
+.acc_top {
+	margin: 0px 0px 0px 0px;
+	padding: 0px 0px 0px 0px;
+	float: left;
+	width: 100%;
+	font-size: 12px;
+}
+.acc_top img {
+	margin: 0px 0px 0px 0px;
+	padding: 0px 0px 0px 0px;
+	width: 100%;
+}
+.acc_bot {
+	color: #333;
+	float: left;
+	font-family: "museon";
+	font-size: 18px;
+	font-weight: normal;
+	line-height: 22px;
+	margin: 14px 0 0;
+	padding: 0;
+	width: 100%;
+}
+.acc_bot p a {
+  color: #333 !important;
+  font-family: "museon" !important;
+  font-size: 18px !important;
+  font-weight: normal !important;
+  line-height: 22px !important;
+  text-decoration: underline !important;
+  background: none !important;
+  padding: 0 !important;
+  position: static !important;
+}
+.acc_bot p a:hover{
+	color: #f0aa16  !important;
+	text-decoration: none  !important;
+}
+.acc_bot img {
+	margin: 0px 0px 0px 0px;
+	padding: 0px 0px 0px 0px;
+	width: 100%;
+}
+/* Feature list CSS Start*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#content {
+	width: 750px;
+	margin: 50px auto;
+	padding: 20px;
+	background: #FFF;
+	border: 1px solid #CCC;
+}
+#content h3 {
+	margin: 0;
+	padding: 7px 0 0 0;
+	font-size: 16px;
+	text-transform: uppercase;
+}
+div#feature_list {
+	width: 960px;
+	height: 676px;
+	overflow: hidden;
+	position: relative;
+	margin: 0px auto;
+}
+div#feature_list ul {
+	position: absolute;
+	top: 0;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+ul#tabs {
+	left: 0;
+	z-index: 2;
+	width: 320px;
+	margin-top: 14px !important;
+}
+ul#tabs li {
+	border-bottom: 1px dotted #ccc;
+	font-family: Arial;
+	font-size: 12px;
+	margin-bottom: 8px;
+	padding-bottom: 14px;
+	width: 100%;
+	background: none;
+	padding-left: 0px;
+}
+ul#tabs li img {
+	padding: 5px;
+	border: none;
+	float: left;
+	margin: 10px 10px 0 0;
+}
+ul#tabs li a {
+	color: #222;
+	text-decoration: none;
+	display: block;
+	padding: 4px 0px 0px 10px;
+	height: 44px;
+	outline: none;
+}
+ul#tabs li a:hover {
+	text-decoration: underline;
+	background: url('http://www.amergysolar.com/wp-content/themes/amergy/images/feature-tab-current.png') 0px -15px;
+}
+ul#tabs li a:hover h3 {
+	color: #fff;
+}
+ul#tabs li a:hover span {
+	color: #fff;
+}
+ul#tabs li a.current {
+	background: url('http://www.amergysolar.com/wp-content/themes/amergy/images/feature-tab-current.png') 0px -15px;
+	color: #fff;
+}
+ul#tabs li a.current:hover {
+	text-decoration: none;
+	cursor: default;
+}
+ul#output {
+	background-color: #fff;
+	float: left;
+	margin-left: 360px !important;
+	position: relative;
+	width: 600px;
+	height: auto;
+}
+ul#output li {
+	position: absolute;
+	width: 100%;
+	height: auto;
+	background: none;
+	padding: 14px 0px 0px 0px;
+}
+ul#output li a {
+	position: absolute;
+	bottom: 10px;
+	right: 10px;
+	padding: 8px 12px;
+	text-decoration: none;
+	font-size: 11px;
+	color: #FFF;
+	background: #000;
+	-moz-border-radius: 5px;
+}
+ul#output li a:hover {
+	background: #D33431;
+}
+/* Feature list CSS End*/
+
+.testi_img {
+	margin: 0px 14px 0px 0px;
+	padding: 0px 0px 0px 0px;
+	float: left;
+	width: auto;
+	height: auto;
+	border-radius: 28px;
+}

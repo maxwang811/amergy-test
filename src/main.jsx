@@ -3,11 +3,11 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 
-import 'bootstrap/dist/css/bootstrap.css';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import './styles/style.scss';
+import 'swiper/css/effect-fade';
+import './styles/main.scss';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

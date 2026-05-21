@@ -1,0 +1,104 @@
+@use 'variables' as *;
+
+// Minimal Bootstrap-style grid shim — mimics the .container / .row / .col-md-* classes
+// that the original WordPress templates use, so the ported markup keeps working.
+.container {
+  width: 100%;
+  max-width: $container-max;
+  margin: 0 auto;
+  padding-left: $container-pad;
+  padding-right: $container-pad;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -$container-pad;
+  margin-right: -$container-pad;
+  width: calc(100% + #{$container-pad * 2});
+}
+
+[class*="col-"] {
+  padding-left: $container-pad;
+  padding-right: $container-pad;
+  width: 100%;
+}
+
+@media (min-width: #{$breakpoint-md + 1}) {
+  .col-md-3 { width: 25%; }
+  .col-md-4 { width: 33.3333%; }
+  .col-md-6 { width: 50%; }
+  .col-md-8 { width: 66.6667%; }
+  .col-md-9 { width: 75%; }
+  .col-md-12 { width: 100%; }
+}
+
+main {
+  // Page content sits below the fixed header.
+  padding-top: 0;
+}
+
+.page-section {
+  padding: 60px 0;
+
+  @include md {
+    padding: 40px 0;
+  }
+}
+
+// Shared hero band used by all interior pages (.main-img-part from the WP theme).
+.main-img-part {
+  position: relative;
+
+  .main-img {
+    width: 100%;
+    height: 460px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+
+  .over {
+    position: absolute;
+    inset: 0;
+    background: $overlay-dark;
+  }
+
+  .container {
+    position: relative;
+    height: 100%;
+  }
+
+  .main-text-part {
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%);
+    color: #fff;
+    width: 60%;
+
+    h1 {
+      font-size: 38px;
+      font-weight: bold;
+      color: #fff;
+      margin-bottom: 18px;
+      line-height: 1.15;
+    }
+
+    p {
+      font-size: 16px;
+      color: #fff;
+      line-height: 1.45;
+      margin-bottom: 0;
+    }
+  }
+
+  @include md {
+    .main-img { height: 280px; }
+    .main-text-part {
+      width: 100%;
+      padding: 0 10px;
+      h1 { font-size: 26px; }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+// Brand palette extracted from the original Amergy Solar WordPress theme.
+$brand-primary:   #575D9E; // Amergy purple/blue
+$brand-accent:    #F6BB20; // Amergy gold
+$brand-dark:      #333333;
+$brand-text:      #484848;
+$brand-muted:     #888888;
+$brand-bg:        #ffffff;
+$brand-bg-soft:   #f7f7f7;
+$brand-bg-grey:   #f2f2f2;
+$brand-border:    #e2e2e2;
+$overlay-dark:    rgba(0, 0, 0, 0.30);
+$overlay-soft:    rgba(0, 0, 0, 0.20);
+
+$font-base:   'Tahoma', Helvetica, Arial, sans-serif;
+$font-bold:   'Tahoma Bold', 'Tahoma', Helvetica, Arial, sans-serif;
+
+$header-height: 80px;
+$container-max: 1140px;
+$container-pad: 15px;
+
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+
+@mixin md {
+  @media (max-width: $breakpoint-md) { @content; }
+}
+@mixin lg {
+  @media (max-width: $breakpoint-lg) { @content; }
+}

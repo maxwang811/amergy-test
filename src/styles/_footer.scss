@@ -1,0 +1,132 @@
+@use 'variables' as *;
+
+// Ported from reference/amergysolar-wp/assets/css/footer.scss
+.footer-section {
+  background-color: $brand-primary;
+  color: #fff;
+  padding: 20px 0 30px 0;
+  font-size: 14px;
+
+  a {
+    color: #fff;
+    text-decoration: none;
+    &:hover { color: $brand-accent; }
+  }
+
+  .footer-menu {
+    border-bottom: 1px solid #fff;
+    padding: 20px 0;
+    width: 100%;
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+      display: flex;
+      flex-wrap: wrap;
+
+      li a {
+        margin-right: 50px;
+        text-transform: uppercase;
+        font-size: 13.5px;
+        letter-spacing: 0.4px;
+      }
+    }
+  }
+
+  .footer-info {
+    display: flex;
+    width: 100%;
+    .footer-info-left {
+      margin-top: 35px;
+      width: 85%;
+
+      .footer-item {
+        margin-bottom: 15px;
+        display: flex;
+        align-items: flex-start;
+        img {
+          width: 18px;
+          margin-right: 10px;
+          margin-top: 4px;
+        }
+      }
+      .footer-item-address {
+        .address-info {
+          display: inline-block;
+          line-height: 1.6;
+          span {
+            display: block;
+            margin-bottom: 4px;
+          }
+        }
+      }
+    }
+    .footer-info-right {
+      width: 15%;
+      margin-top: 7%;
+      text-align: right;
+      img {
+        height: 58px;
+        margin-left: auto;
+      }
+    }
+  }
+
+  .footer-bottom {
+    width: 100%;
+    display: flex;
+    padding-top: 20px;
+    border-top: 1px solid #fff;
+    margin-top: 20px;
+    align-items: center;
+
+    .copyright { width: 60%; }
+
+    .footer-social {
+      flex: 1;
+      text-align: right;
+      a img {
+        width: 28px;
+        margin: 0 0 0 22px;
+        display: inline-block;
+      }
+    }
+  }
+}
+
+@include md {
+  .footer-section {
+    padding: 10px;
+    .footer-menu {
+      padding: 10px 0;
+      ul li a { margin-right: 20px; }
+    }
+    .footer-info {
+      display: block;
+      .footer-info-left {
+        margin-top: 5px;
+        width: 100%;
+        .footer-item-address .address-info { width: 90%; }
+      }
+      .footer-info-right {
+        width: 100%;
+        text-align: center;
+        margin-top: 18px;
+        img { margin: 0 auto; }
+      }
+    }
+    .footer-bottom {
+      display: block;
+      .copyright {
+        width: 100%;
+        text-align: center;
+        line-height: 24px;
+      }
+      .footer-social {
+        margin-top: 8px;
+        text-align: center;
+      }
+    }
+  }
+}

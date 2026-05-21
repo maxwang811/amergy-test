@@ -1,0 +1,157 @@
+@use '../variables' as *;
+
+// Ported from reference/amergysolar-wp/assets/css/contact_us.scss (contact-page-v4 variant)
+.contact-page {
+  padding: 80px 0 60px;
+
+  h3 {
+    color: $brand-dark;
+    font-weight: bold;
+    margin-bottom: 14px;
+    font-size: 32px;
+    padding: 0 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+
+    img { width: 26px; }
+  }
+
+  .lead {
+    color: $brand-dark;
+    padding: 0 15px;
+    margin-bottom: 24px;
+    font-size: 16px;
+    line-height: 1.6;
+
+    .channels { display: flex; flex-wrap: wrap; gap: 22px; }
+    .channels span { font-weight: bold; }
+  }
+
+  .contact-form {
+    padding: 0 15px;
+    max-width: 880px;
+  }
+
+  .form-grid {
+    .item {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 18px;
+
+      .item-left, .item-right { width: 50%; }
+    }
+
+    .item-message { display: block; }
+
+    label {
+      display: block;
+      font-weight: bold;
+      color: #7f7f7f;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: #fff;
+      border: 1px solid $brand-primary;
+      border-radius: 4px;
+      line-height: 36px;
+      height: 38px;
+      outline: none;
+      text-indent: 8px;
+      font-family: inherit;
+      font-size: 15px;
+      color: $brand-dark;
+
+      &:focus {
+        border-color: $brand-accent;
+        box-shadow: 0 0 0 3px rgba($brand-accent, 0.15);
+      }
+    }
+
+    textarea {
+      height: auto;
+      min-height: 120px;
+      text-indent: 0;
+      padding: 8px 10px;
+      line-height: 1.5;
+    }
+  }
+
+  .send-row {
+    margin-top: 10px;
+    padding: 0 15px;
+
+    .send {
+      background: $brand-primary;
+      border: none;
+      border-radius: 24px;
+      color: #fff;
+      padding: 10px 36px;
+      font-size: 14px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+
+      &:hover { background: $brand-accent; color: #000; }
+      &:disabled { opacity: 0.6; cursor: not-allowed; }
+    }
+
+    .form-status {
+      margin-left: 16px;
+      font-size: 14px;
+      color: $brand-text;
+      &.is-error { color: #c0392b; }
+      &.is-success { color: #2e8b57; }
+    }
+  }
+
+  .maps-row {
+    margin-top: 70px;
+    padding: 0 15px;
+
+    .col-md-6 { margin-bottom: 36px; }
+  }
+
+  .map-block {
+    .map-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: $brand-dark;
+      margin-bottom: 12px;
+    }
+    .map-title-2 {
+      font-size: 18px;
+      font-weight: bold;
+      color: $brand-dark;
+      margin-top: 10px;
+    }
+
+    .map-des p {
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 6px 0 18px;
+      color: $brand-dark;
+    }
+
+    .map {
+      width: 100%;
+      height: 320px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #eaeaea;
+    }
+  }
+
+  @include md {
+    padding-top: 40px;
+    h3 { font-size: 24px; }
+    .form-grid .item {
+      display: block;
+      .item-left, .item-right { width: 100%; margin-bottom: 14px; }
+    }
+    .send-row { text-align: center; .send { width: 100%; } }
+  }
+}

@@ -1,0 +1,126 @@
+@use 'variables' as *;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: $brand-primary;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  height: $header-height;
+  display: flex;
+  align-items: center;
+}
+
+.site-header-inner {
+  max-width: $container-max;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 $container-pad;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.site-header-left {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  .brand-logo {
+    height: 44px;
+    width: auto;
+  }
+}
+
+.brand-phone {
+  color: #fff;
+  font-weight: bold;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+
+  &:hover { color: $brand-accent; }
+}
+
+.site-nav {
+  ul {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+  }
+
+  .site-nav-link {
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 13.5px;
+    letter-spacing: 0.4px;
+    padding: 5px 2px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+
+    &:hover,
+    &.active {
+      color: $brand-accent;
+      border-bottom-color: $brand-accent;
+    }
+  }
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  width: 42px;
+  height: 36px;
+  padding: 0;
+  position: relative;
+
+  span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #fff;
+    margin: 4px auto;
+    transition: 0.2s;
+  }
+}
+
+@include md {
+  .site-header {
+    height: 64px;
+  }
+  .brand-phone { display: none; }
+  .nav-toggle { display: inline-block; }
+
+  .site-nav {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: $brand-primary;
+    padding: 16px 0;
+    display: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+
+    &.is-open { display: block; }
+
+    ul {
+      flex-direction: column;
+      gap: 0;
+      align-items: stretch;
+    }
+
+    .site-nav-link {
+      display: block;
+      text-align: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+  }
+}

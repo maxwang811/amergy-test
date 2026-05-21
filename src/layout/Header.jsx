@@ -1,52 +1,60 @@
-import { useEffect, useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { useState } from 'react';
+import { NavLink } from 'react-router-dom';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home', end: true },
-  { to: '/meet-the-team', label: 'Meet the Team' },
+  { to: '/about-us', label: 'About Us' },
+  { to: '/meet-the-team', label: 'Meet The Team' },
   { to: '/projects-gallery', label: 'Project Portfolio' },
-  { to: '/contact-us', label: 'Contact us' },
+  { to: '/contact-us', label: 'Contact Us' },
   { to: '/news-list', label: 'News' },
 ];
 
 export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const location = useLocation();
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [location.pathname]);
+  const [open, setOpen] = useState(false);
+  const closeMenu = () => setOpen(false);
 
   return (
     <header className="site-header">
       <div className="site-header-inner">
         <div className="site-header-left">
-          <NavLink to="/" className="brand">
+          <NavLink to="/" className="brand" aria-label="Amergy Solar">
             <img
-              src="/images/misc/amergy-solar-150x58-1.png"
               className="brand-logo"
+              src="/images/misc/amergy-solar-150x58-1.png"
               alt="Amergy Solar"
             />
           </NavLink>
-          <a className="brand-phone" href="tel:866-857-7875">(866) 857-7875</a>
+          <a className="brand-phone" href="tel:8668577875">
+            (866) 857-7875
+          </a>
         </div>
 
         <button
-          className={`nav-toggle ${menuOpen ? 'is-open' : ''}`}
           type="button"
-          aria-expanded={menuOpen}
+          className={`nav-toggle ${open ? 'is-open' : ''}`}
           aria-label="Toggle navigation"
-          onClick={() => setMenuOpen((v) => !v)}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
         >
-          <span /><span /><span />
+          <span />
+          <span />
+          <span />
         </button>
 
-        <nav className={`site-nav ${menuOpen ? 'is-open' : ''}`}>
+        <nav className={`site-nav ${open ? 'is-open' : ''}`} aria-label="Primary">
           <ul>
-            {NAV_LINKS.map((item) => (
-              <li key={item.to}>
-                <NavLink to={item.to} end={item.end} className="site-nav-link">
-                  {item.label}
+            {NAV_LINKS.map(({ to, label, end }) => (
+              <li key={to}>
+                <NavLink
+                  to={to}
+                  end={end}
+                  onClick={closeMenu}
+                  className={({ isActive }) =>
+                    `site-nav-link ${isActive ? 'active' : ''}`
+                  }
+                >
+                  {label}
                 </NavLink>
               </li>
             ))}

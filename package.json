@@ -1,18 +1,17 @@
 {
-  "name": "amergy-react",
+  "name": "amergy-solar-website",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "React rebuild of www.amergysolar.com (formerly WordPress).",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "eslint ."
   },
   "dependencies": {
     "@react-google-maps/api": "^2.20.8",
-    "bootstrap": "^5.3.8",
-    "gray-matter": "^4.0.3",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-markdown": "^10.1.0",

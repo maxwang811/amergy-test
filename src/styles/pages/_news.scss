@@ -1,0 +1,158 @@
+@use '../variables' as *;
+
+// Ported from reference/amergysolar-wp/assets/css/blog.scss
+.blog-list-page {
+  background-color: #fff;
+
+  .main-img-part .main-img { height: 380px; }
+  .main-img-part .main-text-part { top: 40%; }
+
+  .blog-news-list-content {
+    padding: 60px 0 60px;
+
+    .row { align-items: flex-start; }
+
+    .cat-part {
+      margin-bottom: 40px;
+
+      .cat-item {
+        padding: 10px 0;
+        cursor: pointer;
+
+        a {
+          color: #555B5D;
+          font-size: 16px;
+        }
+
+        &:hover a, &.item-active a {
+          color: $brand-accent;
+          font-weight: bold;
+        }
+      }
+    }
+
+    .post {
+      margin-bottom: 65px;
+
+      .post-title {
+        font-size: 22px;
+        color: $brand-dark;
+        font-weight: bold;
+        margin-bottom: 4px;
+        a { color: inherit; }
+      }
+      .post-cat-time {
+        color: #5C5E62;
+        margin: 5px 0;
+        font-size: 14px;
+      }
+      .post-thumb {
+        margin: 15px 0;
+        width: 100%;
+        max-height: 320px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .post-des {
+        font-size: 16px;
+        color: #393C41;
+        margin: 16px 0;
+        line-height: 1.55;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .read-more-part a {
+        font-size: 15px;
+        color: $brand-dark;
+        border-bottom: 1px solid $brand-dark;
+        padding-bottom: 4px;
+        font-weight: 500;
+        &:hover { color: $brand-primary; border-bottom-color: $brand-primary; }
+      }
+    }
+
+    .empty-state {
+      padding: 50px 0;
+      color: #666;
+      font-size: 16px;
+      code {
+        background: #f4f4f4;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+// Single-post page
+.post-page {
+  padding: 70px 0 80px;
+
+  .post {
+    max-width: 800px;
+    margin: 0 auto;
+
+    .post-meta {
+      color: #5C5E62;
+      font-size: 14px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: bold;
+      color: $brand-dark;
+      margin: 4px 0 18px;
+      line-height: 1.25;
+    }
+
+    .post-thumb {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin: 10px 0 30px;
+    }
+
+    .post-content {
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: $brand-dark;
+
+      h2, h3 { font-weight: bold; margin: 28px 0 12px; }
+      h2 { font-size: 24px; }
+      h3 { font-size: 20px; }
+      p { margin: 0 0 16px; }
+      a { color: $brand-primary; text-decoration: underline; }
+      ul, ol { padding-left: 22px; margin: 12px 0; }
+      li { margin-bottom: 8px; line-height: 1.65; }
+      blockquote {
+        border-left: 4px solid $brand-primary;
+        padding: 6px 18px;
+        color: #555;
+        margin: 18px 0;
+        background: #fafafa;
+      }
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 40px;
+      font-size: 15px;
+      color: $brand-primary;
+      border-bottom: 1px solid currentColor;
+      &:hover { color: $brand-accent; }
+    }
+  }
+
+  @include md {
+    padding: 30px 0 50px;
+    .post h1 { font-size: 24px; }
+  }
+}

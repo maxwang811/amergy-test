@@ -1,24 +1,33 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
+# Dependencies / build output
 node_modules
 dist
 dist-ssr
-*.local
+.vite
+.cache
 
-# Editor directories and files
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Environment files (keep .env.example only)
+.env
+.env.*
+!.env.example
+
+# Local WordPress reference (templates + 348 MB uploads) — used only for
+# sourcing future media, never shipped.
+reference/
+
+# Vercel
+.vercel
+
+# Editor / OS junk
+.DS_Store
 .vscode/*
 !.vscode/extensions.json
 .idea
-.DS_Store
 *.suo
-*.ntvs*
-*.njsproj
-*.sln
 *.sw?
+*.local

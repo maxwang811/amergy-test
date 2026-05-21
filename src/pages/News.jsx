@@ -1,81 +1,72 @@
-import { useState, useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { allPosts, allCategories } from '../lib/news.js';
-
-function formatDate(d) {
-  if (!d) return '';
-  try {
-    return new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-  } catch {
-    return String(d);
-  }
-}
-
-function excerpt(s, n = 400) {
-  const plain = s.replace(/[#>*_`~\-]/g, '').replace(/\s+/g, ' ').trim();
-  return plain.length > n ? plain.slice(0, n) + '…' : plain;
-}
+import PageBanner from '../components/PageBanner.jsx';
+import { allPosts, allCategories, formatPostDate } from '../lib/news.js';
 
 export default function News() {
-  const [cat, setCat] = useState('');
+  const [category, setCategory] = useState('');
 
   const posts = useMemo(
-    () => (cat ? allPosts.filter((p) => p.category === cat) : allPosts),
-    [cat]
+    () => (category ? allPosts.filter((p) => p.category === category) : allPosts),
+    [category]
   );
 
   return (
-    <div className="blog-list-page">
-      <div className="main-img-part">
-        <div className="main-img" style={{ backgroundImage: "url('/images/hero/projects_gallery.jpg')" }}>
-          <div className="over" />
-          <div className="container">
-            <div className="row">
-              <div className="main-text-part">
-                <h1>News</h1>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <main className="blog-list-page">
+      <PageBanner image="/images/hero/blog_list.jpg" title="News" />
 
-      <div className="blog-news-list-content">
+      <section className="blog-news-list-content">
         <div className="container">
           <div className="row">
-            <div className="col-md-3">
+            <aside className="col-md-3">
               <div className="cat-part">
-                <div className={`cat-item ${cat === '' ? 'item-active' : ''}`}>
-                  <a onClick={() => setCat('')} style={{ cursor: 'pointer' }}>All</a>
+                <div className={`cat-item ${category === '' ? 'item-active' : ''}`}>
+                  <a role="button" onClick={() => setCategory('')}>
+                    All
+                  </a>
                 </div>
                 {allCategories.map((c) => (
-                  <div key={c} className={`cat-item ${cat === c ? 'item-active' : ''}`}>
-                    <a onClick={() => setCat(c)} style={{ cursor: 'pointer' }}>{c}</a>
+                  <div
+                    key={c}
+                    className={`cat-item ${category === c ? 'item-active' : ''}`}
+                  >
+                    <a role="button" onClick={() => setCategory(c)}>
+                      {c}
+                    </a>
                   </div>
                 ))}
               </div>
-            </div>
+            </aside>
+
             <div className="col-md-9">
               {posts.length === 0 && (
-                <p style={{ padding: '40px 0', color: '#666' }}>
-                  No posts yet. Add markdown files in <code>src/content/news/</code> to publish.
+                <p className="empty-state">
+                  No posts yet. Drop a Markdown file into{' '}
+                  <code>src/content/news/</code> to publish.
                 </p>
               )}
+
               {posts.map((p) => (
-                <div className="post" key={p.slug}>
-                  <div className="post-title">{p.title}</div>
+                <article className="post" key={p.slug}>
+                  <h2 className="post-title">
+                    <Link to={`/news-list/${p.slug}`}>{p.title}</Link>
+                  </h2>
                   <div className="post-cat-time">
-                    {p.category}, {formatDate(p.date)}
+                    {p.category}, {formatPostDate(p.date)}
                   </div>
-                  <div className="post-des">{excerpt(p.content)}</div>
+                  {p.image && (
+                    <img className="post-thumb" src={p.image} alt={p.title} />
+                  )}
+                  <p className="post-des">{p.excerpt}</p>
                   <div className="read-more-part">
                     <Link to={`/news-list/${p.slug}`}>Continue Reading</Link>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

@@ -1,0 +1,14 @@
+// Sass entry-point. Each partial pulls in `_variables.scss` for the
+// design tokens (colors, breakpoints, mixins) via the modern @use API.
+@use 'variables' as *;
+@use 'reset';
+@use 'layout';
+@use 'header';
+@use 'footer';
+@use 'floating';
+@use 'pages/home';
+@use 'pages/about';
+@use 'pages/team';
+@use 'pages/portfolio';
+@use 'pages/contact';
+@use 'pages/news';

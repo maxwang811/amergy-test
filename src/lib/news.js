@@ -1,47 +1,99 @@
-// Simple frontmatter parser — avoids the gray-matter Buffer-in-browser issue.
-// Supports: `---\nkey: value\n...\n---\n<body>`
-function parseFrontmatter(raw) {
-  const m = raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
-  if (!m) return { data: {}, content: raw };
-  const data = {};
-  for (const line of m[1].split('\n')) {
-    const idx = line.indexOf(':');
-    if (idx === -1) continue;
-    const k = line.slice(0, idx).trim();
-    let v = line.slice(idx + 1).trim();
-    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
-      v = v.slice(1, -1);
-    }
-    data[k] = v;
-  }
-  return { data, content: m[2] };
-}
-
-const files = import.meta.glob('../content/news/*.md', {
-  eager: true,
+/**
+ * Loads every Markdown file in `src/content/news/` at build time, parses its
+ * YAML frontmatter, and exposes the results as sorted, indexed collections.
+ *
+ * Each post file must use this shape:
+ *
+ *   ---
+ *   title: "My Post Title"
+ *   date: 2024-05-30
+ *   category: "BLOG POSTS"
+ *   image: /images/news/cover.jpg     # optional
+ *   excerpt: "Optional override for the list page"
+ *   ---
+ *
+ *   Markdown body goes here.
+ *
+ * The filename is the slug: `2024-05-30-my-title.md` -> `2024-05-30-my-title`.
+ * Posts are sorted newest-first by `date`.
+ */
+const modules = import.meta.glob('../content/news/*.md', {
   query: '?raw',
   import: 'default',
+  eager: true,
 });
 
-function slugFromPath(path) {
-  return path.split('/').pop().replace(/\.md$/, '');
+function parseFrontmatter(raw) {
+  const match = raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
+  if (!match) return { data: {}, body: raw };
+
+  const data = {};
+  const fm = match[1];
+  for (const rawLine of fm.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const idx = line.indexOf(':');
+    if (idx === -1) continue;
+    const key = line.slice(0, idx).trim();
+    let value = line.slice(idx + 1).trim();
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    ) {
+      value = value.slice(1, -1);
+    }
+    data[key] = value;
+  }
+  return { data, body: match[2] };
 }
 
-export const allPosts = Object.entries(files)
+function slugFromPath(path) {
+  const file = path.split('/').pop() || '';
+  return file.replace(/\.md$/i, '');
+}
+
+function buildExcerpt(body, override) {
+  if (override) return override;
+  const plain = body
+    .replace(/!\[[^\]]*]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)]\([^)]+\)/g, '$1')
+    .replace(/[#>*_`~]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return plain.length > 380 ? plain.slice(0, 380).trim() + '…' : plain;
+}
+
+export const allPosts = Object.entries(modules)
   .map(([path, raw]) => {
-    const { data, content } = parseFrontmatter(raw);
+    const { data, body } = parseFrontmatter(raw);
+    const slug = slugFromPath(path);
     return {
-      slug: data.slug || slugFromPath(path),
-      title: data.title || 'Untitled',
+      slug,
+      title: data.title || slug,
       date: data.date || '',
-      category: data.category || 'Uncategorized',
-      content,
+      category: data.category || 'BLOG POSTS',
+      image: data.image || '',
+      excerpt: buildExcerpt(body, data.excerpt),
+      content: body,
     };
   })
-  .sort((a, b) => (a.date < b.date ? 1 : -1));
+  .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 
-export const allCategories = [...new Set(allPosts.map((p) => p.category))];
+export const allCategories = Array.from(
+  new Set(allPosts.map((p) => p.category).filter(Boolean))
+);
 
-export function findPost(slug) {
-  return allPosts.find((p) => p.slug === slug);
+export function getPostBySlug(slug) {
+  return allPosts.find((p) => p.slug === slug) || null;
+}
+
+export function formatPostDate(date) {
+  if (!date) return '';
+  const d = new Date(date);
+  if (Number.isNaN(d.getTime())) return String(date);
+  return d.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
 }

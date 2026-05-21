@@ -1,0 +1,80 @@
+@use '../variables' as *;
+
+// Ported from reference/amergysolar-wp/assets/css/meet_page.scss
+.meet-page {
+  .meet-the-team-part {
+    margin: 50px 0;
+
+    h2 {
+      font-size: 32px;
+      font-weight: bold;
+      color: #000;
+      margin-bottom: 30px;
+    }
+
+    .meet-item {
+      display: flex;
+      margin: 28px 0 36px;
+      gap: 24px;
+
+      .item-left {
+        width: 25%;
+        flex-shrink: 0;
+
+        .avatar-img {
+          width: 100%;
+          max-width: 240px;
+          border-radius: 8px;
+        }
+      }
+
+      .item-right {
+        width: 75%;
+        margin: auto 0;
+
+        .name {
+          font-weight: bold;
+          font-size: 19px;
+          margin-bottom: 14px;
+          color: $brand-dark;
+
+          a { color: $brand-dark; display: inline-flex; align-items: center; }
+          img {
+            margin-left: 14px;
+            width: 22px;
+            display: inline-block;
+            vertical-align: middle;
+          }
+        }
+
+        p {
+          line-height: 1.55;
+          color: $brand-text;
+          margin-bottom: 12px;
+        }
+      }
+    }
+  }
+
+  @include md {
+    .meet-the-team-part {
+      margin: 25px 12px;
+
+      .meet-item {
+        display: block;
+
+        .item-left {
+          width: 100%;
+          margin-bottom: 14px;
+          .avatar-img {
+            max-width: 100%;
+          }
+        }
+        .item-right {
+          width: 100%;
+          .name { text-align: center; }
+        }
+      }
+    }
+  }
+}

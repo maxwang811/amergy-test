@@ -1,132 +1,140 @@
 @use 'variables' as *;
 
-// Ported from reference/amergysolar-wp/assets/css/footer.scss
 .footer-section {
-  background-color: $brand-primary;
-  color: #fff;
-  padding: 20px 0 30px 0;
+  background: $brand-navy;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 64px 0 24px;
   font-size: 14px;
 
   a {
-    color: #fff;
+    color: rgba(255, 255, 255, 0.78);
     text-decoration: none;
+    transition: color 0.15s ease;
     &:hover { color: $brand-accent; }
   }
 
-  .footer-menu {
-    border-bottom: 1px solid #fff;
-    padding: 20px 0;
-    width: 100%;
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.4fr;
+    gap: 56px;
+    align-items: flex-start;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
 
-    ul {
-      list-style: none;
-      padding-left: 0;
-      margin-bottom: 0;
+  .footer-col-brand {
+    .footer-logo {
+      height: 46px;
+      width: auto;
+      margin-bottom: 18px;
+      filter: brightness(0) invert(1);
+    }
+    .footer-tagline {
+      color: rgba(255, 255, 255, 0.62);
+      font-size: 14px;
+      line-height: 1.65;
+      max-width: 320px;
+      margin: 0 0 20px;
+    }
+    .footer-social {
       display: flex;
-      flex-wrap: wrap;
+      gap: 14px;
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        transition: background 0.15s ease, transform 0.15s ease;
 
-      li a {
-        margin-right: 50px;
-        text-transform: uppercase;
-        font-size: 13.5px;
-        letter-spacing: 0.4px;
+        img {
+          width: 16px;
+          height: 16px;
+          filter: brightness(0) invert(1);
+          opacity: 0.85;
+        }
+
+        &:hover {
+          background: $brand-accent;
+          transform: translateY(-1px);
+          img { filter: none; opacity: 1; }
+        }
       }
     }
   }
 
-  .footer-info {
-    display: flex;
-    width: 100%;
-    .footer-info-left {
-      margin-top: 35px;
-      width: 85%;
+  .footer-heading {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 18px;
+    letter-spacing: 0.01em;
 
-      .footer-item {
-        margin-bottom: 15px;
-        display: flex;
-        align-items: flex-start;
-        img {
-          width: 18px;
-          margin-right: 10px;
-          margin-top: 4px;
-        }
-      }
-      .footer-item-address {
-        .address-info {
-          display: inline-block;
-          line-height: 1.6;
-          span {
-            display: block;
-            margin-bottom: 4px;
-          }
-        }
+    &.footer-heading-spaced { margin-top: 26px; }
+  }
+
+  .footer-links,
+  .footer-contact {
+    li {
+      margin-bottom: 10px;
+      a, span {
+        display: inline-block;
+        line-height: 1.5;
       }
     }
-    .footer-info-right {
-      width: 15%;
-      margin-top: 7%;
-      text-align: right;
-      img {
-        height: 58px;
-        margin-left: auto;
+  }
+
+  .footer-offices {
+    li {
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+
+      .office-label {
+        color: $brand-accent;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .office-line {
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.5;
       }
     }
   }
 
   .footer-bottom {
-    width: 100%;
+    padding-top: 24px;
     display: flex;
-    padding-top: 20px;
-    border-top: 1px solid #fff;
-    margin-top: 20px;
-    align-items: center;
+    justify-content: center;
 
-    .copyright { width: 60%; }
-
-    .footer-social {
-      flex: 1;
-      text-align: right;
-      a img {
-        width: 28px;
-        margin: 0 0 0 22px;
-        display: inline-block;
-      }
+    .copyright {
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 13px;
     }
   }
 }
 
 @include md {
   .footer-section {
-    padding: 10px;
-    .footer-menu {
-      padding: 10px 0;
-      ul li a { margin-right: 20px; }
+    padding: 48px 0 20px;
+
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding-bottom: 28px;
     }
-    .footer-info {
-      display: block;
-      .footer-info-left {
-        margin-top: 5px;
-        width: 100%;
-        .footer-item-address .address-info { width: 90%; }
-      }
-      .footer-info-right {
-        width: 100%;
-        text-align: center;
-        margin-top: 18px;
-        img { margin: 0 auto; }
-      }
-    }
+
+    .footer-col-brand .footer-tagline { max-width: none; }
+
     .footer-bottom {
-      display: block;
-      .copyright {
-        width: 100%;
-        text-align: center;
-        line-height: 24px;
-      }
-      .footer-social {
-        margin-top: 8px;
-        text-align: center;
-      }
+      text-align: center;
+      .copyright { line-height: 1.6; }
     }
   }
 }

@@ -1,157 +1,165 @@
 @use '../variables' as *;
 
-// Ported from reference/amergysolar-wp/assets/css/contact_us.scss (contact-page-v4 variant)
 .contact-page {
-  padding: 80px 0 60px;
+  background: $brand-bg;
 
-  h3 {
-    color: $brand-dark;
-    font-weight: bold;
-    margin-bottom: 14px;
-    font-size: 32px;
-    padding: 0 15px;
-    display: inline-flex;
-    align-items: center;
-    gap: 18px;
+  // ---------- Method cards ----------
+  .contact-methods {
+    padding: 64px 0 0;
 
-    img { width: 26px; }
-  }
-
-  .lead {
-    color: $brand-dark;
-    padding: 0 15px;
-    margin-bottom: 24px;
-    font-size: 16px;
-    line-height: 1.6;
-
-    .channels { display: flex; flex-wrap: wrap; gap: 22px; }
-    .channels span { font-weight: bold; }
-  }
-
-  .contact-form {
-    padding: 0 15px;
-    max-width: 880px;
-  }
-
-  .form-grid {
-    .item {
-      display: flex;
+    .contact-methods-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 24px;
+    }
+
+    .contact-method-card {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 26px 28px;
+      text-decoration: none;
+      color: inherit;
+
+      .card-icon {
+        flex-shrink: 0;
+        margin: 0;
+      }
+
+      .contact-method-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .contact-method-eyebrow {
+        color: $brand-accent-strong;
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+      }
+
+      h3 {
+        font-size: 20px;
+        color: $brand-dark;
+        font-weight: 700;
+        margin: 2px 0 4px;
+      }
+
+      p {
+        color: $brand-muted;
+        font-size: 13.5px;
+        margin: 0;
+      }
+
+      &:hover h3 { color: $brand-indigo; }
+    }
+
+    @include md {
+      padding: 40px 0 0;
+      .contact-methods-grid { grid-template-columns: 1fr; }
+      .contact-method-card { padding: 22px; }
+    }
+  }
+
+  // ---------- Form + offices ----------
+  .contact-body {
+    padding: 56px 0 96px;
+
+    .contact-body-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 36px;
+      align-items: flex-start;
+    }
+
+    .contact-form-card {
+      padding: 36px 36px 40px;
+
+      .section-title { font-size: 26px; margin: 6px 0 10px; }
+      .section-lead { margin-bottom: 24px; }
+    }
+
+    .contact-offices {
+      .section-title { font-size: 26px; margin: 6px 0 22px; }
+    }
+
+    .office-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
       margin-bottom: 18px;
-
-      .item-left, .item-right { width: 50%; }
     }
 
-    .item-message { display: block; }
+    .office-card {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 18px;
+      padding: 14px;
+      align-items: stretch;
 
-    label {
-      display: block;
-      font-weight: bold;
-      color: #7f7f7f;
-      margin-bottom: 6px;
-      font-size: 15px;
-    }
+      .office-card-thumb {
+        width: 100%;
+        min-height: 100px;
+        background-size: cover;
+        background-position: center;
+        border-radius: $radius-md;
+      }
 
-    input, textarea {
-      width: 100%;
-      background: #fff;
-      border: 1px solid $brand-primary;
-      border-radius: 4px;
-      line-height: 36px;
-      height: 38px;
-      outline: none;
-      text-indent: 8px;
-      font-family: inherit;
-      font-size: 15px;
-      color: $brand-dark;
+      .office-card-body {
+        padding: 4px 6px 4px 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+      }
 
-      &:focus {
-        border-color: $brand-accent;
-        box-shadow: 0 0 0 3px rgba($brand-accent, 0.15);
+      .office-card-label {
+        color: $brand-accent-strong;
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+
+      h4 {
+        font-size: 16px;
+        font-weight: 700;
+        color: $brand-dark;
+        margin: 0;
+      }
+
+      p {
+        color: $brand-muted;
+        font-size: 13.5px;
+        line-height: 1.55;
+        margin: 0;
       }
     }
 
-    textarea {
-      height: auto;
-      min-height: 120px;
-      text-indent: 0;
-      padding: 8px 10px;
-      line-height: 1.5;
-    }
-  }
-
-  .send-row {
-    margin-top: 10px;
-    padding: 0 15px;
-
-    .send {
-      background: $brand-primary;
-      border: none;
-      border-radius: 24px;
-      color: #fff;
-      padding: 10px 36px;
-      font-size: 14px;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: background 0.15s ease;
-
-      &:hover { background: $brand-accent; color: #000; }
-      &:disabled { opacity: 0.6; cursor: not-allowed; }
-    }
-
-    .form-status {
-      margin-left: 16px;
-      font-size: 14px;
-      color: $brand-text;
-      &.is-error { color: #c0392b; }
-      &.is-success { color: #2e8b57; }
-    }
-  }
-
-  .maps-row {
-    margin-top: 70px;
-    padding: 0 15px;
-
-    .col-md-6 { margin-bottom: 36px; }
-  }
-
-  .map-block {
-    .map-title {
-      font-size: 22px;
-      font-weight: bold;
-      color: $brand-dark;
-      margin-bottom: 12px;
-    }
-    .map-title-2 {
-      font-size: 18px;
-      font-weight: bold;
-      color: $brand-dark;
-      margin-top: 10px;
-    }
-
-    .map-des p {
-      font-size: 14px;
-      line-height: 1.6;
-      margin: 6px 0 18px;
-      color: $brand-dark;
-    }
-
-    .map {
-      width: 100%;
-      height: 320px;
-      border-radius: 10px;
+    .office-map {
+      padding: 0;
       overflow: hidden;
-      border: 1px solid #eaeaea;
-    }
-  }
+      height: 260px;
 
-  @include md {
-    padding-top: 40px;
-    h3 { font-size: 24px; }
-    .form-grid .item {
-      display: block;
-      .item-left, .item-right { width: 100%; margin-bottom: 14px; }
+      iframe, > div {
+        width: 100% !important;
+        height: 100% !important;
+        border: 0;
+      }
     }
-    .send-row { text-align: center; .send { width: 100%; } }
+
+    @include lg {
+      .contact-body-grid { grid-template-columns: 1fr; }
+    }
+    @include md {
+      padding: 32px 0 60px;
+      .contact-form-card { padding: 26px; }
+      .office-card {
+        grid-template-columns: 1fr;
+        .office-card-thumb { height: 140px; }
+      }
+    }
   }
 }

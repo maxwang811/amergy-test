@@ -1,0 +1,115 @@
+@use 'variables' as *;
+
+// Shared form styles used by ContactForm in HomeContact + ContactUs.
+.contact-form {
+  width: 100%;
+
+  .form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .item-message {
+      display: block;
+    }
+
+    .item-left,
+    .item-right {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: $brand-dark;
+      font-size: 13px;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      background: #fff;
+      border: 1px solid $brand-border;
+      border-radius: $radius-md;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: $brand-dark;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      line-height: 1.4;
+
+      &::placeholder {
+        color: $brand-muted;
+      }
+
+      &:focus {
+        border-color: $brand-accent;
+        box-shadow: 0 0 0 3px rgba($brand-accent, 0.18);
+      }
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+  }
+
+  .send-row {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    .send {
+      // Reuses .btn .btn-secondary styles via class, but in case the markup
+      // hasn't been updated yet provide a default fallback.
+      background: $brand-indigo;
+      color: #fff;
+      border: 0;
+      border-radius: $radius-pill;
+      padding: 12px 28px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+
+      &:hover {
+        background: $brand-indigo-strong;
+        transform: translateY(-1px);
+      }
+
+      &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none;
+      }
+    }
+
+    .form-status {
+      font-size: 13.5px;
+      color: $brand-muted;
+
+      &.is-error { color: #c0392b; }
+      &.is-success { color: #2e7d32; }
+    }
+  }
+
+  @include md {
+    .form-grid .item {
+      grid-template-columns: 1fr;
+    }
+    .send-row { justify-content: stretch; .send { flex: 1; } }
+  }
+}

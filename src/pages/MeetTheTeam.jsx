@@ -1,65 +1,62 @@
 import PageBanner from '../components/PageBanner.jsx';
-import HomeContact from '../components/HomeContact.jsx';
 import team from '../data/team.json';
 
-const LINKEDIN_ICON = '/images/icons/linkedin_blue.svg';
+function TeamCard({ member }) {
+  const bio = Array.isArray(member.bio) ? member.bio.join(' ') : member.bio || '';
 
-function TeamItem({ member }) {
-  const fullName = `${member.name}, ${member.title}`;
   return (
-    <div className="meet-item">
-      <div className="item-left">
-        {member.linkedin ? (
-          <a href={member.linkedin} target="_blank" rel="noreferrer" aria-label={`${member.name} on LinkedIn`}>
-            <img className="avatar-img" src={member.avatar} alt={member.name} />
+    <article className="team-card card">
+      <div
+        className="team-card-avatar"
+        style={{ backgroundImage: `url('${member.avatar}')` }}
+        role="img"
+        aria-label={member.name}
+      />
+      <div className="team-card-body">
+        <h3>{member.name}</h3>
+        <div className="team-card-role">{member.title}</div>
+        <p className="team-card-bio">{bio}</p>
+        {member.linkedin && (
+          <a
+            className="team-card-linkedin"
+            href={member.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${member.name} on LinkedIn`}
+          >
+            <img src="/images/icons/linkedin_blue.svg" alt="" aria-hidden="true" />
+            <span>Connect on LinkedIn</span>
           </a>
-        ) : (
-          <img className="avatar-img" src={member.avatar} alt={member.name} />
         )}
       </div>
-      <div className="item-right">
-        <div className="name">
-          {member.linkedin ? (
-            <a href={member.linkedin} target="_blank" rel="noreferrer">
-              {fullName}
-              <img src={LINKEDIN_ICON} alt="LinkedIn" />
-            </a>
-          ) : (
-            <span>{fullName}</span>
-          )}
-        </div>
-        {member.bio.map((para, i) => (
-          <p key={i}>{para}</p>
-        ))}
-      </div>
-    </div>
+    </article>
   );
 }
 
 export default function MeetTheTeam() {
   return (
     <main className="meet-page">
-      <PageBanner image="/images/hero/meet_main.png" title="Amergy Solar A Long Term Partner">
+      <PageBanner
+        image="/images/hero/meet_main.png"
+        title="Executive Leadership"
+        eyebrow="Meet The Team"
+      >
         <p>
-          We believe the future of alternative energy rests in our simple and
-          accessible solar power systems. Since 2009, our experienced project
-          management teams have led over 9,000 homeowners and 300 commercial
-          and government entities through the financing and installation
-          process. We provide affordable solutions to help homeowners and
-          businesses lower energy costs and protect the environment.
+          The experienced team behind Amergy Solar — driving every project
+          from financing and design through interconnection and long-term
+          operations.
         </p>
       </PageBanner>
 
       <section className="meet-the-team-part">
         <div className="container">
-          <h2>Meet The Team</h2>
-          {team.map((m) => (
-            <TeamItem key={m.id} member={m} />
-          ))}
+          <div className="team-grid">
+            {team.map((m) => (
+              <TeamCard key={m.id} member={m} />
+            ))}
+          </div>
         </div>
       </section>
-
-      <HomeContact />
     </main>
   );
 }

@@ -1,147 +1,201 @@
 @use '../variables' as *;
 
-// Ported from reference/amergysolar-wp/assets/css/about_us.scss
 .about-us-page {
-  .img-text-section {
-    margin-top: 60px;
+  background: $brand-bg;
 
-    .container > .row {
-      display: block; // stacked rows so part-img-text can alternate naturally
-    }
+  // ---------- Expertise ----------
+  .about-expertise {
+    padding: 88px 0;
 
-    .part-img-text {
-      display: flex;
-      flex-wrap: wrap;
-      width: 100%;
-      margin-bottom: 60px;
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 64px;
       align-items: center;
+    }
 
-      .part-text {
-        width: 40%;
-        padding-right: 30px;
+    .expertise-text {
+      .section-title { margin: 8px 0 14px; }
+      .section-lead { margin-bottom: 28px; }
+    }
 
-        h3 {
-          font-size: 28px;
-          font-weight: bold;
-          color: #000;
-          margin: 5px 0 18px;
-        }
-      }
+    .expertise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
 
-      .p-item {
-        font-weight: bold;
-        margin-bottom: 14px;
-        padding-left: 30px;
-        position: relative;
+      li {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        font-size: 15px;
         line-height: 1.55;
+        color: $brand-text;
 
-        .check-img {
-          width: 20px;
-          position: absolute;
-          left: 0;
-          top: 4px;
+        strong {
+          color: $brand-dark;
+          font-weight: 700;
         }
 
-        span {
-          font-weight: 400;
-          color: $brand-text;
-        }
-      }
+        .check {
+          width: 26px;
+          height: 26px;
+          border-radius: 50%;
+          background: rgba($brand-accent, 0.2);
+          color: $brand-accent-strong;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          margin-top: 2px;
 
-      .part-img {
-        width: 60%;
-        .img {
-          width: 100%;
-          height: 420px;
-          background-repeat: no-repeat;
-          background-size: cover;
-          background-position: center;
-          border-radius: 14px;
+          svg { width: 16px; height: 16px; }
         }
-      }
-
-      &:nth-child(2n) {
-        .part-text {
-          order: 1;
-          padding-right: 0;
-          padding-left: 40px;
-        }
-        .part-img { order: 0; }
-      }
-
-      &:nth-child(2n + 1) {
-        .part-text { order: 0; padding-right: 30px; padding-left: 0; }
-        .part-img { order: 1; }
       }
     }
 
-    @include md {
-      margin-top: 30px;
-      .part-img-text {
-        margin-bottom: 30px;
-        .part-text, .part-img {
-          width: 100%;
-          padding: 0;
-          margin-bottom: 18px;
-          order: 0 !important;
-        }
-        .part-img .img { height: 220px; }
-      }
-    }
-  }
-
-  .img-text-section-small {
-    margin: 60px 0;
-
-    .main-img-small {
+    .expertise-image .img {
       width: 100%;
-      height: 320px;
+      height: 440px;
       background-repeat: no-repeat;
       background-size: cover;
       background-position: center;
-      position: relative;
-
-      .over {
-        position: absolute;
-        inset: 0;
-        background: $overlay-dark;
-      }
-
-      .main-text-small {
-        position: relative;
-        text-align: center;
-        color: #fff;
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 6% 20px 0;
-
-        p { font-size: 28px; line-height: 1.4; }
-      }
+      border-radius: $radius-card;
+      box-shadow: $shadow-card-hover;
     }
 
     @include md {
-      .main-img-small {
-        height: 250px;
-        .main-text-small p { font-size: 20px; }
-      }
+      padding: 50px 0;
+      .expertise-grid { grid-template-columns: 1fr; gap: 32px; }
+      .expertise-image .img { height: 260px; }
     }
   }
 
-  .meet-team-section {
-    padding: 50px 0 10px;
+  // ---------- Stat strip ----------
+  .about-stats {
+    padding: 0 0 64px;
 
-    .section-head {
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .stat-card {
       text-align: center;
-      margin-bottom: 30px;
+      padding: 28px 20px;
 
-      h2 {
+      .stat-value {
         font-size: 32px;
-        font-weight: bold;
-        color: #000;
-        margin-bottom: 10px;
+        font-weight: 800;
+        color: $brand-indigo;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+      .stat-label {
+        color: $brand-muted;
+        font-size: 13.5px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
       }
     }
 
-    .meet-item { margin-bottom: 50px; }
+    @include lg {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @include md {
+      padding: 0 0 40px;
+      .stat-card .stat-value { font-size: 26px; }
+    }
+  }
+
+  // ---------- Why Choose ----------
+  .about-why {
+    padding: 64px 0 88px;
+    background: #fff;
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .why-card {
+      padding: 32px 28px;
+      h3 {
+        font-size: 18px;
+        color: $brand-dark;
+        margin: 6px 0 10px;
+        font-weight: 700;
+      }
+      p {
+        color: $brand-muted;
+        font-size: 14.5px;
+        line-height: 1.65;
+        margin: 0;
+      }
+    }
+
+    @include lg {
+      .why-grid { grid-template-columns: 1fr; }
+    }
+    @include md {
+      padding: 50px 0 60px;
+    }
+  }
+
+  // ---------- Team preview ----------
+  .about-team-preview {
+    padding: 80px 0 100px;
+
+    .team-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-bottom: 36px;
+    }
+
+    .team-preview-card {
+      padding: 24px;
+      text-align: center;
+
+      .avatar {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        margin: 0 auto 16px;
+        background-size: cover;
+        background-position: center;
+        background-color: $brand-bg-grey;
+        border: 4px solid rgba($brand-indigo, 0.08);
+      }
+      h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: $brand-dark;
+        margin: 0 0 4px;
+      }
+      .role {
+        font-size: 12.5px;
+        color: $brand-accent-strong;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-weight: 600;
+      }
+    }
+
+    .team-preview-cta {
+      text-align: center;
+    }
+
+    @include lg {
+      .team-preview-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @include md {
+      padding: 50px 0 60px;
+      .team-preview-grid { grid-template-columns: 1fr; }
+    }
   }
 }

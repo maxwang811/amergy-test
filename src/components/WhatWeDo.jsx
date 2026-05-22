@@ -1,44 +1,52 @@
-const FEATURES = [
-  {
-    icon: '/images/icons/check.svg',
-    title: 'Leveraging solar energy to generate revenue and savings.',
-    body: 'Engineering, procurement, design, construction, interconnection, and long-term operations.',
-  },
-  {
-    icon: '/images/icons/check.svg',
-    title: 'Power purchase agreement financing, immediate cash flow, energy savings with no capital expense.',
-    body: 'Consistent, performant and dependable energy generation for decades.',
-  },
-  {
-    icon: '/images/icons/check.svg',
-    title: 'Integrate Advanced Monitoring & Asset Management',
-    body: 'Consistent, performant and dependable energy generation for decades.',
-  },
+/**
+ * "Engineering Tomorrow's Energy Infrastructure" — two-column image+text
+ * block that lives on the Home page.
+ */
+const BULLETS = [
+  'End-to-end engineering, procurement, design, and construction.',
+  'Power-purchase agreement financing with no capital expense.',
+  'Advanced monitoring and long-term asset management.',
+  'Consistent, dependable energy generation for decades.',
 ];
 
 export default function WhatWeDo() {
   return (
-    <section className="what-we-do">
+    <section className="engineering-section">
       <div className="container">
-        <div className="section-head">
-          <h2>What We Do</h2>
-          <p>
-            Amergy Solar delivers reliable, turnkey solar projects for
-            commercial and industrial clients — from financing and design
-            through interconnection and long-term operations.
-          </p>
-        </div>
+        <div className="engineering-grid">
+          <div className="engineering-text">
+            <span className="section-eyebrow">What We Do</span>
+            <h2 className="section-title">
+              Engineering Tomorrow's Energy Infrastructure
+            </h2>
+            <p className="section-lead">
+              Amergy Solar delivers reliable, turnkey solar projects for
+              commercial and industrial clients — from financing and design
+              through interconnection and long-term operations.
+            </p>
 
-        <div className="features">
-          {FEATURES.map((f) => (
-            <article key={f.title} className="feature">
-              <div className="feature-icon">
-                <img src={f.icon} alt="" aria-hidden="true" />
-              </div>
-              <h3>{f.title}</h3>
-              <p>{f.body}</p>
-            </article>
-          ))}
+            <ul className="engineering-bullets">
+              {BULLETS.map((line) => (
+                <li key={line}>
+                  <span className="check" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="engineering-image">
+            <div
+              className="img"
+              style={{ backgroundImage: "url('/images/portfolio/commercial_main.jpg')" }}
+              role="img"
+              aria-label="Solar engineering on a commercial rooftop"
+            />
+          </div>
         </div>
       </div>
     </section>

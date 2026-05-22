@@ -1,21 +1,5 @@
 @use 'variables' as *;
 
-@font-face {
-  font-family: 'Tahoma';
-  src: url('/fonts/Tahoma.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Tahoma Bold';
-  src: url('/fonts/Tahoma_Bold.ttf') format('truetype');
-  font-weight: bold;
-  font-style: normal;
-  font-display: swap;
-}
-
 *,
 *::before,
 *::after {
@@ -26,16 +10,17 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: #ffffff;
+  background: $brand-bg;
 }
 
 body {
   font-family: $font-base;
   color: $brand-text;
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.01em;
 }
 
 a {
@@ -57,6 +42,9 @@ h1, h2, h3, h4, h5, h6 {
   margin: 0;
   font-family: $font-base;
   color: $brand-dark;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
 p {
@@ -67,4 +55,8 @@ ul {
   list-style: none;
   padding: 0;
   margin: 0;
+}
+
+input, textarea, select {
+  font-family: inherit;
 }

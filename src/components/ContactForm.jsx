@@ -130,7 +130,7 @@ export default function ContactForm({ submitLabel = 'SEND' }) {
       <div className="send-row">
         <button
           type="submit"
-          className="send"
+          className="btn btn-secondary send"
           disabled={status.state === 'loading'}
         >
           {status.state === 'loading' ? 'SENDING…' : submitLabel}

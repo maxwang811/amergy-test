@@ -4,8 +4,8 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: $brand-primary;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  background: #fff;
+  border-bottom: 1px solid $brand-border;
   height: $header-height;
   display: flex;
   align-items: center;
@@ -22,59 +22,58 @@
   gap: 24px;
 }
 
-.site-header-left {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
-
 .brand {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
+
   .brand-logo {
-    height: 44px;
+    height: 42px;
     width: auto;
   }
 }
 
-.brand-phone {
-  color: #fff;
-  font-weight: bold;
-  font-size: 15px;
-  letter-spacing: 0.3px;
-  white-space: nowrap;
-
-  &:hover { color: $brand-accent; }
-}
-
 .site-nav {
+  display: flex;
+  align-items: center;
+
   ul {
     display: flex;
     align-items: center;
-    gap: 26px;
+    gap: 32px;
   }
 
   .site-nav-link {
-    color: #fff;
-    text-transform: uppercase;
-    font-size: 13.5px;
-    letter-spacing: 0.4px;
-    padding: 5px 2px;
+    color: $brand-dark;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    padding: 8px 2px;
     border-bottom: 2px solid transparent;
     transition: color 0.15s ease, border-color 0.15s ease;
 
-    &:hover,
+    &:hover {
+      color: $brand-indigo;
+    }
+
     &.active {
-      color: $brand-accent;
+      color: $brand-dark;
       border-bottom-color: $brand-accent;
+      font-weight: 600;
     }
   }
+
+  .site-nav-cta-mobile { display: none; }
+}
+
+.site-header-cta {
+  flex-shrink: 0;
 }
 
 .nav-toggle {
   display: none;
   background: transparent;
-  border: 1px solid #fff;
+  border: 1px solid $brand-border;
   border-radius: 6px;
   width: 42px;
   height: 36px;
@@ -85,9 +84,18 @@
     display: block;
     width: 22px;
     height: 2px;
-    background: #fff;
+    background: $brand-dark;
     margin: 4px auto;
     transition: 0.2s;
+  }
+}
+
+@include lg {
+  .site-nav ul {
+    gap: 22px;
+  }
+  .site-nav .site-nav-link {
+    font-size: 13.5px;
   }
 }
 
@@ -95,18 +103,19 @@
   .site-header {
     height: 64px;
   }
-  .brand-phone { display: none; }
   .nav-toggle { display: inline-block; }
+  .site-header-cta { display: none; }
 
   .site-nav {
     position: absolute;
     top: 64px;
     left: 0;
     right: 0;
-    background: $brand-primary;
-    padding: 16px 0;
+    background: #fff;
+    padding: 12px 0;
     display: none;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 8px 20px rgba(15, 27, 45, 0.08);
+    border-bottom: 1px solid $brand-border;
 
     &.is-open { display: block; }
 
@@ -119,8 +128,16 @@
     .site-nav-link {
       display: block;
       text-align: center;
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 14px 0;
+      border-bottom: 1px solid $brand-border;
+    }
+
+    .site-nav-cta-mobile {
+      display: flex;
+      justify-content: center;
+      padding: 14px 0;
+
+      .btn { width: 80%; max-width: 280px; }
     }
   }
 }

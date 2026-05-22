@@ -13,9 +13,10 @@ export default function NewsPost() {
   return (
     <main className="post-page">
       <div className="container">
-        <article className="post">
+        <article className="post card">
           <div className="post-meta">
-            {post.category}, {formatPostDate(post.date)}
+            <span className="post-category">{post.category}</span>
+            <span className="post-date">{formatPostDate(post.date)}</span>
           </div>
           <h1>{post.title}</h1>
           {post.image && (

@@ -1,26 +1,48 @@
-// Brand palette extracted from the original Amergy Solar WordPress theme.
-$brand-primary:   #575D9E; // Amergy purple/blue
-$brand-accent:    #F6BB20; // Amergy gold
-$brand-dark:      #333333;
-$brand-text:      #484848;
-$brand-muted:     #888888;
-$brand-bg:        #ffffff;
-$brand-bg-soft:   #f7f7f7;
-$brand-bg-grey:   #f2f2f2;
-$brand-border:    #e2e2e2;
-$overlay-dark:    rgba(0, 0, 0, 0.30);
-$overlay-soft:    rgba(0, 0, 0, 0.20);
+// Amergy Solar redesigned palette: clean navy + gold corporate system.
+$brand-navy:      #0F1B2D;
+$brand-indigo:    #2F3A8C;
+$brand-indigo-strong: #232C6E;
+$brand-accent:    #F5C542;
+$brand-accent-strong: #E0B021;
 
-$font-base:   'Tahoma', Helvetica, Arial, sans-serif;
-$font-bold:   'Tahoma Bold', 'Tahoma', Helvetica, Arial, sans-serif;
+$brand-bg:        #F7F8FA;
+$brand-bg-soft:   #FFFFFF;
+$brand-bg-grey:   #EEF1F5;
+$brand-card:      #FFFFFF;
 
-$header-height: 80px;
-$container-max: 1140px;
-$container-pad: 15px;
+$brand-dark:      #111827;
+$brand-text:      #374151;
+$brand-muted:     #6B7280;
+$brand-border:    #E5E7EB;
 
+// Legacy aliases so any unmigrated partial keeps compiling
+$brand-primary:   $brand-indigo;
+
+$overlay-dark:    rgba(15, 27, 45, 0.65);
+$overlay-soft:    rgba(15, 27, 45, 0.35);
+
+$shadow-card:        0 8px 24px rgba(15, 27, 45, 0.08);
+$shadow-card-hover:  0 14px 30px rgba(15, 27, 45, 0.14);
+$shadow-soft:        0 2px 8px rgba(15, 27, 45, 0.06);
+
+$radius-card:     14px;
+$radius-pill:     999px;
+$radius-md:       8px;
+
+$font-base:   'Inter', 'Helvetica Neue', Arial, sans-serif;
+$font-bold:   $font-base;
+
+$header-height: 76px;
+$container-max: 1200px;
+$container-pad: 20px;
+
+$breakpoint-sm: 640px;
 $breakpoint-md: 768px;
 $breakpoint-lg: 992px;
 
+@mixin sm {
+  @media (max-width: $breakpoint-sm) { @content; }
+}
 @mixin md {
   @media (max-width: $breakpoint-md) { @content; }
 }

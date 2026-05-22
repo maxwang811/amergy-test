@@ -1,17 +1,12 @@
 import { Link } from 'react-router-dom';
 
 /**
- * Home hero — mirrors the live site's "Reliable Energy. Turnkey Solutions.
- * Real Savings." block. Uses the local home.mp4 background for motion; falls
- * back to a darkened image if the video can't play.
+ * Home hero — dark navy solar-panel banner with gold-accented headline.
  */
 export default function HomeHero() {
   return (
     <section className="home-hero">
       <div className="hero-media" aria-hidden="true">
-        {/* The original site uses /video/home.mp4 (~34 MB, stored via Git LFS).
-            We keep the <video> tag for parity, but supply a poster image so the
-            hero looks identical even if the video file is not yet downloaded. */}
         <video
           src="/video/home.mp4"
           autoPlay
@@ -27,8 +22,10 @@ export default function HomeHero() {
 
       <div className="container">
         <div className="hero-content">
+          <span className="hero-eyebrow">Commercial &amp; Industrial Solar</span>
           <h1>
-            Reliable Energy. <span>Turnkey Solutions.</span> Real Savings.
+            Reliable Energy. <span className="accent">Turnkey Solutions.</span>{' '}
+            Real Savings.
           </h1>
           <p>
             Amergy Solar specializes in serving the commercial and industrial
@@ -37,8 +34,11 @@ export default function HomeHero() {
             projects.
           </p>
           <div className="cta-row">
-            <Link to="/about-us" className="loading-more">
-              Learn
+            <Link to="/contact-us" className="btn btn-secondary btn-lg">
+              Get in Touch
+            </Link>
+            <Link to="/about-us" className="btn btn-ghost btn-lg">
+              Learn More
             </Link>
           </div>
         </div>

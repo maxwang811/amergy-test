@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home', end: true },
   { to: '/about-us', label: 'About Us' },
-  { to: '/meet-the-team', label: 'Meet The Team' },
   { to: '/projects-gallery', label: 'Project Portfolio' },
-  { to: '/contact-us', label: 'Contact Us' },
+  { to: '/meet-the-team', label: 'Meet The Team' },
   { to: '/news-list', label: 'News' },
 ];
 
@@ -17,18 +16,13 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <div className="site-header-left">
-          <NavLink to="/" className="brand" aria-label="Amergy Solar">
-            <img
-              className="brand-logo"
-              src="/images/misc/amergy-solar-150x58-1.png"
-              alt="Amergy Solar"
-            />
-          </NavLink>
-          <a className="brand-phone" href="tel:8668577875">
-            (866) 857-7875
-          </a>
-        </div>
+        <NavLink to="/" className="brand" aria-label="Amergy Solar" onClick={closeMenu}>
+          <img
+            className="brand-logo"
+            src="/images/misc/amergy-solar-150x58-1.png"
+            alt="Amergy Solar"
+          />
+        </NavLink>
 
         <button
           type="button"
@@ -58,8 +52,19 @@ export default function Header() {
                 </NavLink>
               </li>
             ))}
+            <li className="site-nav-cta-mobile">
+              <Link to="/contact-us" onClick={closeMenu} className="btn btn-primary btn-sm">
+                Contact Us
+              </Link>
+            </li>
           </ul>
         </nav>
+
+        <div className="site-header-cta">
+          <Link to="/contact-us" className="btn btn-primary btn-sm">
+            Contact Us
+          </Link>
+        </div>
       </div>
     </header>
   );

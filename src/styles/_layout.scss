@@ -1,7 +1,5 @@
 @use 'variables' as *;
 
-// Minimal Bootstrap-style grid shim — mimics the .container / .row / .col-md-* classes
-// that the original WordPress templates use, so the ported markup keeps working.
 .container {
   width: 100%;
   max-width: $container-max;
@@ -34,25 +32,25 @@
 }
 
 main {
-  // Page content sits below the fixed header.
   padding-top: 0;
+  min-height: 60vh;
 }
 
 .page-section {
-  padding: 60px 0;
+  padding: 80px 0;
 
   @include md {
-    padding: 40px 0;
+    padding: 50px 0;
   }
 }
 
-// Shared hero band used by all interior pages (.main-img-part from the WP theme).
+// Shared dark navy hero band used by all interior pages.
 .main-img-part {
   position: relative;
 
   .main-img {
     width: 100%;
-    height: 460px;
+    height: 360px;
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -62,7 +60,12 @@ main {
   .over {
     position: absolute;
     inset: 0;
-    background: $overlay-dark;
+    background: linear-gradient(
+      120deg,
+      rgba(15, 27, 45, 0.92) 0%,
+      rgba(15, 27, 45, 0.78) 55%,
+      rgba(15, 27, 45, 0.6) 100%
+    );
   }
 
   .container {
@@ -72,33 +75,46 @@ main {
 
   .main-text-part {
     position: absolute;
-    top: 45%;
+    top: 50%;
     transform: translateY(-50%);
     color: #fff;
-    width: 60%;
+    width: 70%;
+    max-width: 760px;
 
-    h1 {
-      font-size: 38px;
-      font-weight: bold;
-      color: #fff;
-      margin-bottom: 18px;
-      line-height: 1.15;
+    .eyebrow {
+      display: inline-block;
+      color: $brand-accent;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 14px;
     }
 
-    p {
-      font-size: 16px;
+    h1 {
+      font-size: 44px;
+      font-weight: 800;
       color: #fff;
-      line-height: 1.45;
+      margin-bottom: 14px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    p, div {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.55;
       margin-bottom: 0;
     }
   }
 
   @include md {
-    .main-img { height: 280px; }
+    .main-img { height: 240px; }
     .main-text-part {
       width: 100%;
-      padding: 0 10px;
-      h1 { font-size: 26px; }
+      padding: 0 4px;
+      h1 { font-size: 28px; }
+      p, div { font-size: 14px; }
     }
   }
 }

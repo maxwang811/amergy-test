@@ -1,108 +1,132 @@
+import PageBanner from '../components/PageBanner.jsx';
 import ContactForm from '../components/ContactForm.jsx';
 import OfficeMap from '../components/OfficeMap.jsx';
 
-// Approximate coordinates for each Amergy Solar office.
-const EAST_MARKERS = [
+const CONTACT_METHODS = [
   {
-    position: { lat: 40.3826, lng: -74.5546 },
-    title: 'Amergy Solar HQ — Monmouth Junction NJ',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 4h3l2 5-2.5 1.5a11 11 0 005 5L14 13l5 2v3a2 2 0 01-2 2A14 14 0 013 6a2 2 0 012-2z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      </svg>
+    ),
+    title: 'Call Directly',
+    subtitle: 'Mon–Fri, 9:00am–6:00pm ET',
+    value: '(866) 857-7875',
+    href: 'tel:8668577875',
   },
   {
-    position: { lat: 40.7531, lng: -73.9826 },
-    title: 'Amergy Solar — New York NY',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M3 7l9 6 9-6" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      </svg>
+    ),
+    title: 'Email Support',
+    subtitle: 'We respond within one business day.',
+    value: 'info@amergysolar.com',
+    href: 'mailto:info@amergysolar.com',
   },
 ];
 
-const WEST_MARKERS = [
+const OFFICES = [
   {
-    position: { lat: 33.6790, lng: -117.8463 },
-    title: 'Amergy Solar — Irvine CA',
+    label: 'Headquarters',
+    city: 'Monmouth Junction, NJ',
+    address: '1100 Cornwall Road, Suite 202, Monmouth Junction NJ 08852',
+    image: '/images/portfolio/commercial_main.jpg',
   },
+  {
+    label: 'New York Office',
+    city: 'New York, NY',
+    address: '295 Madison Avenue, 12th Floor, New York NY 10017',
+    image: '/images/portfolio/Jersey City, NJ 1MW.jpg',
+  },
+  {
+    label: 'California Office',
+    city: 'Irvine, CA',
+    address: '2030 Main Street, Suite 1300, Irvine CA 92614',
+    image: '/images/portfolio/Bakery Field, CA 2.1MW.jpg',
+  },
+];
+
+const ALL_MARKERS = [
+  { position: { lat: 40.3826, lng: -74.5546 }, title: 'Amergy Solar HQ — Monmouth Junction NJ' },
+  { position: { lat: 40.7531, lng: -73.9826 }, title: 'Amergy Solar — New York NY' },
+  { position: { lat: 33.6790, lng: -117.8463 }, title: 'Amergy Solar — Irvine CA' },
 ];
 
 export default function ContactUs() {
   return (
     <main className="contact-page">
-      <div className="container">
-        <h3>
-          <a
-            href="https://www.linkedin.com/company/amergy-solar/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Contact Us
-            <img src="/images/icons/linkedin_blue.svg" alt="LinkedIn" />
-          </a>
-        </h3>
+      <PageBanner
+        image="/images/hero/contact.jpg"
+        title="Get in Touch"
+        eyebrow="Contact Us"
+      >
+        <p>
+          Reach out for a project consultation, financing question, or a free
+          assessment of your facility's solar potential.
+        </p>
+      </PageBanner>
 
-        <div className="lead">
-          You're welcome to contact us through phone, email, or the message
-          form below. We're here to assist you!
-          <div className="channels">
-            <span>Phone: (866) 857-7875</span>
-            <span>Email: info@amergysolar.com</span>
+      <section className="contact-methods">
+        <div className="container">
+          <div className="contact-methods-grid">
+            {CONTACT_METHODS.map((m) => (
+              <a className="contact-method-card card" key={m.title} href={m.href}>
+                <span className="card-icon">{m.icon}</span>
+                <div className="contact-method-text">
+                  <span className="contact-method-eyebrow">{m.title}</span>
+                  <h3>{m.value}</h3>
+                  <p>{m.subtitle}</p>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
+      </section>
 
-        <ContactForm />
-
-        <div className="row maps-row">
-          <div className="col-md-6">
-            <div className="map-block">
-              <div className="map-title">Amergy East Coast</div>
-              <div className="map-des-part">
-                <div className="map-title-2">Headquarter</div>
-                <div className="map-des">
-                  <p>
-                    1100 Cornwall Road
-                    <br />
-                    Suite 202
-                    <br />
-                    Monmouth Junction NJ 08852
-                  </p>
-                </div>
-
-                <div className="map-title-2">NY Office</div>
-                <div className="map-des">
-                  <p>
-                    295 Madison Avenue
-                    <br />
-                    12th Floor
-                    <br />
-                    New York NY 10017
-                  </p>
-                </div>
-              </div>
-
-              <div className="map">
-                <OfficeMap markers={EAST_MARKERS} zoom={8} />
-              </div>
+      <section className="contact-body">
+        <div className="container">
+          <div className="contact-body-grid">
+            <div className="contact-form-card card">
+              <span className="section-eyebrow">Send a Message</span>
+              <h2 className="section-title">We're here to help</h2>
+              <p className="section-lead">
+                Tell us about your facility and we'll be in touch within one
+                business day.
+              </p>
+              <ContactForm submitLabel="SEND MESSAGE" />
             </div>
-          </div>
 
-          <div className="col-md-6">
-            <div className="map-block">
-              <div className="map-title">Amergy West Coast</div>
-              <div className="map-des-part">
-                <div className="map-title-2">CA Office</div>
-                <div className="map-des">
-                  <p>
-                    2030 Main Street
-                    <br />
-                    Suite 1300
-                    <br />
-                    Irvine CA 92614
-                  </p>
-                </div>
-              </div>
+            <div className="contact-offices">
+              <span className="section-eyebrow">Our Offices</span>
+              <h2 className="section-title">Visit us in person</h2>
+              <ul className="office-list">
+                {OFFICES.map((o) => (
+                  <li className="office-card card" key={o.label}>
+                    <div
+                      className="office-card-thumb"
+                      style={{ backgroundImage: `url('${o.image}')` }}
+                      role="img"
+                      aria-label={o.city}
+                    />
+                    <div className="office-card-body">
+                      <span className="office-card-label">{o.label}</span>
+                      <h4>{o.city}</h4>
+                      <p>{o.address}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
 
-              <div className="map">
-                <OfficeMap markers={WEST_MARKERS} zoom={12} />
+              <div className="office-map card">
+                <OfficeMap markers={ALL_MARKERS} zoom={4} />
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

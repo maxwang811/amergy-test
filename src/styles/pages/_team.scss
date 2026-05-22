@@ -1,79 +1,83 @@
 @use '../variables' as *;
 
-// Ported from reference/amergysolar-wp/assets/css/meet_page.scss
 .meet-page {
-  .meet-the-team-part {
-    margin: 50px 0;
+  background: $brand-bg;
 
-    h2 {
-      font-size: 32px;
-      font-weight: bold;
-      color: #000;
-      margin-bottom: 30px;
+  .meet-the-team-part {
+    padding: 80px 0 100px;
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
     }
 
-    .meet-item {
-      display: flex;
-      margin: 28px 0 36px;
-      gap: 24px;
-
-      .item-left {
-        width: 25%;
-        flex-shrink: 0;
-
-        .avatar-img {
-          width: 100%;
-          max-width: 240px;
-          border-radius: 8px;
-        }
-      }
-
-      .item-right {
-        width: 75%;
-        margin: auto 0;
-
-        .name {
-          font-weight: bold;
-          font-size: 19px;
-          margin-bottom: 14px;
-          color: $brand-dark;
-
-          a { color: $brand-dark; display: inline-flex; align-items: center; }
-          img {
-            margin-left: 14px;
-            width: 22px;
-            display: inline-block;
-            vertical-align: middle;
-          }
-        }
-
-        p {
-          line-height: 1.55;
-          color: $brand-text;
-          margin-bottom: 12px;
-        }
-      }
+    @include lg {
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @include md {
+      padding: 50px 0 60px;
+      .team-grid { grid-template-columns: 1fr; }
     }
   }
 
-  @include md {
-    .meet-the-team-part {
-      margin: 25px 12px;
+  .team-card {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
 
-      .meet-item {
-        display: block;
+    .team-card-avatar {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-size: cover;
+      background-position: center top;
+      background-color: $brand-bg-grey;
+    }
 
-        .item-left {
-          width: 100%;
-          margin-bottom: 14px;
-          .avatar-img {
-            max-width: 100%;
-          }
-        }
-        .item-right {
-          width: 100%;
-          .name { text-align: center; }
-        }
+    .team-card-body {
+      padding: 24px 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      h3 {
+        font-size: 20px;
+        font-weight: 700;
+        color: $brand-dark;
+        margin: 0;
+      }
+      .team-card-role {
+        font-size: 12.5px;
+        color: $brand-accent-strong;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .team-card-bio {
+        color: $brand-muted;
+        font-size: 14.5px;
+        line-height: 1.6;
+        margin: 0;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .team-card-linkedin {
+        margin-top: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: $brand-indigo;
+
+        img { width: 18px; height: 18px; }
+
+        &:hover { color: $brand-accent-strong; }
       }
     }
   }

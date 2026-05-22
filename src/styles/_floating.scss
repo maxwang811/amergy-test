@@ -2,42 +2,50 @@
 
 .floating-actions {
   position: fixed;
-  right: 18px;
-  bottom: 30px;
+  right: 20px;
+  bottom: 28px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   z-index: 900;
 
   a, button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
-    background: $brand-primary;
+    background: $brand-indigo;
     color: #fff;
     border: none;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 18px rgba(15, 27, 45, 0.25);
     transition: background 0.15s ease, transform 0.15s ease;
 
-    img { width: 22px; height: 22px; }
+    img {
+      width: 20px;
+      height: 20px;
+      filter: brightness(0) invert(1);
+    }
 
     &:hover {
       background: $brand-accent;
+      color: $brand-navy;
       transform: translateY(-2px);
+      img { filter: none; }
     }
   }
 
   .to-top {
-    background: rgba(0, 0, 0, 0.55);
+    background: $brand-navy;
     font-size: 18px;
     line-height: 1;
+    font-weight: 700;
   }
 
   @include md {
-    right: 12px;
-    bottom: 18px;
+    right: 14px;
+    bottom: 20px;
+    a, button { width: 42px; height: 42px; }
   }
 }

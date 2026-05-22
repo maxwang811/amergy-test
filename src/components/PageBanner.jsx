@@ -1,8 +1,7 @@
 /**
- * Shared hero band rendered at the top of interior pages.
- * Matches the .main-img-part block from the original WP theme.
+ * Shared dark-navy hero band rendered at the top of every interior page.
  */
-export default function PageBanner({ image, title, children, height }) {
+export default function PageBanner({ image, title, eyebrow, children, height }) {
   const style = {
     backgroundImage: `url('${image}')`,
     ...(height ? { height } : {}),
@@ -14,6 +13,7 @@ export default function PageBanner({ image, title, children, height }) {
         <div className="over" />
         <div className="container">
           <div className="main-text-part">
+            {eyebrow && <span className="eyebrow">{eyebrow}</span>}
             <h1>{title}</h1>
             {children && <div>{children}</div>}
           </div>

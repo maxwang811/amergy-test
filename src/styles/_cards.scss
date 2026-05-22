@@ -1,15 +1,18 @@
 @use 'variables' as *;
 
+// ---- Generic card ----
 .card {
   background: $brand-card;
   border-radius: $radius-card;
   box-shadow: $shadow-card;
-  padding: 28px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  border: 1px solid rgba(15, 27, 45, 0.04);
+  padding: 36px;
+  border: 0;
+  transition:
+    transform 0.32s $ease-out,
+    box-shadow 0.32s $ease-out;
 
   &:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
     box-shadow: $shadow-card-hover;
   }
 }
@@ -17,74 +20,90 @@
 .card-flat {
   background: $brand-card;
   border-radius: $radius-card;
-  box-shadow: $shadow-soft;
-  padding: 24px;
+  box-shadow: none;
+  padding: 28px;
   border: 1px solid $brand-border;
 }
 
+// ---- Section heads ----
 .card-eyebrow,
 .section-eyebrow {
   display: inline-block;
+  color: $brand-muted;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+}
+
+.section-eyebrow-accent {
+  display: inline-block;
   color: $brand-accent-strong;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  margin-bottom: 12px;
+  letter-spacing: 0.16em;
+  margin-bottom: 14px;
 }
 
 .section-title {
-  font-size: 36px;
-  font-weight: 800;
+  font-size: 56px;
+  font-weight: 600;
   color: $brand-dark;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  margin: 0 0 14px;
+  letter-spacing: -0.025em;
+  line-height: 1.07;
+  margin: 0 0 18px;
 
-  @include md { font-size: 26px; }
+  @include lg { font-size: 44px; }
+  @include md { font-size: 34px; }
 }
 
 .section-lead {
-  font-size: 16px;
+  font-size: 21px;
   color: $brand-muted;
-  line-height: 1.65;
+  line-height: 1.5;
   margin: 0;
+  letter-spacing: -0.012em;
 
-  @include md { font-size: 15px; }
+  @include md { font-size: 17px; }
 }
 
 .section-head {
   text-align: center;
-  max-width: 760px;
-  margin: 0 auto 48px;
+  max-width: 820px;
+  margin: 0 auto 72px;
 
   &.is-left {
     text-align: left;
     margin-left: 0;
     margin-right: 0;
   }
+
+  @include md { margin-bottom: 48px; }
 }
 
+// ---- Icon containers ----
 .card-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: rgba($brand-accent, 0.18);
-  color: $brand-accent-strong;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: transparent;
+  color: $brand-dark;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 
   img { width: 26px; height: 26px; }
-  svg { width: 24px; height: 24px; }
+  svg { width: 28px; height: 28px; stroke-width: 1.6; }
 }
 
 .icon-circle-dark {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: $brand-indigo;
+  background: $brand-dark;
   color: #fff;
   display: inline-flex;
   align-items: center;

@@ -1,51 +1,68 @@
-// Amergy Solar redesigned palette: clean navy + gold corporate system.
-$brand-navy:      #0F1B2D;
-$brand-indigo:    #2F3A8C;
-$brand-indigo-strong: #232C6E;
-$brand-accent:    #F5C542;
-$brand-accent-strong: #E0B021;
+// Apple-inspired design tokens. Variable names are preserved so existing
+// partials keep compiling, but every value below is tuned for a light,
+// premium, minimal feel.
 
-$brand-bg:        #F7F8FA;
-$brand-bg-soft:   #FFFFFF;
-$brand-bg-grey:   #EEF1F5;
+// ---- Surfaces ----
+$brand-bg:        #FFFFFF;
+$brand-bg-soft:   #FBFBFD;   // Apple section "almost-white"
+$brand-bg-grey:   #F5F5F7;   // Apple feature-tile gray
 $brand-card:      #FFFFFF;
 
-$brand-dark:      #111827;
-$brand-text:      #374151;
-$brand-muted:     #6B7280;
-$brand-border:    #E5E7EB;
+// ---- Text ----
+$brand-dark:      #1D1D1F;   // Apple near-black
+$brand-text:      #424245;
+$brand-muted:     #6E6E73;
+$brand-border:    #E5E5EA;
 
-// Legacy aliases so any unmigrated partial keeps compiling
-$brand-primary:   $brand-indigo;
+// Aliases kept so unmigrated partials still compile.
+// "Navy" / "indigo" now resolve to the near-black surface system.
+$brand-navy:           #1D1D1F;
+$brand-indigo:         #1D1D1F;
+$brand-indigo-strong:  #000000;
+$brand-primary:        $brand-dark;
 
-$overlay-dark:    rgba(15, 27, 45, 0.65);
-$overlay-soft:    rgba(15, 27, 45, 0.35);
+// ---- Single refined accent (warm amber) ----
+$brand-accent:        #E0A82E;
+$brand-accent-strong: #B6841E;
 
-$shadow-card:        0 8px 24px rgba(15, 27, 45, 0.08);
-$shadow-card-hover:  0 14px 30px rgba(15, 27, 45, 0.14);
-$shadow-soft:        0 2px 8px rgba(15, 27, 45, 0.06);
+// ---- Overlays ----
+$overlay-dark:    rgba(0, 0, 0, 0.55);
+$overlay-soft:    rgba(0, 0, 0, 0.25);
 
-$radius-card:     14px;
+// ---- Shadows ----
+$shadow-card:        0 1px 2px rgba(0, 0, 0, 0.04),  0 8px 24px  rgba(0, 0, 0, 0.06);
+$shadow-card-hover:  0 4px 12px rgba(0, 0, 0, 0.06), 0 20px 40px rgba(0, 0, 0, 0.10);
+$shadow-soft:        0 1px 2px  rgba(0, 0, 0, 0.04);
+$shadow-hero:        0 30px 80px rgba(0, 0, 0, 0.18);
+
+// ---- Radii ----
+$radius-card:     18px;
+$radius-card-lg:  24px;
 $radius-pill:     999px;
-$radius-md:       8px;
+$radius-md:       12px;
 
-$font-base:   'Inter', 'Helvetica Neue', Arial, sans-serif;
-$font-bold:   $font-base;
+// ---- Typography ----
+$font-base: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+            'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-bold: $font-base;
 
-$header-height: 76px;
-$container-max: 1200px;
-$container-pad: 20px;
+// ---- Layout ----
+$header-height:   52px;
+$container-max:   1200px;
+$container-pad:   22px;
+$container-wide:  1280px;
 
+$section-pad-y:    120px;
+$section-pad-y-md: 72px;
+
+// ---- Easing ----
+$ease-out: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+// ---- Breakpoints ----
 $breakpoint-sm: 640px;
 $breakpoint-md: 768px;
 $breakpoint-lg: 992px;
 
-@mixin sm {
-  @media (max-width: $breakpoint-sm) { @content; }
-}
-@mixin md {
-  @media (max-width: $breakpoint-md) { @content; }
-}
-@mixin lg {
-  @media (max-width: $breakpoint-lg) { @content; }
-}
+@mixin sm { @media (max-width: $breakpoint-sm) { @content; } }
+@mixin md { @media (max-width: $breakpoint-md) { @content; } }
+@mixin lg { @media (max-width: $breakpoint-lg) { @content; } }

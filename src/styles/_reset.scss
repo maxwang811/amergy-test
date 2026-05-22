@@ -16,11 +16,13 @@ body {
 body {
   font-family: $font-base;
   color: $brand-text;
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 17px;
+  line-height: 1.47;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  letter-spacing: 0.01em;
+  font-feature-settings: 'kern' 1, 'ss01' 1;
+  letter-spacing: -0.003em;
+  text-rendering: optimizeLegibility;
 }
 
 a {
@@ -28,7 +30,8 @@ a {
   text-decoration: none;
 }
 
-img {
+img,
+video {
   max-width: 100%;
   display: block;
 }
@@ -42,9 +45,9 @@ h1, h2, h3, h4, h5, h6 {
   margin: 0;
   font-family: $font-base;
   color: $brand-dark;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.08;
 }
 
 p {
@@ -59,4 +62,41 @@ ul {
 
 input, textarea, select {
   font-family: inherit;
+}
+
+::selection {
+  background: rgba(29, 29, 31, 0.92);
+  color: #fff;
+}
+
+// Accessible focus ring used across buttons, links, and inputs.
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid $brand-dark;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+// ---- Scroll reveal utility ----
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s $ease-out, transform 0.8s $ease-out;
+  will-change: opacity, transform;
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

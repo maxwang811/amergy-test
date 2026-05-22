@@ -4,20 +4,20 @@
   background: $brand-bg;
 
   .meet-the-team-part {
-    padding: 80px 0 100px;
+    padding: $section-pad-y 0;
 
     .team-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
+      gap: 28px;
     }
 
     @include lg {
+      padding: $section-pad-y-md 0;
       .team-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @include md {
-      padding: 50px 0 60px;
-      .team-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; gap: 18px; }
     }
   }
 
@@ -26,6 +26,10 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    background: $brand-bg-grey;
+    border-radius: $radius-card-lg;
+    box-shadow: none;
+    transition: transform 0.32s $ease-out, box-shadow 0.32s $ease-out;
 
     .team-card-avatar {
       width: 100%;
@@ -36,49 +40,61 @@
     }
 
     .team-card-body {
-      padding: 24px 26px 28px;
+      padding: 32px 32px 36px;
       display: flex;
       flex-direction: column;
       gap: 6px;
 
       h3 {
-        font-size: 20px;
-        font-weight: 700;
+        font-size: 22px;
+        font-weight: 600;
         color: $brand-dark;
         margin: 0;
+        letter-spacing: -0.018em;
       }
       .team-card-role {
-        font-size: 12.5px;
-        color: $brand-accent-strong;
-        text-transform: uppercase;
-        letter-spacing: 0.14em;
-        font-weight: 700;
-        margin-bottom: 8px;
+        font-size: 13px;
+        color: $brand-muted;
+        font-weight: 500;
+        margin-bottom: 14px;
+        letter-spacing: -0.005em;
       }
       .team-card-bio {
-        color: $brand-muted;
-        font-size: 14.5px;
-        line-height: 1.6;
+        color: $brand-text;
+        font-size: 15.5px;
+        line-height: 1.55;
         margin: 0;
+        letter-spacing: -0.005em;
         display: -webkit-box;
         -webkit-box-orient: vertical;
-        -webkit-line-clamp: 4;
+        -webkit-line-clamp: 5;
         overflow: hidden;
         text-overflow: ellipsis;
       }
       .team-card-linkedin {
-        margin-top: 16px;
+        margin-top: 22px;
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        font-size: 13.5px;
-        font-weight: 600;
-        color: $brand-indigo;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        color: $brand-dark;
 
-        img { width: 18px; height: 18px; }
+        .arrow {
+          display: inline-block;
+          transition: transform 0.24s $ease-out;
+        }
 
-        &:hover { color: $brand-accent-strong; }
+        &:hover {
+          color: #000;
+          .arrow { transform: translateX(3px); }
+        }
       }
+    }
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: $shadow-card;
     }
   }
 }

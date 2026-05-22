@@ -12,7 +12,7 @@ function isEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-export default function ContactForm({ submitLabel = 'SEND' }) {
+export default function ContactForm({ submitLabel = 'Send' }) {
   const [values, setValues] = useState(initialState);
   const [status, setStatus] = useState({ state: 'idle', message: '' });
 
@@ -31,7 +31,7 @@ export default function ContactForm({ submitLabel = 'SEND' }) {
       return;
     }
 
-    setStatus({ state: 'loading', message: 'Sending…' });
+    setStatus({ state: 'loading', message: 'Sending\u2026' });
 
     try {
       const res = await fetch('/api/contact', {
@@ -130,10 +130,10 @@ export default function ContactForm({ submitLabel = 'SEND' }) {
       <div className="send-row">
         <button
           type="submit"
-          className="btn btn-secondary send"
+          className="btn btn-primary send"
           disabled={status.state === 'loading'}
         >
-          {status.state === 'loading' ? 'SENDING…' : submitLabel}
+          {status.state === 'loading' ? 'Sending\u2026' : submitLabel}
         </button>
         {status.message && (
           <span

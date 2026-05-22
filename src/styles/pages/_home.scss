@@ -6,129 +6,154 @@
   // ---------- Hero ----------
   .home-hero {
     position: relative;
+    background: $brand-bg;
+    padding: 96px 0 120px;
     overflow: hidden;
-    min-height: 600px;
-    display: flex;
-    align-items: center;
-    background-color: $brand-navy;
-
-    .hero-media {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-
-      video, img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .hero-overlay {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          110deg,
-          rgba(15, 27, 45, 0.92) 0%,
-          rgba(15, 27, 45, 0.75) 50%,
-          rgba(15, 27, 45, 0.45) 100%
-        );
-      }
-    }
 
     .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 760px;
-      color: #fff;
-      padding: 90px 0;
+      max-width: 980px;
+      margin: 0 auto;
+      text-align: center;
+      color: $brand-dark;
 
       .hero-eyebrow {
         display: inline-block;
-        color: $brand-accent;
-        font-size: 12px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.2em;
-        margin-bottom: 18px;
+        color: $brand-muted;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 22px;
+        letter-spacing: -0.005em;
       }
 
       h1 {
-        color: #fff;
-        font-size: 60px;
-        line-height: 1.05;
-        font-weight: 800;
-        letter-spacing: -0.025em;
-        margin: 0 0 22px;
+        color: $brand-dark;
+        font-size: 88px;
+        line-height: 1.04;
+        font-weight: 600;
+        letter-spacing: -0.028em;
+        margin: 0 0 26px;
 
-        .accent { color: $brand-accent; }
+        .accent {
+          color: $brand-dark;
+          position: relative;
+          white-space: nowrap;
+
+          &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0.08em;
+            height: 0.08em;
+            background: $brand-accent;
+            opacity: 0.85;
+            border-radius: 2px;
+          }
+        }
       }
 
-      p {
-        font-size: 18px;
-        line-height: 1.6;
-        margin-bottom: 32px;
-        color: rgba(255, 255, 255, 0.82);
-        max-width: 620px;
+      .hero-sub {
+        font-size: 22px;
+        line-height: 1.45;
+        color: $brand-muted;
+        max-width: 700px;
+        margin: 0 auto 36px;
+        letter-spacing: -0.013em;
       }
 
       .cta-row {
-        display: flex;
-        gap: 14px;
+        display: inline-flex;
+        gap: 22px;
         flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
       }
     }
 
-    @include md {
-      min-height: 520px;
-      .hero-content {
-        padding: 60px 0;
-        h1 { font-size: 36px; }
-        p { font-size: 15px; }
+    .hero-media-card {
+      max-width: 1180px;
+      margin: 72px auto 0;
+      border-radius: $radius-card-lg;
+      overflow: hidden;
+      box-shadow: $shadow-hero;
+      background: $brand-bg-grey;
+      aspect-ratio: 16 / 9;
+
+      video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
       }
+    }
+
+    @include lg {
+      padding: 72px 0 96px;
+      .hero-content {
+        h1 { font-size: 64px; }
+        .hero-sub { font-size: 19px; }
+      }
+      .hero-media-card { margin-top: 56px; }
+    }
+
+    @include md {
+      padding: 48px 0 64px;
+      .hero-content {
+        h1 { font-size: 40px; }
+        .hero-sub { font-size: 16px; margin-bottom: 28px; }
+        .cta-row { gap: 12px; flex-direction: column; align-items: stretch; }
+        .btn-primary { width: 100%; }
+      }
+      .hero-media-card { margin-top: 40px; border-radius: $radius-card; }
     }
   }
 
   // ---------- Engineering / What We Do ----------
   .engineering-section {
-    padding: 96px 0;
-    background: $brand-bg;
+    padding: $section-pad-y 0;
+    background: $brand-bg-soft;
 
     .engineering-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 88px;
       align-items: center;
     }
 
     .engineering-text {
-      .section-title { margin-top: 4px; margin-bottom: 16px; }
-      .section-lead { margin-bottom: 28px; }
+      .section-title { margin: 12px 0 20px; }
+      .section-lead { margin-bottom: 36px; }
     }
 
     .engineering-bullets {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 18px;
 
       li {
         display: flex;
         align-items: flex-start;
         gap: 14px;
-        color: $brand-dark;
-        font-size: 15px;
+        color: $brand-text;
+        font-size: 17px;
         line-height: 1.55;
+        letter-spacing: -0.008em;
+        padding-bottom: 18px;
+        border-bottom: 1px solid $brand-border;
+
+        &:last-child { border-bottom: 0; padding-bottom: 0; }
 
         .check {
-          width: 26px;
-          height: 26px;
+          width: 22px;
+          height: 22px;
           border-radius: 50%;
-          background: rgba($brand-accent, 0.2);
-          color: $brand-accent-strong;
+          color: $brand-dark;
           display: inline-flex;
           align-items: center;
           justify-content: center;
           flex-shrink: 0;
-          svg { width: 16px; height: 16px; }
+          margin-top: 2px;
+          svg { width: 18px; height: 18px; }
         }
       }
     }
@@ -136,65 +161,98 @@
     .engineering-image {
       .img {
         width: 100%;
-        height: 440px;
+        height: 560px;
         background-repeat: no-repeat;
         background-size: cover;
         background-position: center;
-        border-radius: $radius-card;
+        border-radius: $radius-card-lg;
         box-shadow: $shadow-card-hover;
       }
     }
 
-    @include md {
-      padding: 56px 0;
+    @include lg {
+      padding: $section-pad-y-md 0;
       .engineering-grid {
         grid-template-columns: 1fr;
-        gap: 32px;
+        gap: 48px;
       }
-      .engineering-image .img { height: 260px; }
+      .engineering-image .img { height: 380px; }
+    }
+
+    @include md {
+      .engineering-image .img { height: 260px; border-radius: $radius-card; }
     }
   }
 
   // ---------- Business Verticals ----------
   .business-verticals {
-    padding: 80px 0 96px;
-    background: #fff;
+    padding: $section-pad-y 0;
+    background: $brand-bg;
 
     .vertical-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
+      gap: 20px;
     }
 
     .vertical-card {
-      padding: 30px 26px;
-      h3 {
-        font-size: 18px;
-        font-weight: 700;
+      background: $brand-bg-grey;
+      border-radius: 22px;
+      padding: 40px 32px;
+      box-shadow: none;
+      border: 0;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition:
+        transform 0.32s $ease-out,
+        box-shadow 0.32s $ease-out,
+        background 0.32s $ease-out;
+
+      .card-icon {
+        background: transparent;
         color: $brand-dark;
-        margin: 6px 0 10px;
+        margin-bottom: 28px;
+        svg { width: 32px; height: 32px; stroke-width: 1.5; }
+      }
+
+      h3 {
+        font-size: 24px;
+        font-weight: 600;
+        color: $brand-dark;
+        margin: 0 0 12px;
+        letter-spacing: -0.018em;
       }
       p {
-        font-size: 14.5px;
+        font-size: 16px;
         color: $brand-muted;
-        line-height: 1.6;
+        line-height: 1.5;
         margin: 0;
+        letter-spacing: -0.005em;
+      }
+
+      &:hover {
+        background: #EFEFF2;
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
       }
     }
 
     @include lg {
+      padding: $section-pad-y-md 0;
       .vertical-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @include md {
-      padding: 50px 0 56px;
-      .vertical-grid { grid-template-columns: 1fr; gap: 18px; }
+      .vertical-grid { grid-template-columns: 1fr; gap: 14px; }
+      .vertical-card { min-height: auto; padding: 32px 24px; }
     }
   }
 
   // ---------- Home Contact lead capture ----------
   .home-contact {
-    padding: 80px 0 96px;
-    background: $brand-bg;
+    padding: $section-pad-y 0;
+    background: $brand-bg-soft;
 
     .home-contact-grid {
       display: grid;
@@ -204,52 +262,59 @@
     }
 
     .home-contact-panel {
-      background: $brand-indigo;
-      color: #fff;
-      border-radius: $radius-card;
-      padding: 44px 40px;
+      background: $brand-bg-grey;
+      color: $brand-dark;
+      border-radius: $radius-card-lg;
+      padding: 56px 48px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      box-shadow: $shadow-card-hover;
+      box-shadow: none;
 
       .section-eyebrow {
-        color: $brand-accent;
-        margin-bottom: 14px;
+        color: $brand-muted;
+        margin-bottom: 16px;
       }
 
       h2 {
-        color: #fff;
-        font-size: 32px;
-        font-weight: 800;
-        line-height: 1.2;
-        margin: 0 0 14px;
+        color: $brand-dark;
+        font-size: 44px;
+        font-weight: 600;
+        line-height: 1.08;
+        margin: 0 0 18px;
+        letter-spacing: -0.022em;
       }
 
       p {
-        color: rgba(255, 255, 255, 0.82);
-        font-size: 15.5px;
-        line-height: 1.65;
-        margin: 0 0 26px;
+        color: $brand-text;
+        font-size: 17px;
+        line-height: 1.55;
+        margin: 0 0 32px;
+        max-width: 440px;
+        letter-spacing: -0.005em;
       }
 
       .home-contact-points {
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 0;
+        border-top: 1px solid $brand-border;
 
         li {
           display: flex;
           align-items: center;
-          gap: 14px;
-          color: rgba(255, 255, 255, 0.92);
-          font-size: 14.5px;
+          gap: 12px;
+          color: $brand-dark;
+          font-size: 15px;
+          padding: 14px 0;
+          border-bottom: 1px solid $brand-border;
+          letter-spacing: -0.005em;
 
           .dot {
-            width: 8px;
-            height: 8px;
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
-            background: $brand-accent;
+            background: $brand-dark;
             flex-shrink: 0;
           }
         }
@@ -257,25 +322,32 @@
     }
 
     .home-contact-form {
-      padding: 36px 30px;
+      padding: 48px 44px;
+      border-radius: $radius-card-lg;
+      background: $brand-card;
+      box-shadow: $shadow-card;
+      border: 0;
 
       h3 {
-        font-size: 22px;
-        font-weight: 700;
+        font-size: 28px;
+        font-weight: 600;
         color: $brand-dark;
-        margin: 0 0 22px;
+        margin: 0 0 28px;
+        letter-spacing: -0.02em;
       }
     }
 
     @include lg {
+      padding: $section-pad-y-md 0;
       .home-contact-grid {
         grid-template-columns: 1fr;
       }
-      .home-contact-panel { padding: 36px 28px; }
+      .home-contact-panel { padding: 44px 32px; h2 { font-size: 32px; } }
+      .home-contact-form  { padding: 36px 28px; }
     }
     @include md {
-      padding: 50px 0 60px;
-      .home-contact-panel h2 { font-size: 26px; }
+      .home-contact-panel { padding: 36px 28px; h2 { font-size: 28px; } }
+      .home-contact-form  { padding: 28px 22px; }
     }
   }
 }

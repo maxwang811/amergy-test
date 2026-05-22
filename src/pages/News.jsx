@@ -2,6 +2,34 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageBanner from '../components/PageBanner.jsx';
 import { allPosts, allCategories, formatPostDate } from '../lib/news.js';
+import { useReveal } from '../lib/useReveal.js';
+
+function PostCard({ post, delay = 0 }) {
+  const ref = useReveal();
+  const delayClass = delay ? ` reveal-delay-${Math.min(delay, 3)}` : '';
+  return (
+    <article className={`post-card reveal${delayClass}`} ref={ref}>
+      {post.image && (
+        <Link to={`/news-list/${post.slug}`} className="post-card-thumb">
+          <img src={post.image} alt={post.title} />
+        </Link>
+      )}
+      <div className="post-card-body">
+        <div className="post-card-meta">
+          <span className="post-card-category">{post.category}</span>
+          <span className="post-card-date">{formatPostDate(post.date)}</span>
+        </div>
+        <h2 className="post-card-title">
+          <Link to={`/news-list/${post.slug}`}>{post.title}</Link>
+        </h2>
+        <p className="post-card-excerpt">{post.excerpt}</p>
+        <Link to={`/news-list/${post.slug}`} className="post-card-more">
+          Continue reading <span className="arrow" aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </article>
+  );
+}
 
 export default function News() {
   const [category, setCategory] = useState('');
@@ -34,8 +62,8 @@ export default function News() {
     <main className="blog-list-page">
       <PageBanner
         image="/images/hero/blog_list.jpg"
-        title="News & Insights"
-        eyebrow="From The Field"
+        title="News & insights."
+        eyebrow="From the field"
       >
         <p>
           Updates and stories from our community solar, financing, and
@@ -54,37 +82,13 @@ export default function News() {
                 </p>
               )}
 
-              {posts.map((p) => (
-                <article className="post-card card" key={p.slug}>
-                  {p.image && (
-                    <Link to={`/news-list/${p.slug}`} className="post-card-thumb">
-                      <img src={p.image} alt={p.title} />
-                    </Link>
-                  )}
-                  <div className="post-card-body">
-                    <div className="post-card-meta">
-                      <span className="post-card-category">{p.category}</span>
-                      <span className="post-card-date">
-                        {formatPostDate(p.date)}
-                      </span>
-                    </div>
-                    <h2 className="post-card-title">
-                      <Link to={`/news-list/${p.slug}`}>{p.title}</Link>
-                    </h2>
-                    <p className="post-card-excerpt">{p.excerpt}</p>
-                    <Link
-                      to={`/news-list/${p.slug}`}
-                      className="post-card-more"
-                    >
-                      Continue Reading →
-                    </Link>
-                  </div>
-                </article>
+              {posts.map((p, i) => (
+                <PostCard key={p.slug} post={p} delay={i % 3} />
               ))}
             </div>
 
             <aside className="news-sidebar">
-              <div className="sidebar-widget card">
+              <div className="sidebar-widget">
                 <h4>Search</h4>
                 <div className="search-input">
                   <input
@@ -96,7 +100,7 @@ export default function News() {
                 </div>
               </div>
 
-              <div className="sidebar-widget card">
+              <div className="sidebar-widget">
                 <h4>Categories</h4>
                 <ul className="cat-list">
                   <li>
@@ -122,8 +126,8 @@ export default function News() {
                 </ul>
               </div>
 
-              <div className="sidebar-widget card">
-                <h4>Recent Posts</h4>
+              <div className="sidebar-widget">
+                <h4>Recent posts</h4>
                 <ul className="recent-list">
                   {recentPosts.map((p) => (
                     <li key={p.slug}>
@@ -139,7 +143,7 @@ export default function News() {
               </div>
 
               <div className="sidebar-widget sidebar-newsletter">
-                <h4>Stay Updated</h4>
+                <h4>Stay updated</h4>
                 <p>
                   Get the latest insights on commercial solar, financing, and
                   policy delivered to your inbox.
@@ -159,7 +163,7 @@ export default function News() {
                 </form>
                 {newsletter.state === 'subscribed' && (
                   <div className="newsletter-success">
-                    Thanks for subscribing!
+                    Thanks for subscribing.
                   </div>
                 )}
               </div>

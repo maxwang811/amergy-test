@@ -13,7 +13,7 @@ export default function NewsPost() {
   return (
     <main className="post-page">
       <div className="container">
-        <article className="post card">
+        <article className="post">
           <div className="post-meta">
             <span className="post-category">{post.category}</span>
             <span className="post-date">{formatPostDate(post.date)}</span>
@@ -26,7 +26,7 @@ export default function NewsPost() {
             <ReactMarkdown>{post.content}</ReactMarkdown>
           </div>
           <Link to="/news-list" className="back-link">
-            ← Back to News
+            <span aria-hidden="true">←</span> Back to news
           </Link>
         </article>
       </div>

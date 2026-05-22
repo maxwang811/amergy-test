@@ -5,110 +5,141 @@
 
   // ---------- Method cards ----------
   .contact-methods {
-    padding: 64px 0 0;
+    padding: $section-pad-y-md 0 0;
 
     .contact-methods-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
+      gap: 20px;
     }
 
     .contact-method-card {
       display: flex;
       align-items: center;
       gap: 22px;
-      padding: 26px 28px;
+      padding: 32px 36px;
       text-decoration: none;
       color: inherit;
+      background: $brand-bg-grey;
+      border-radius: $radius-card-lg;
+      transition: background 0.32s $ease-out, transform 0.32s $ease-out;
 
       .card-icon {
         flex-shrink: 0;
         margin: 0;
+        background: transparent;
+        color: $brand-dark;
+        svg { width: 30px; height: 30px; }
       }
 
       .contact-method-text {
         display: flex;
         flex-direction: column;
         gap: 2px;
+        flex: 1;
       }
 
       .contact-method-eyebrow {
-        color: $brand-accent-strong;
-        font-size: 11.5px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.16em;
+        color: $brand-muted;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: -0.005em;
+        margin-bottom: 4px;
       }
 
       h3 {
-        font-size: 20px;
+        font-size: 24px;
         color: $brand-dark;
-        font-weight: 700;
-        margin: 2px 0 4px;
+        font-weight: 600;
+        margin: 0 0 4px;
+        letter-spacing: -0.018em;
       }
 
       p {
         color: $brand-muted;
-        font-size: 13.5px;
+        font-size: 14px;
         margin: 0;
+        letter-spacing: -0.005em;
       }
 
-      &:hover h3 { color: $brand-indigo; }
+      .contact-method-arrow {
+        font-size: 22px;
+        color: $brand-muted;
+        transition: transform 0.24s $ease-out, color 0.24s $ease-out;
+      }
+
+      &:hover {
+        background: #ECECEF;
+        transform: translateY(-2px);
+        .contact-method-arrow {
+          color: $brand-dark;
+          transform: translateX(4px);
+        }
+      }
     }
 
     @include md {
-      padding: 40px 0 0;
+      padding: 56px 0 0;
       .contact-methods-grid { grid-template-columns: 1fr; }
-      .contact-method-card { padding: 22px; }
+      .contact-method-card { padding: 24px; }
     }
   }
 
   // ---------- Form + offices ----------
   .contact-body {
-    padding: 56px 0 96px;
+    padding: $section-pad-y-md 0 $section-pad-y;
 
     .contact-body-grid {
       display: grid;
       grid-template-columns: 1.1fr 1fr;
-      gap: 36px;
+      gap: 40px;
       align-items: flex-start;
     }
 
     .contact-form-card {
-      padding: 36px 36px 40px;
+      padding: 48px 48px 52px;
+      background: $brand-card;
+      border-radius: $radius-card-lg;
+      box-shadow: $shadow-card;
+      border: 0;
 
-      .section-title { font-size: 26px; margin: 6px 0 10px; }
-      .section-lead { margin-bottom: 24px; }
+      .section-eyebrow { margin-bottom: 14px; }
+      .section-title   { font-size: 36px; margin: 0 0 14px; }
+      .section-lead    { font-size: 17px; margin-bottom: 32px; }
     }
 
     .contact-offices {
-      .section-title { font-size: 26px; margin: 6px 0 22px; }
+      .section-eyebrow { margin-bottom: 14px; }
+      .section-title   { font-size: 36px; margin: 0 0 28px; }
     }
 
     .office-list {
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      margin-bottom: 18px;
+      gap: 16px;
+      margin-bottom: 20px;
     }
 
     .office-card {
       display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 18px;
+      grid-template-columns: 140px 1fr;
+      gap: 20px;
       padding: 14px;
       align-items: stretch;
+      background: $brand-bg-grey;
+      border-radius: $radius-card;
+      transition: background 0.32s $ease-out;
 
       .office-card-thumb {
         width: 100%;
-        min-height: 100px;
+        aspect-ratio: 16 / 11;
         background-size: cover;
         background-position: center;
-        border-radius: $radius-md;
+        border-radius: 10px;
       }
 
       .office-card-body {
-        padding: 4px 6px 4px 0;
+        padding: 6px 8px 6px 0;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -116,18 +147,18 @@
       }
 
       .office-card-label {
-        color: $brand-accent-strong;
+        color: $brand-muted;
         font-size: 11.5px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.14em;
+        font-weight: 500;
+        letter-spacing: -0.005em;
       }
 
       h4 {
-        font-size: 16px;
-        font-weight: 700;
+        font-size: 17px;
+        font-weight: 600;
         color: $brand-dark;
         margin: 0;
+        letter-spacing: -0.015em;
       }
 
       p {
@@ -135,13 +166,18 @@
         font-size: 13.5px;
         line-height: 1.55;
         margin: 0;
+        letter-spacing: -0.005em;
       }
+
+      &:hover { background: #ECECEF; }
     }
 
     .office-map {
       padding: 0;
       overflow: hidden;
-      height: 260px;
+      height: 280px;
+      border-radius: $radius-card;
+      box-shadow: $shadow-card;
 
       iframe, > div {
         width: 100% !important;
@@ -151,14 +187,15 @@
     }
 
     @include lg {
+      padding: 48px 0 $section-pad-y-md;
       .contact-body-grid { grid-template-columns: 1fr; }
     }
     @include md {
-      padding: 32px 0 60px;
-      .contact-form-card { padding: 26px; }
+      .contact-form-card { padding: 32px 24px; .section-title { font-size: 28px; } }
+      .contact-offices   { .section-title { font-size: 28px; } }
       .office-card {
         grid-template-columns: 1fr;
-        .office-card-thumb { height: 140px; }
+        .office-card-thumb { aspect-ratio: 16 / 9; }
       }
     }
   }

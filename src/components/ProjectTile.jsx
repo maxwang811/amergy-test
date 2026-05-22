@@ -30,7 +30,7 @@ export default function ProjectTile({ project }) {
   }
 
   return (
-    <article className="project-card card">
+    <article className="project-card">
       <div
         className="project-card-img"
         style={{ backgroundImage: `url('${project.image}')` }}

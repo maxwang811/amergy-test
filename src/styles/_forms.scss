@@ -7,12 +7,12 @@
   .form-grid {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
 
     .item {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 18px;
     }
 
     .item-message {
@@ -27,73 +27,85 @@
 
     label {
       display: block;
-      font-weight: 600;
-      color: $brand-dark;
-      font-size: 13px;
-      margin-bottom: 6px;
-      letter-spacing: 0.02em;
+      font-weight: 500;
+      color: $brand-muted;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      letter-spacing: 0.08em;
     }
 
     input,
     textarea {
       width: 100%;
-      background: #fff;
-      border: 1px solid $brand-border;
+      background: $brand-bg-grey;
+      border: 1px solid transparent;
       border-radius: $radius-md;
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 16px;
       color: $brand-dark;
-      padding: 12px 14px;
+      padding: 14px 16px;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition:
+        background 0.24s $ease-out,
+        border-color 0.24s $ease-out,
+        box-shadow 0.24s $ease-out;
       line-height: 1.4;
 
       &::placeholder {
         color: $brand-muted;
       }
 
+      &:hover {
+        background: #ECECEF;
+      }
+
       &:focus {
-        border-color: $brand-accent;
-        box-shadow: 0 0 0 3px rgba($brand-accent, 0.18);
+        background: #fff;
+        border-color: $brand-dark;
+        box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.06);
       }
     }
 
     textarea {
-      min-height: 120px;
+      min-height: 130px;
       resize: vertical;
     }
   }
 
   .send-row {
-    margin-top: 20px;
+    margin-top: 28px;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 18px;
     flex-wrap: wrap;
 
     .send {
-      // Reuses .btn .btn-secondary styles via class, but in case the markup
-      // hasn't been updated yet provide a default fallback.
-      background: $brand-indigo;
+      background: $brand-dark;
       color: #fff;
       border: 0;
       border-radius: $radius-pill;
-      padding: 12px 28px;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
+      padding: 14px 28px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.15s ease;
+      transition:
+        background 0.24s $ease-out,
+        transform 0.24s $ease-out,
+        box-shadow 0.24s $ease-out;
 
       &:hover {
-        background: $brand-indigo-strong;
+        background: #000;
         transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
       }
 
       &:disabled {
-        opacity: 0.55;
+        opacity: 0.45;
         cursor: not-allowed;
         transform: none;
+        box-shadow: none;
       }
     }
 
@@ -102,7 +114,7 @@
       color: $brand-muted;
 
       &.is-error { color: #c0392b; }
-      &.is-success { color: #2e7d32; }
+      &.is-success { color: #1a7f37; }
     }
   }
 

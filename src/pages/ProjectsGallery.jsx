@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import PageBanner from '../components/PageBanner.jsx';
 import ProjectTile from '../components/ProjectTile.jsx';
 import projects from '../data/projects.json';
+import { useReveal } from '../lib/useReveal.js';
 
 const TABS = [
   { id: 'all',     label: 'All Projects' },
@@ -17,6 +18,9 @@ export default function ProjectsGallery() {
   const [active, setActive] = useState('all');
   const [limit, setLimit] = useState(INITIAL_LIMIT);
 
+  const tabsRef = useReveal();
+  const gridRef = useReveal();
+
   const filtered = useMemo(
     () => (active === 'all' ? projects : projects.filter((p) => p.category === active)),
     [active]
@@ -29,18 +33,18 @@ export default function ProjectsGallery() {
     <main className="projects-gallery-page">
       <PageBanner
         image="/images/hero/projects_gallery.jpg"
-        title="Project Portfolio"
-        eyebrow="Our Work"
+        title="Our project portfolio."
+        eyebrow="Our work"
       >
         <p>
           A selection of large-scale commercial and industrial solar projects
-          we've developed, financed, and operated.
+          we&rsquo;ve developed, financed, and operated.
         </p>
       </PageBanner>
 
       <section className="gallery-gallery-part">
         <div className="container">
-          <div className="gallery-nav-part">
+          <div className="gallery-nav-part reveal" ref={tabsRef}>
             {TABS.map((tab) => (
               <button
                 key={tab.id}
@@ -58,7 +62,7 @@ export default function ProjectsGallery() {
             ))}
           </div>
 
-          <div className="project-grid">
+          <div className="project-grid reveal reveal-delay-1" ref={gridRef}>
             {visible.map((p) => (
               <ProjectTile key={p.id} project={p} />
             ))}
@@ -68,10 +72,10 @@ export default function ProjectsGallery() {
             <div className="load-more-row">
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="btn btn-primary"
                 onClick={() => setLimit((n) => n + LOAD_STEP)}
               >
-                Load More
+                Load more
               </button>
             </div>
           )}

@@ -1,46 +1,57 @@
 import { Link } from 'react-router-dom';
+import { useReveal } from '../lib/useReveal.js';
 
 /**
- * Home hero — dark navy solar-panel banner with gold-accented headline.
+ * Apple-style home hero: massive bold near-black headline, refined subhead,
+ * black pill CTA + text-link CTA. The existing /video/home.mp4 plays inside
+ * a wide rounded media card below the content.
  */
 export default function HomeHero() {
+  const contentRef = useReveal();
+  const mediaRef = useReveal();
+
   return (
     <section className="home-hero">
-      <div className="hero-media" aria-hidden="true">
-        <video
-          src="/video/home.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/images/portfolio/commercial_main.jpg"
-        >
-          <img src="/images/portfolio/commercial_main.jpg" alt="" />
-        </video>
-        <div className="hero-overlay" />
-      </div>
-
       <div className="container">
-        <div className="hero-content">
+        <div className="hero-content reveal" ref={contentRef}>
           <span className="hero-eyebrow">Commercial &amp; Industrial Solar</span>
           <h1>
-            Reliable Energy. <span className="accent">Turnkey Solutions.</span>{' '}
-            Real Savings.
+            Reliable energy.
+            <br />
+            Turnkey solutions.
+            <br />
+            <span className="accent">Real savings.</span>
           </h1>
-          <p>
-            Amergy Solar specializes in serving the commercial and industrial
-            sectors, with a primary focus on community solar, investment
-            opportunities, and financing for a wide range of renewable energy
-            projects.
+          <p className="hero-sub">
+            End-to-end solar for the businesses that power America — from
+            financing and design through interconnection and decades of
+            dependable operation.
           </p>
           <div className="cta-row">
-            <Link to="/contact-us" className="btn btn-secondary btn-lg">
-              Get in Touch
+            <Link to="/contact-us" className="btn btn-primary btn-lg">
+              Get a free assessment
             </Link>
-            <Link to="/about-us" className="btn btn-ghost btn-lg">
-              Learn More
+            <Link to="/about-us" className="btn btn-secondary btn-lg">
+              Learn more <span className="arrow" aria-hidden="true">→</span>
             </Link>
           </div>
+        </div>
+
+        <div
+          className="hero-media-card reveal reveal-delay-1"
+          ref={mediaRef}
+          aria-hidden="true"
+        >
+          <video
+            src="/video/home.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster="/images/portfolio/commercial_main.jpg"
+          >
+            <img src="/images/portfolio/commercial_main.jpg" alt="" />
+          </video>
         </div>
       </div>
     </section>

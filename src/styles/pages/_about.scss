@@ -5,185 +5,223 @@
 
   // ---------- Expertise ----------
   .about-expertise {
-    padding: 88px 0;
+    padding: $section-pad-y 0;
 
     .expertise-grid {
       display: grid;
       grid-template-columns: 1.05fr 1fr;
-      gap: 64px;
+      gap: 88px;
       align-items: center;
     }
 
     .expertise-text {
-      .section-title { margin: 8px 0 14px; }
-      .section-lead { margin-bottom: 28px; }
+      .section-title { margin: 12px 0 20px; }
+      .section-lead  { margin-bottom: 36px; }
     }
 
     .expertise-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 0;
 
       li {
         display: flex;
         align-items: flex-start;
-        gap: 14px;
-        font-size: 15px;
+        gap: 16px;
+        font-size: 17px;
         line-height: 1.55;
         color: $brand-text;
+        padding: 22px 0;
+        border-bottom: 1px solid $brand-border;
+        letter-spacing: -0.008em;
+
+        &:first-child { padding-top: 0; }
+        &:last-child  { border-bottom: 0; }
 
         strong {
           color: $brand-dark;
-          font-weight: 700;
+          font-weight: 600;
         }
 
         .check {
-          width: 26px;
-          height: 26px;
+          width: 22px;
+          height: 22px;
           border-radius: 50%;
-          background: rgba($brand-accent, 0.2);
-          color: $brand-accent-strong;
+          color: $brand-dark;
           display: inline-flex;
           align-items: center;
           justify-content: center;
           flex-shrink: 0;
-          margin-top: 2px;
+          margin-top: 4px;
 
-          svg { width: 16px; height: 16px; }
+          svg { width: 18px; height: 18px; }
         }
       }
     }
 
     .expertise-image .img {
       width: 100%;
-      height: 440px;
+      height: 560px;
       background-repeat: no-repeat;
       background-size: cover;
       background-position: center;
-      border-radius: $radius-card;
+      border-radius: $radius-card-lg;
       box-shadow: $shadow-card-hover;
     }
 
+    @include lg {
+      padding: $section-pad-y-md 0;
+      .expertise-grid { grid-template-columns: 1fr; gap: 48px; }
+      .expertise-image .img { height: 380px; }
+    }
+
     @include md {
-      padding: 50px 0;
-      .expertise-grid { grid-template-columns: 1fr; gap: 32px; }
-      .expertise-image .img { height: 260px; }
+      .expertise-image .img { height: 260px; border-radius: $radius-card; }
     }
   }
 
   // ---------- Stat strip ----------
   .about-stats {
-    padding: 0 0 64px;
+    padding: 0 0 $section-pad-y;
 
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      gap: 24px;
+      padding: 0;
     }
 
     .stat-card {
       text-align: center;
-      padding: 28px 20px;
+      padding: 36px 16px;
+      background: $brand-bg-grey;
+      border-radius: 22px;
+      border: 0;
+      box-shadow: none;
 
       .stat-value {
-        font-size: 32px;
-        font-weight: 800;
-        color: $brand-indigo;
-        letter-spacing: -0.02em;
+        font-size: 56px;
+        font-weight: 600;
+        color: $brand-dark;
+        letter-spacing: -0.025em;
         line-height: 1;
-        margin-bottom: 8px;
+        margin-bottom: 10px;
       }
       .stat-label {
         color: $brand-muted;
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
+        letter-spacing: -0.005em;
       }
     }
 
     @include lg {
+      padding: 0 0 $section-pad-y-md;
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-card .stat-value { font-size: 44px; }
     }
     @include md {
-      padding: 0 0 40px;
-      .stat-card .stat-value { font-size: 26px; }
+      .stat-card { padding: 28px 14px; .stat-value { font-size: 36px; } }
     }
   }
 
   // ---------- Why Choose ----------
   .about-why {
-    padding: 64px 0 88px;
-    background: #fff;
+    padding: $section-pad-y 0;
+    background: $brand-bg-soft;
 
     .why-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 20px;
     }
 
     .why-card {
-      padding: 32px 28px;
-      h3 {
-        font-size: 18px;
+      background: $brand-card;
+      border-radius: 22px;
+      padding: 40px 32px;
+      box-shadow: none;
+      border: 0;
+      transition:
+        transform 0.32s $ease-out,
+        box-shadow 0.32s $ease-out;
+
+      .card-icon {
+        background: transparent;
         color: $brand-dark;
-        margin: 6px 0 10px;
-        font-weight: 700;
+        margin-bottom: 24px;
+        svg { width: 30px; height: 30px; }
+      }
+      h3 {
+        font-size: 22px;
+        color: $brand-dark;
+        margin: 0 0 12px;
+        font-weight: 600;
+        letter-spacing: -0.018em;
       }
       p {
         color: $brand-muted;
-        font-size: 14.5px;
-        line-height: 1.65;
+        font-size: 16px;
+        line-height: 1.55;
         margin: 0;
+        letter-spacing: -0.005em;
+      }
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: $shadow-card;
       }
     }
 
     @include lg {
+      padding: $section-pad-y-md 0;
       .why-grid { grid-template-columns: 1fr; }
-    }
-    @include md {
-      padding: 50px 0 60px;
     }
   }
 
   // ---------- Team preview ----------
   .about-team-preview {
-    padding: 80px 0 100px;
+    padding: $section-pad-y 0;
 
     .team-preview-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
-      margin-bottom: 36px;
+      gap: 24px;
+      margin-bottom: 56px;
     }
 
     .team-preview-card {
-      padding: 24px;
+      padding: 32px 24px;
       text-align: center;
+      background: $brand-bg-grey;
+      border-radius: 22px;
+      transition: transform 0.32s $ease-out;
 
       .avatar {
-        width: 110px;
-        height: 110px;
+        width: 140px;
+        height: 140px;
         border-radius: 50%;
-        margin: 0 auto 16px;
+        margin: 0 auto 20px;
         background-size: cover;
         background-position: center;
         background-color: $brand-bg-grey;
-        border: 4px solid rgba($brand-indigo, 0.08);
+        border: 0;
       }
       h3 {
-        font-size: 16px;
-        font-weight: 700;
+        font-size: 18px;
+        font-weight: 600;
         color: $brand-dark;
-        margin: 0 0 4px;
+        margin: 0 0 6px;
+        letter-spacing: -0.015em;
       }
       .role {
-        font-size: 12.5px;
-        color: $brand-accent-strong;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        font-weight: 600;
+        font-size: 13px;
+        color: $brand-muted;
+        font-weight: 400;
+        letter-spacing: -0.005em;
       }
+
+      &:hover { transform: translateY(-3px); }
     }
 
     .team-preview-cta {
@@ -191,11 +229,12 @@
     }
 
     @include lg {
+      padding: $section-pad-y-md 0;
       .team-preview-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @include md {
-      padding: 50px 0 60px;
-      .team-preview-grid { grid-template-columns: 1fr; }
+      .team-preview-grid { grid-template-columns: 1fr; gap: 16px; margin-bottom: 36px; }
+      .team-preview-card .avatar { width: 120px; height: 120px; }
     }
   }
 }

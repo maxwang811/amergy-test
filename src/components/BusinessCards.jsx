@@ -2,22 +2,22 @@ import { useReveal } from '../lib/useReveal.js';
 
 const ICONS = {
   community: (
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 24 24" fill="none">
       <path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1v-9z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
     </svg>
   ),
   finance: (
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 24 24" fill="none">
       <path d="M4 19V8m6 11V5m6 14v-7m6 7V11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   ),
   engineering: (
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 24 24" fill="none">
       <path d="M14.7 6.3a4 4 0 00-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 005.4-5.4l-2.2 2.2-2.4-.6-.6-2.4 2.2-2.2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
     </svg>
   ),
   partnership: (
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 24 24" fill="none">
       <path d="M7 11l3 3 7-7M5 18a4 4 0 014-4h6a4 4 0 014 4v2H5v-2z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
@@ -51,12 +51,14 @@ export default function BusinessCards() {
   const gridRef = useReveal();
 
   return (
-    <section className="business-verticals">
+    <section className="business-verticals page-section">
       <div className="container">
-        <div className="section-head reveal" ref={headRef}>
-          <span className="section-eyebrow">Business verticals</span>
-          <h2 className="section-title">Built for commercial &amp; industrial solar.</h2>
-          <p className="section-lead">
+        <div className="section-head section-head--split reveal" ref={headRef}>
+          <div>
+            <span className="section-head__index">[03] // BUSINESS VERTICALS</span>
+            <h2 className="section-head__title">Built for C&amp;I Solar</h2>
+          </div>
+          <p className="section-head__lead">
             Four pillars that allow us to deliver community solar, investment
             opportunities, and financing across a wide range of renewable
             energy projects.
@@ -64,11 +66,14 @@ export default function BusinessCards() {
         </div>
 
         <div className="vertical-grid reveal reveal-delay-1" ref={gridRef}>
-          {VERTICALS.map((v) => (
+          {VERTICALS.map((v, idx) => (
             <article className="vertical-card" key={v.title}>
-              <span className="card-icon">{v.icon}</span>
-              <h3>{v.title}</h3>
-              <p>{v.body}</p>
+              <span className="vertical-card__tag">
+                [VERTICAL_{String(idx + 1).padStart(2, '0')}]
+              </span>
+              <span className="vertical-card__icon" aria-hidden="true">{v.icon}</span>
+              <h3 className="vertical-card__title">{v.title}</h3>
+              <p className="vertical-card__body">{v.body}</p>
             </article>
           ))}
         </div>

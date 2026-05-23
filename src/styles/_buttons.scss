@@ -5,23 +5,22 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 10px;
   border: 1px solid transparent;
-  border-radius: $radius-pill;
-  padding: 12px 24px;
-  font-family: $font-base;
-  font-size: 15px;
+  border-radius: 0;
+  padding: 14px 24px;
+  font-family: $font-mono;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.08em;
   line-height: 1;
+  text-transform: uppercase;
   cursor: pointer;
   text-decoration: none;
   transition:
-    background 0.24s $ease-out,
-    color 0.24s $ease-out,
-    transform 0.24s $ease-out,
-    box-shadow 0.24s $ease-out,
-    border-color 0.24s $ease-out;
+    background 0.2s $ease-out,
+    color 0.2s $ease-out,
+    border-color 0.2s $ease-out;
   white-space: nowrap;
 
   &:disabled {
@@ -31,80 +30,105 @@
 
   .arrow {
     display: inline-block;
-    transition: transform 0.24s $ease-out;
+    transition: transform 0.2s $ease-out;
   }
 
   &:hover .arrow { transform: translateX(3px); }
 }
 
-.btn-sm { padding: 9px 18px;  font-size: 13px; }
-.btn-lg { padding: 15px 30px; font-size: 17px; }
+.btn-sm { padding: 10px 16px;  font-size: 11px; }
+.btn-lg { padding: 18px 32px;  font-size: 13px; }
 
-// ---- Apple "buy" black pill ----
+// ---- Primary: black fill ----
 .btn-primary {
-  background: $brand-dark;
+  background: $brand-ink;
   color: #fff;
+  border-color: $brand-ink;
 
   &:hover {
-    background: #000;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    background: $brand-accent;
+    color: $brand-accent-ink;
+    border-color: $brand-accent;
   }
 }
 
-// ---- Apple text-link with chevron (used for Learn more etc.) ----
-.btn-secondary {
-  background: transparent;
-  color: $brand-dark;
-  padding: 12px 4px;
-  border: 0;
-  font-weight: 500;
-  border-radius: 0;
+// ---- Yellow CTA ----
+.btn-yellow {
+  background: $brand-accent;
+  color: $brand-accent-ink;
+  border-color: $brand-accent;
 
   &:hover {
-    color: #000;
-    transform: none;
-    box-shadow: none;
+    background: $brand-ink;
+    color: #fff;
+    border-color: $brand-ink;
+  }
+}
+
+// ---- Text link with chevron ----
+.btn-secondary {
+  background: transparent;
+  color: $brand-ink;
+  padding: 14px 4px;
+  border: 0;
+
+  &:hover {
+    color: $brand-accent-strong;
     background: transparent;
   }
 
-  &.btn-lg { padding: 15px 4px; }
+  &.btn-lg { padding: 18px 4px; }
 }
 
-// ---- Subdued solid (used inside dark surfaces / sidebars) ----
+// ---- Dark solid (used inside light surfaces) ----
 .btn-dark {
-  background: $brand-dark;
+  background: $brand-ink;
   color: #fff;
+  border-color: $brand-ink;
 
   &:hover {
-    background: #000;
-    transform: translateY(-1px);
+    background: $brand-accent;
+    color: $brand-accent-ink;
+    border-color: $brand-accent;
   }
 }
 
-// ---- Translucent button for dark hero / image surfaces ----
+// ---- Ghost: outline on dark or light ----
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: transparent;
+  color: $brand-ink;
+  border-color: $brand-ink;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.28);
-    border-color: rgba(255, 255, 255, 0.6);
-    transform: translateY(-1px);
+    background: $brand-ink;
+    color: #fff;
+  }
+
+  &--inverse {
+    color: #fff;
+    border-color: #fff;
+
+    &:hover {
+      background: #fff;
+      color: $brand-ink;
+    }
   }
 }
 
 // ---- Outline (light surface) ----
 .btn-outline {
   background: transparent;
-  color: $brand-dark;
+  color: $brand-ink;
   border-color: $brand-border;
 
   &:hover {
-    border-color: $brand-dark;
+    border-color: $brand-ink;
     background: $brand-bg-grey;
   }
+}
+
+// ---- Bracket-wrapped label inside buttons (e.g. [CONTACT]) ----
+.btn-bracket {
+  &::before { content: '['; opacity: 0.5; margin-right: 2px; }
+  &::after  { content: ']'; opacity: 0.5; margin-left: 2px; }
 }

@@ -1,10 +1,17 @@
 import { useReveal } from '../lib/useReveal.js';
 
 /**
- * Apple-style page intro band: tiny gray eyebrow, large bold black title,
- * muted lead, optional rounded image card below.
+ * Brutalist page banner: mono metadata row, oversized condensed display
+ * title, supporting lead on the right. Optional grayscale hero image below.
  */
-export default function PageBanner({ image, title, eyebrow, children, showImage = true }) {
+export default function PageBanner({
+  image,
+  title,
+  eyebrow,
+  index,
+  children,
+  showImage = true,
+}) {
   const introRef = useReveal();
   const imageRef = useReveal();
 
@@ -14,9 +21,17 @@ export default function PageBanner({ image, title, eyebrow, children, showImage 
         <div className="over" />
         <div className="container">
           <div className="main-text-part reveal" ref={introRef}>
-            {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-            <h1>{title}</h1>
-            {children && <div>{children}</div>}
+            <div className="main-text-left">
+              {(eyebrow || index) && (
+                <span className="eyebrow">
+                  {index && <span className="banner-index">{index}</span>}
+                  {index && eyebrow && <span className="banner-sep"> // </span>}
+                  {eyebrow}
+                </span>
+              )}
+              <h1>{title}</h1>
+            </div>
+            {children && <div className="banner-lead">{children}</div>}
           </div>
           {showImage && image && (
             <div

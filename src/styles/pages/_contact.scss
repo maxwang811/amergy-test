@@ -5,81 +5,77 @@
 
   // ---------- Method cards ----------
   .contact-methods {
-    padding: $section-pad-y-md 0 0;
+    padding-top: 64px;
 
     .contact-methods-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      gap: 0;
+      border-top: $hairline;
+      border-left: $hairline;
     }
 
     .contact-method-card {
-      display: flex;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      gap: 22px;
+      gap: 24px;
       padding: 32px 36px;
       text-decoration: none;
       color: inherit;
-      background: $brand-bg-grey;
-      border-radius: $radius-card-lg;
-      transition: background 0.32s $ease-out, transform 0.32s $ease-out;
+      background: $brand-bg;
+      border-right: $hairline;
+      border-bottom: $hairline;
+      transition: background 0.18s $ease-out, color 0.18s $ease-out;
 
-      .card-icon {
-        flex-shrink: 0;
-        margin: 0;
-        background: transparent;
-        color: $brand-dark;
-        svg { width: 30px; height: 30px; }
+      .contact-method-tag {
+        @include mono-label;
+        color: $brand-muted;
+        align-self: flex-start;
       }
 
       .contact-method-text {
         display: flex;
         flex-direction: column;
-        gap: 2px;
+        gap: 4px;
         flex: 1;
       }
 
       .contact-method-eyebrow {
+        @include mono-label;
         color: $brand-muted;
-        font-size: 12px;
-        font-weight: 500;
-        letter-spacing: -0.005em;
-        margin-bottom: 4px;
       }
 
       h3 {
-        font-size: 24px;
-        color: $brand-dark;
-        font-weight: 600;
-        margin: 0 0 4px;
-        letter-spacing: -0.018em;
+        @include display-text;
+        font-size: clamp(24px, 3vw, 36px);
+        color: $brand-ink;
+        margin: 6px 0 4px;
       }
 
       p {
+        font-family: $font-body;
         color: $brand-muted;
-        font-size: 14px;
+        font-size: 13px;
         margin: 0;
-        letter-spacing: -0.005em;
       }
 
       .contact-method-arrow {
         font-size: 22px;
-        color: $brand-muted;
-        transition: transform 0.24s $ease-out, color 0.24s $ease-out;
+        color: $brand-ink;
+        transition: transform 0.2s $ease-out, color 0.18s $ease-out;
       }
 
       &:hover {
-        background: #ECECEF;
-        transform: translateY(-2px);
-        .contact-method-arrow {
-          color: $brand-dark;
-          transform: translateX(4px);
-        }
+        background: $brand-ink;
+        color: #fff;
+        h3 { color: #fff; }
+        p, .contact-method-tag, .contact-method-eyebrow { color: rgba(255, 255, 255, 0.65); }
+        .contact-method-arrow { color: $brand-accent; transform: translateX(4px); }
       }
     }
 
     @include md {
-      padding: 56px 0 0;
       .contact-methods-grid { grid-template-columns: 1fr; }
       .contact-method-card { padding: 24px; }
     }
@@ -87,97 +83,95 @@
 
   // ---------- Form + offices ----------
   .contact-body {
-    padding: $section-pad-y-md 0 $section-pad-y;
-
     .contact-body-grid {
       display: grid;
       grid-template-columns: 1.1fr 1fr;
-      gap: 40px;
+      gap: 48px;
       align-items: flex-start;
+
+      @include lg {
+        grid-template-columns: 1fr;
+        gap: 56px;
+      }
     }
 
     .contact-form-card {
-      padding: 48px 48px 52px;
-      background: $brand-card;
-      border-radius: $radius-card-lg;
-      box-shadow: $shadow-card;
-      border: 0;
+      padding: 40px;
+      background: $brand-bg;
+      border: $hairline;
 
-      .section-eyebrow { margin-bottom: 14px; }
-      .section-title   { font-size: 36px; margin: 0 0 14px; }
-      .section-lead    { font-size: 17px; margin-bottom: 32px; }
+      .section-head__index { display: inline-block; margin-bottom: 16px; }
+      .section-head__title { font-size: clamp(32px, 4vw, 56px); margin: 0 0 16px; }
+      .section-head__lead  { font-size: 14px; margin-bottom: 36px; max-width: 460px; }
     }
 
     .contact-offices {
-      .section-eyebrow { margin-bottom: 14px; }
-      .section-title   { font-size: 36px; margin: 0 0 28px; }
+      .section-head__index { display: inline-block; margin-bottom: 16px; }
+      .section-head__title { font-size: clamp(32px, 4vw, 56px); margin: 0 0 32px; }
     }
 
     .office-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      margin-bottom: 20px;
+      gap: 0;
+      margin-bottom: 24px;
+      border-top: $hairline;
     }
 
     .office-card {
       display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 20px;
-      padding: 14px;
+      grid-template-columns: 160px 1fr;
+      gap: 24px;
+      padding: 16px 0;
       align-items: stretch;
-      background: $brand-bg-grey;
-      border-radius: $radius-card;
-      transition: background 0.32s $ease-out;
+      border-bottom: $hairline;
 
       .office-card-thumb {
         width: 100%;
         aspect-ratio: 16 / 11;
         background-size: cover;
         background-position: center;
-        border-radius: 10px;
+        filter: grayscale(100%) contrast(1.05);
+        border: $hairline;
+        transition: filter 0.2s $ease-out;
       }
 
       .office-card-body {
-        padding: 6px 8px 6px 0;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        gap: 4px;
+        gap: 6px;
       }
 
-      .office-card-label {
+      .office-card-tag {
+        @include mono-label;
         color: $brand-muted;
-        font-size: 11.5px;
-        font-weight: 500;
-        letter-spacing: -0.005em;
       }
 
       h4 {
-        font-size: 17px;
-        font-weight: 600;
-        color: $brand-dark;
-        margin: 0;
-        letter-spacing: -0.015em;
+        @include display-text;
+        font-size: clamp(20px, 2.4vw, 28px);
+        color: $brand-ink;
+        margin: 4px 0;
       }
 
       p {
+        font-family: $font-body;
         color: $brand-muted;
-        font-size: 13.5px;
+        font-size: 13px;
         line-height: 1.55;
         margin: 0;
-        letter-spacing: -0.005em;
       }
 
-      &:hover { background: #ECECEF; }
+      &:hover .office-card-thumb { filter: grayscale(0%); }
     }
 
     .office-map {
       padding: 0;
       overflow: hidden;
       height: 280px;
-      border-radius: $radius-card;
-      box-shadow: $shadow-card;
+      border: $hairline;
+      filter: grayscale(100%) contrast(1.05);
 
       iframe, > div {
         width: 100% !important;
@@ -186,13 +180,8 @@
       }
     }
 
-    @include lg {
-      padding: 48px 0 $section-pad-y-md;
-      .contact-body-grid { grid-template-columns: 1fr; }
-    }
     @include md {
-      .contact-form-card { padding: 32px 24px; .section-title { font-size: 28px; } }
-      .contact-offices   { .section-title { font-size: 28px; } }
+      .contact-form-card { padding: 28px 22px; }
       .office-card {
         grid-template-columns: 1fr;
         .office-card-thumb { aspect-ratio: 16 / 9; }

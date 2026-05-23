@@ -46,19 +46,84 @@ main {
 
 .page-section {
   padding: $section-pad-y 0;
+  border-top: $hairline;
 
   @include md {
     padding: $section-pad-y-md 0;
   }
+
+  &--inverse {
+    background: $brand-inverse-bg;
+    color: $brand-inverse-text;
+    border-top-color: $brand-inverse-border;
+
+    h1, h2, h3, h4, h5, h6 { color: $brand-inverse-text; }
+  }
+
+  &--accent {
+    background: $brand-accent;
+    color: $brand-accent-ink;
+    border-top-color: $brand-ink;
+
+    h1, h2, h3, h4, h5, h6 { color: $brand-accent-ink; }
+  }
+
+  &--soft {
+    background: $brand-bg-soft;
+  }
+
+  &--no-border {
+    border-top: 0;
+  }
 }
 
-// ---- Apple-style light interior page banner ----
-// Renamed look but keeps `.main-img-part` so PageBanner.jsx markup keeps
-// working. The image now lives in a rounded media card below the headline.
+// ---- Section head row ----
+.section-head {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding-bottom: 48px;
+  border-bottom: $hairline;
+  margin-bottom: 48px;
+
+  &__index {
+    @include mono-label;
+    color: $brand-muted;
+  }
+
+  &__title {
+    @include display-text;
+    font-size: clamp(40px, 6vw, 88px);
+    color: $brand-ink;
+    margin: 0;
+  }
+
+  &__lead {
+    font-family: $font-body;
+    font-size: 15px;
+    color: $brand-muted;
+    max-width: 480px;
+  }
+
+  &--split {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: end;
+    gap: 64px;
+
+    @include md {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+}
+
+// ---- Brutalist hero / page banner ----
+// Kept the `.main-img-part` class so PageBanner.jsx markup keeps working.
 .main-img-part {
-  background: $brand-bg-soft;
+  background: $brand-bg;
+  border-bottom: $hairline;
   padding: 120px 0 64px;
-  text-align: center;
+  text-align: left;
   position: relative;
 
   .main-img {
@@ -72,65 +137,78 @@ main {
   .container { position: relative; }
 
   .main-text-part {
-    max-width: 760px;
-    margin: 0 auto;
-    color: $brand-dark;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 64px;
+    align-items: end;
+    color: $brand-ink;
+
+    @include md {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .main-text-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
 
     .eyebrow {
-      display: inline-block;
+      @include mono-label;
       color: $brand-muted;
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      margin-bottom: 18px;
+      margin-bottom: 24px;
+      display: inline-flex;
+      gap: 8px;
+
+      .banner-index { color: $brand-ink; }
+      .banner-sep { opacity: 0.5; }
     }
 
     h1 {
-      font-size: 72px;
-      font-weight: 600;
-      color: $brand-dark;
-      margin: 0 0 18px;
-      line-height: 1.05;
-      letter-spacing: -0.025em;
+      @include display-text;
+      font-size: clamp(56px, 10vw, 160px);
+      color: $brand-ink;
+      margin: 0;
     }
 
-    p, div {
-      font-size: 19px;
+    .banner-lead {
+      font-family: $font-body;
+      font-size: 14px;
       color: $brand-muted;
-      line-height: 1.5;
-      max-width: 640px;
-      margin: 0 auto;
+      line-height: 1.55;
+      max-width: 360px;
+
+      p { margin: 0; }
     }
   }
 
   .main-hero-image {
-    margin: 56px auto 0;
-    max-width: 1100px;
-    border-radius: $radius-card-lg;
+    margin: 56px 0 0;
+    width: 100%;
+    border: $hairline;
     overflow: hidden;
-    box-shadow: $shadow-hero;
     aspect-ratio: 16 / 7;
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
+    filter: grayscale(100%) contrast(1.05);
   }
 
   @include lg {
     padding: 96px 0 48px;
-    .main-text-part h1 { font-size: 56px; }
   }
 
   @include md {
     padding: 80px 0 40px;
-    .main-text-part {
-      h1 { font-size: 40px; }
-      p, div { font-size: 16px; }
-    }
     .main-hero-image {
       margin-top: 36px;
       aspect-ratio: 16 / 9;
-      border-radius: $radius-card;
     }
   }
+}
+
+// ---- Grid divider helper ----
+.grid-divider {
+  border-top: $hairline;
 }

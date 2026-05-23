@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import ManifestoBlock from '../components/ManifestoBlock.jsx';
 
 const QUICK_LINKS = [
   { to: '/', label: 'Home' },
@@ -34,14 +35,14 @@ const SOCIAL = [
 export default function Footer() {
   return (
     <footer className="footer-section">
+      <ManifestoBlock />
+
       <div className="container">
         <div className="footer-grid">
           <div className="footer-col footer-col-brand">
-            <img
-              className="footer-logo"
-              src="/images/misc/amergy-solar-150x58-1.png"
-              alt="Amergy Solar"
-            />
+            <span className="footer-mark">
+              Amergy<span className="footer-mark-dot">.</span>Solar
+            </span>
             <p className="footer-tagline">
               Reliable energy, turnkey solutions, and real savings for the
               commercial and industrial sectors.
@@ -62,7 +63,7 @@ export default function Footer() {
           </div>
 
           <div className="footer-col">
-            <h4 className="footer-heading">Quick Links</h4>
+            <h4 className="footer-heading">[01] Quick Links</h4>
             <ul className="footer-links">
               {QUICK_LINKS.map(({ to, label }) => (
                 <li key={to}>
@@ -73,7 +74,7 @@ export default function Footer() {
           </div>
 
           <div className="footer-col">
-            <h4 className="footer-heading">Contact</h4>
+            <h4 className="footer-heading">[02] Contact</h4>
             <ul className="footer-contact">
               <li>
                 <a href="tel:8668577875">(866) 857-7875</a>
@@ -83,7 +84,7 @@ export default function Footer() {
               </li>
             </ul>
 
-            <h4 className="footer-heading footer-heading-spaced">Our Offices</h4>
+            <h4 className="footer-heading footer-heading-spaced">[03] Offices</h4>
             <ul className="footer-offices">
               {OFFICES.map((office) => (
                 <li key={office.label}>
@@ -100,6 +101,11 @@ export default function Footer() {
         <div className="footer-bottom">
           <div className="copyright">
             © {new Date().getFullYear()} Amergy Solar LLC. All rights reserved.
+          </div>
+          <div className="footer-legal">
+            <span>Brutalist energy systems</span>
+            <span className="footer-legal-sep">//</span>
+            <span>Engineered in NJ / NY / CA</span>
           </div>
         </div>
       </div>

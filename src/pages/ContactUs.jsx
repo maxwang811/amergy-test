@@ -5,25 +5,16 @@ import { useReveal } from '../lib/useReveal.js';
 
 const CONTACT_METHODS = [
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M5 4h3l2 5-2.5 1.5a11 11 0 005 5L14 13l5 2v3a2 2 0 01-2 2A14 14 0 013 6a2 2 0 012-2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      </svg>
-    ),
-    title: 'Call directly',
-    subtitle: 'Mon–Fri, 9:00am–6:00pm ET',
+    tag: '[CH_01]',
+    title: 'Call Directly',
+    subtitle: 'Mon–Fri / 9:00–18:00 ET',
     value: '(866) 857-7875',
     href: 'tel:8668577875',
   },
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M3 7l9 6 9-6" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      </svg>
-    ),
-    title: 'Email support',
-    subtitle: 'We respond within one business day.',
+    tag: '[CH_02]',
+    title: 'Email Support',
+    subtitle: 'Replies within one business day.',
     value: 'info@amergysolar.com',
     href: 'mailto:info@amergysolar.com',
   },
@@ -65,8 +56,10 @@ export default function ContactUs() {
     <main className="contact-page">
       <PageBanner
         image="/images/hero/contact.jpg"
-        title="Get in touch."
+        title="Get In Touch"
         eyebrow="Contact"
+        index="[06]"
+        showImage={false}
       >
         <p>
           Reach out for a project consultation, financing question, or a free
@@ -74,12 +67,12 @@ export default function ContactUs() {
         </p>
       </PageBanner>
 
-      <section className="contact-methods">
+      <section className="contact-methods page-section page-section--no-border">
         <div className="container">
           <div className="contact-methods-grid reveal" ref={methodsRef}>
             {CONTACT_METHODS.map((m) => (
               <a className="contact-method-card" key={m.title} href={m.href}>
-                <span className="card-icon">{m.icon}</span>
+                <span className="contact-method-tag">{m.tag}</span>
                 <div className="contact-method-text">
                   <span className="contact-method-eyebrow">{m.title}</span>
                   <h3>{m.value}</h3>
@@ -92,24 +85,24 @@ export default function ContactUs() {
         </div>
       </section>
 
-      <section className="contact-body">
+      <section className="contact-body page-section">
         <div className="container">
           <div className="contact-body-grid">
             <div className="contact-form-card reveal" ref={formRef}>
-              <span className="section-eyebrow">Send a message</span>
-              <h2 className="section-title">We&rsquo;re here to help.</h2>
-              <p className="section-lead">
+              <span className="section-head__index">[01] // TRANSMIT</span>
+              <h2 className="section-head__title">Send a message</h2>
+              <p className="section-head__lead">
                 Tell us about your facility and we&rsquo;ll be in touch within
                 one business day.
               </p>
-              <ContactForm submitLabel="Send message" />
+              <ContactForm submitLabel="Send Message" />
             </div>
 
             <div className="contact-offices reveal reveal-delay-1" ref={officesRef}>
-              <span className="section-eyebrow">Our offices</span>
-              <h2 className="section-title">Visit us in person.</h2>
+              <span className="section-head__index">[02] // FIELD OFFICES</span>
+              <h2 className="section-head__title">Visit in person</h2>
               <ul className="office-list">
-                {OFFICES.map((o) => (
+                {OFFICES.map((o, idx) => (
                   <li className="office-card" key={o.label}>
                     <div
                       className="office-card-thumb"
@@ -118,7 +111,9 @@ export default function ContactUs() {
                       aria-label={o.city}
                     />
                     <div className="office-card-body">
-                      <span className="office-card-label">{o.label}</span>
+                      <span className="office-card-tag">
+                        [SITE_{String(idx + 1).padStart(2, '0')}]
+                      </span>
                       <h4>{o.city}</h4>
                       <p>{o.address}</p>
                     </div>

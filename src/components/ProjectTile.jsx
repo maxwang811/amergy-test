@@ -1,19 +1,16 @@
 const CATEGORY_LABEL = {
   rooftop: 'Rooftop',
-  ground:  'Ground Mount',
+  ground:  'Ground',
   canopy:  'Canopy',
 };
 
 const FALLBACK_TITLE = {
-  rooftop: 'Commercial Rooftop Project',
-  ground:  'Ground Mount Project',
-  canopy:  'Solar Canopy Project',
+  rooftop: 'Commercial Rooftop',
+  ground:  'Ground Mount',
+  canopy:  'Solar Canopy',
 };
 
-/**
- * Single project card: image, category, title, location, capacity.
- */
-export default function ProjectTile({ project }) {
+export default function ProjectTile({ project, index }) {
   const name = project.name || FALLBACK_TITLE[project.category] || 'Commercial Installation';
   const rawCapacity = project.capacity || '';
 
@@ -29,6 +26,9 @@ export default function ProjectTile({ project }) {
     location = parts.join(' ');
   }
 
+  const indexLabel =
+    typeof index === 'number' ? `[${String(index + 1).padStart(3, '0')}]` : null;
+
   return (
     <article className="project-card">
       <div
@@ -38,15 +38,17 @@ export default function ProjectTile({ project }) {
         aria-label={name}
       />
       <div className="project-card-body">
-        <span className="project-card-category">
-          {CATEGORY_LABEL[project.category] || project.category}
-        </span>
+        <div className="project-card-meta-row">
+          {indexLabel && <span className="project-card-index">{indexLabel}</span>}
+          <span className="project-card-category">
+            {CATEGORY_LABEL[project.category] || project.category}
+          </span>
+        </div>
         <h3 className="project-card-title">{name}</h3>
-        {location && <div className="project-card-meta">{location}</div>}
-        {capacity && (
-          <div className="project-card-capacity">
-            <span className="dot" />
-            <span>{capacity}</span>
+        {(location || capacity) && (
+          <div className="project-card-details">
+            {location && <span className="project-card-loc">{location}</span>}
+            {capacity && <span className="project-card-cap">{capacity}</span>}
           </div>
         )}
       </div>

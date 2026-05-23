@@ -1,62 +1,82 @@
-// Apple-inspired design tokens. Variable names are preserved so existing
-// partials keep compiling, but every value below is tuned for a light,
-// premium, minimal feel.
+// Brutalist design tokens. Industrial black / white / yellow palette,
+// sharp corners, hairline borders, condensed display type.
 
 // ---- Surfaces ----
 $brand-bg:        #FFFFFF;
-$brand-bg-soft:   #FBFBFD;   // Apple section "almost-white"
-$brand-bg-grey:   #F5F5F7;   // Apple feature-tile gray
+$brand-bg-soft:   #F4F4F4;
+$brand-bg-grey:   #EFEFEF;
 $brand-card:      #FFFFFF;
 
 // ---- Text ----
-$brand-dark:      #1D1D1F;   // Apple near-black
-$brand-text:      #424245;
-$brand-muted:     #6E6E73;
-$brand-border:    #E5E5EA;
+$brand-ink:       #0A0A0A;
+$brand-dark:      $brand-ink;
+$brand-text:      #1A1A1A;
+$brand-muted:     #7A7A7A;
+$brand-border:    #111111;
+$brand-border-soft: #E5E5E5;
 
 // Aliases kept so unmigrated partials still compile.
-// "Navy" / "indigo" now resolve to the near-black surface system.
-$brand-navy:           #1D1D1F;
-$brand-indigo:         #1D1D1F;
+$brand-navy:           $brand-ink;
+$brand-indigo:         $brand-ink;
 $brand-indigo-strong:  #000000;
-$brand-primary:        $brand-dark;
+$brand-primary:        $brand-ink;
 
-// ---- Single refined accent (warm amber) ----
-$brand-accent:        #E0A82E;
-$brand-accent-strong: #B6841E;
+// ---- Inverse (dark) surfaces ----
+$brand-inverse-bg:     #0A0A0A;
+$brand-inverse-text:   #FFFFFF;
+$brand-inverse-muted:  #7A7A7A;
+$brand-inverse-border: #1A1A1A;
+
+// ---- Single saturated accent ----
+$brand-accent:        #F5C518;
+$brand-accent-strong: #E0B514;
+$brand-accent-ink:    #0A0A0A;
 
 // ---- Overlays ----
 $overlay-dark:    rgba(0, 0, 0, 0.55);
 $overlay-soft:    rgba(0, 0, 0, 0.25);
 
-// ---- Shadows ----
-$shadow-card:        0 1px 2px rgba(0, 0, 0, 0.04),  0 8px 24px  rgba(0, 0, 0, 0.06);
-$shadow-card-hover:  0 4px 12px rgba(0, 0, 0, 0.06), 0 20px 40px rgba(0, 0, 0, 0.10);
-$shadow-soft:        0 1px 2px  rgba(0, 0, 0, 0.04);
-$shadow-hero:        0 30px 80px rgba(0, 0, 0, 0.18);
+// ---- Shadows (used sparingly) ----
+$shadow-card:        none;
+$shadow-card-hover:  none;
+$shadow-soft:        none;
+$shadow-hero:        none;
 
-// ---- Radii ----
-$radius-card:     18px;
-$radius-card-lg:  24px;
-$radius-pill:     999px;
-$radius-md:       12px;
+// ---- Radii (sharp corners) ----
+$radius-card:     0;
+$radius-card-lg:  0;
+$radius-pill:     0;
+$radius-md:       0;
+$radius-sm:       0;
+$radius-tag:      2px;
 
 // ---- Typography ----
-$font-base: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
-            'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-$font-bold: $font-base;
+$font-display: 'Anton', 'Bebas Neue', 'Oswald', Impact, sans-serif;
+$font-body:    'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+               Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-mono:    'JetBrains Mono', 'Space Mono', ui-monospace, 'SFMono-Regular',
+               Menlo, monospace;
+
+// Legacy aliases.
+$font-base: $font-body;
+$font-bold: $font-body;
 
 // ---- Layout ----
-$header-height:   52px;
-$container-max:   1200px;
-$container-pad:   22px;
-$container-wide:  1280px;
+$header-height:   64px;
+$container-max:   1280px;
+$container-pad:   24px;
+$container-wide:  1440px;
 
 $section-pad-y:    120px;
 $section-pad-y-md: 72px;
 
 // ---- Easing ----
-$ease-out: cubic-bezier(0.25, 0.1, 0.25, 1);
+$ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+// ---- Borders ----
+$hairline:        1px solid $brand-border;
+$hairline-soft:   1px solid $brand-border-soft;
+$hairline-dark:   1px solid $brand-inverse-border;
 
 // ---- Breakpoints ----
 $breakpoint-sm: 640px;
@@ -66,3 +86,21 @@ $breakpoint-lg: 992px;
 @mixin sm { @media (max-width: $breakpoint-sm) { @content; } }
 @mixin md { @media (max-width: $breakpoint-md) { @content; } }
 @mixin lg { @media (max-width: $breakpoint-lg) { @content; } }
+
+// ---- Mono label helper ----
+@mixin mono-label {
+  font-family: $font-mono;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+@mixin display-text {
+  font-family: $font-display;
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}

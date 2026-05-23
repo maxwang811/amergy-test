@@ -3,55 +3,54 @@
 .floating-actions {
   position: fixed;
   right: 24px;
-  bottom: 28px;
+  bottom: 24px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0;
   z-index: 900;
 
   a, button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    color: $brand-dark;
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    width: 44px;
+    height: 44px;
+    border-radius: 0;
+    background: $brand-ink;
+    color: #fff;
+    border: 1px solid $brand-ink;
+    margin-top: -1px;
     transition:
-      background 0.24s $ease-out,
-      transform 0.24s $ease-out,
-      box-shadow 0.24s $ease-out;
+      background 0.18s $ease-out,
+      color 0.18s $ease-out;
 
     img {
       width: 16px;
       height: 16px;
-      filter: brightness(0) saturate(100%) invert(8%);
-      opacity: 0.85;
-      transition: opacity 0.24s $ease-out;
+      filter: brightness(0) invert(1);
+      opacity: 0.9;
+      transition: opacity 0.18s $ease-out;
     }
 
     &:hover {
-      background: #fff;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
-      img { opacity: 1; }
+      background: $brand-accent;
+      color: $brand-accent-ink;
+
+      img { filter: brightness(0); opacity: 1; }
     }
   }
 
   .to-top {
-    font-size: 15px;
+    font-family: $font-mono;
+    font-size: 12px;
     line-height: 1;
     font-weight: 500;
+    letter-spacing: 0.08em;
   }
 
   @include md {
     right: 14px;
-    bottom: 20px;
-    a, button { width: 38px; height: 38px; }
+    bottom: 16px;
+    a, button { width: 40px; height: 40px; }
   }
 }

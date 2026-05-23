@@ -23,11 +23,9 @@ export default function Header() {
     <header className={`site-header ${open ? 'is-menu-open' : ''}`}>
       <div className="site-header-inner">
         <NavLink to="/" className="brand" aria-label="Amergy Solar" onClick={closeMenu}>
-          <img
-            className="brand-logo"
-            src="/images/misc/amergy-solar-150x58-1.png"
-            alt="Amergy Solar"
-          />
+          <span className="brand-wordmark">
+            AMERGY<span className="brand-dot">.</span>SOLAR
+          </span>
         </NavLink>
 
         <nav className="site-nav" aria-label="Primary">
@@ -49,7 +47,7 @@ export default function Header() {
         </nav>
 
         <div className="site-header-cta">
-          <Link to="/contact-us" className="btn btn-primary btn-sm">
+          <Link to="/contact-us" className="btn btn-yellow btn-sm btn-bracket">
             Contact
           </Link>
         </div>
@@ -68,7 +66,7 @@ export default function Header() {
 
       <div className={`mobile-sheet ${open ? 'is-open' : ''}`} aria-hidden={!open}>
         <ul>
-          {NAV_LINKS.map(({ to, label, end }) => (
+          {NAV_LINKS.map(({ to, label, end }, idx) => (
             <li key={to}>
               <NavLink
                 to={to}
@@ -78,12 +76,15 @@ export default function Header() {
                   `mobile-nav-link ${isActive ? 'active' : ''}`
                 }
               >
-                {label}
+                <span className="mobile-nav-index">
+                  [{String(idx + 1).padStart(2, '0')}]
+                </span>
+                <span className="mobile-nav-label">{label}</span>
               </NavLink>
             </li>
           ))}
           <li className="mobile-cta">
-            <Link to="/contact-us" onClick={closeMenu} className="btn btn-primary">
+            <Link to="/contact-us" onClick={closeMenu} className="btn btn-yellow btn-bracket">
               Contact
             </Link>
           </li>

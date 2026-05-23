@@ -5,30 +5,30 @@ import { useReveal } from '../lib/useReveal.js';
 
 const EXPERTISE = [
   {
-    label: 'Community Solar Solutions',
-    body: 'We excel in community solar initiatives, providing accessible and cost-effective renewable energy options for communities and businesses alike.',
+    label: 'Community Solar',
+    body: 'Accessible, cost-effective renewable energy options for communities and businesses alike.',
   },
   {
-    label: 'Investment and Financing',
-    body: 'Our team is adept at structuring investment opportunities and securing financing for diverse renewable energy projects, ensuring their successful implementation.',
+    label: 'Investment & Financing',
+    body: 'Structuring investments and securing financing for diverse renewable energy projects.',
   },
   {
     label: 'Proven Track Record',
-    body: 'With years of experience, Amergy Solar has successfully developed and managed numerous large-scale solar projects across NJ and NY State.',
+    body: 'Years of successfully developed and managed large-scale solar projects across NJ and NY.',
   },
 ];
 
 const STATS = [
   { value: '15+',         label: 'Years of experience' },
-  { value: '9,000+',      label: 'Homeowners served' },
+  { value: '9K+',         label: 'Homeowners served' },
   { value: '300+',        label: 'Commercial clients' },
-  { value: 'Multi-state', label: 'NJ · NY · CA' },
+  { value: 'NJ/NY/CA',    label: 'State coverage' },
 ];
 
 const WHY = [
   {
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 24 24" fill="none">
         <path d="M4 19V8m6 11V5m6 14v-7m6 7V11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
       </svg>
     ),
@@ -37,16 +37,16 @@ const WHY = [
   },
   {
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 24 24" fill="none">
         <path d="M14.7 6.3a4 4 0 00-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 005.4-5.4l-2.2 2.2-2.4-.6-.6-2.4 2.2-2.2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
       </svg>
     ),
     label: 'Engineering Expertise',
-    body: 'End-to-end engineering, procurement, design, construction, and interconnection delivered by a dedicated team of solar specialists.',
+    body: 'End-to-end engineering, procurement, design, construction, and interconnection by a dedicated team of solar specialists.',
   },
   {
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 24 24" fill="none">
         <path d="M7 11l3 3 7-7M5 18a4 4 0 014-4h6a4 4 0 014 4v2H5v-2z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
@@ -71,8 +71,10 @@ export default function AboutUs() {
     <main className="about-us-page">
       <PageBanner
         image="/images/hero/meet_main.png"
-        title="About Amergy."
-        eyebrow="Who we are"
+        title="Engineering the future"
+        eyebrow="Who We Are"
+        index="[04]"
+        showImage={false}
       >
         <p>
           Your partner in harnessing clean, renewable energy for a sustainable
@@ -82,30 +84,29 @@ export default function AboutUs() {
         </p>
       </PageBanner>
 
-      <section className="about-expertise">
+      <section className="about-expertise page-section">
         <div className="container">
           <div className="expertise-grid">
             <div className="expertise-text reveal" ref={expertiseTextRef}>
-              <span className="section-eyebrow">Our expertise</span>
-              <h2 className="section-title">
-                A reliable partner for commercial &amp; industrial solar.
+              <span className="section-head__index">[01] // EXPERTISE</span>
+              <h2 className="section-head__title">
+                A reliable partner for C&amp;I solar.
               </h2>
-              <p className="section-lead">
+              <p className="section-head__lead">
                 Built on years of experience delivering large-scale solar
                 projects, we cover every step from financing through long-term
                 operation.
               </p>
 
               <ul className="expertise-list">
-                {EXPERTISE.map((item) => (
+                {EXPERTISE.map((item, idx) => (
                   <li key={item.label}>
-                    <span className="check" aria-hidden="true">
-                      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
+                    <span className="expertise-num">
+                      [{String(idx + 1).padStart(2, '0')}]
                     </span>
                     <div>
-                      <strong>{item.label}.</strong> <span>{item.body}</span>
+                      <strong>{item.label}</strong>
+                      <span>{item.body}</span>
                     </div>
                   </li>
                 ))}
@@ -119,30 +120,36 @@ export default function AboutUs() {
                 role="img"
                 aria-label="Commercial solar installation"
               />
+              <div className="expertise-image-meta">
+                <span>[REF_01]</span>
+                <span>NJ Commercial Rooftop</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="about-stats">
+      <section className="about-stats page-section page-section--inverse">
         <div className="container">
           <div className="stats-grid reveal" ref={statsRef}>
             {STATS.map((s) => (
-              <div className="stat-card" key={s.label}>
-                <div className="stat-value">{s.value}</div>
-                <div className="stat-label">{s.label}</div>
+              <div className="stat-card stat-card--inverse" key={s.label}>
+                <div className="stat-card__value">{s.value}</div>
+                <div className="stat-card__label">{s.label}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="about-why">
+      <section className="about-why page-section">
         <div className="container">
-          <div className="section-head reveal" ref={whyHeadRef}>
-            <span className="section-eyebrow">Why choose Amergy</span>
-            <h2 className="section-title">Built on stability, expertise, and trust.</h2>
-            <p className="section-lead">
+          <div className="section-head section-head--split reveal" ref={whyHeadRef}>
+            <div>
+              <span className="section-head__index">[02] // WHY AMERGY</span>
+              <h2 className="section-head__title">Stability. Expertise. Trust.</h2>
+            </div>
+            <p className="section-head__lead">
               From project development and financing to construction
               supervision and ongoing operation, we provide end-to-end support
               for industrial and commercial applications.
@@ -150,45 +157,55 @@ export default function AboutUs() {
           </div>
 
           <div className="why-grid reveal reveal-delay-1" ref={whyGridRef}>
-            {WHY.map((w) => (
+            {WHY.map((w, idx) => (
               <article className="why-card" key={w.label}>
-                <span className="card-icon">{w.icon}</span>
-                <h3>{w.label}</h3>
-                <p>{w.body}</p>
+                <span className="why-card__tag">
+                  [REASON_{String(idx + 1).padStart(2, '0')}]
+                </span>
+                <span className="why-card__icon" aria-hidden="true">{w.icon}</span>
+                <h3 className="why-card__title">{w.label}</h3>
+                <p className="why-card__body">{w.body}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="about-team-preview">
+      <section className="about-team-preview page-section">
         <div className="container">
-          <div className="section-head reveal" ref={teamHeadRef}>
-            <span className="section-eyebrow">Leadership</span>
-            <h2 className="section-title">Meet the team.</h2>
-            <p className="section-lead">
+          <div className="section-head section-head--split reveal" ref={teamHeadRef}>
+            <div>
+              <span className="section-head__index">[03] // LEADERSHIP</span>
+              <h2 className="section-head__title">The Architects</h2>
+            </div>
+            <p className="section-head__lead">
               The people guiding Amergy Solar&rsquo;s strategy, engineering,
               and operations.
             </p>
           </div>
 
           <div className="team-preview-grid reveal reveal-delay-1" ref={teamGridRef}>
-            {teamPreview.map((m) => (
-              <article className="team-preview-card" key={m.id}>
+            {teamPreview.map((m, idx) => (
+              <article className="architect-card" key={m.id}>
                 <div
-                  className="avatar"
+                  className="architect-card__avatar"
                   style={{ backgroundImage: `url('${m.avatar}')` }}
                   aria-label={m.name}
                   role="img"
                 />
-                <h3>{m.name}</h3>
-                <div className="role">{m.title}</div>
+                <div className="architect-card__meta">
+                  <span className="architect-card__tag">
+                    [ARCH_{String(idx + 1).padStart(2, '0')}]
+                  </span>
+                  <h3 className="architect-card__name">{m.name}</h3>
+                  <span className="architect-card__role">{m.title}</span>
+                </div>
               </article>
             ))}
           </div>
 
           <div className="team-preview-cta reveal reveal-delay-2" ref={teamCtaRef}>
-            <Link to="/meet-the-team" className="btn btn-primary">
+            <Link to="/meet-the-team" className="btn btn-primary btn-bracket">
               Meet the full team
             </Link>
           </div>

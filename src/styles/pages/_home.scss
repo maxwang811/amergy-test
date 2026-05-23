@@ -6,348 +6,332 @@
   // ---------- Hero ----------
   .home-hero {
     position: relative;
-    background: $brand-bg;
-    padding: 96px 0 120px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(245, 197, 24, 0.22), transparent 55%),
+      $brand-bg;
+    padding: 96px 0 80px;
+    border-bottom: $hairline;
     overflow: hidden;
 
-    .hero-content {
-      max-width: 980px;
-      margin: 0 auto;
-      text-align: center;
-      color: $brand-dark;
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 56px;
 
-      .hero-eyebrow {
-        display: inline-block;
-        color: $brand-muted;
+      .hero-meta-index,
+      .hero-meta-label {
+        @include mono-label;
+        color: $brand-ink;
+      }
+      .hero-meta-label { color: $brand-muted; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      align-items: end;
+      gap: 64px;
+    }
+
+    .hero-headline {
+      @include display-text;
+      font-size: clamp(72px, 13vw, 200px);
+      color: $brand-ink;
+      margin: 0;
+    }
+
+    .hero-aside {
+      max-width: 360px;
+      justify-self: end;
+
+      .hero-aside-lead {
+        font-family: $font-body;
         font-size: 14px;
-        font-weight: 500;
-        margin-bottom: 22px;
-        letter-spacing: -0.005em;
-      }
-
-      h1 {
-        color: $brand-dark;
-        font-size: 88px;
-        line-height: 1.04;
-        font-weight: 600;
-        letter-spacing: -0.028em;
-        margin: 0 0 26px;
-
-        .accent {
-          color: $brand-dark;
-          position: relative;
-          white-space: nowrap;
-
-          &::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0.08em;
-            height: 0.08em;
-            background: $brand-accent;
-            opacity: 0.85;
-            border-radius: 2px;
-          }
-        }
-      }
-
-      .hero-sub {
-        font-size: 22px;
-        line-height: 1.45;
-        color: $brand-muted;
-        max-width: 700px;
-        margin: 0 auto 36px;
-        letter-spacing: -0.013em;
+        line-height: 1.55;
+        color: $brand-text;
+        margin: 0 0 28px;
       }
 
       .cta-row {
-        display: inline-flex;
-        gap: 22px;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: center;
-      }
-    }
-
-    .hero-media-card {
-      max-width: 1180px;
-      margin: 72px auto 0;
-      border-radius: $radius-card-lg;
-      overflow: hidden;
-      box-shadow: $shadow-hero;
-      background: $brand-bg-grey;
-      aspect-ratio: 16 / 9;
-
-      video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
       }
     }
 
     @include lg {
-      padding: 72px 0 96px;
-      .hero-content {
-        h1 { font-size: 64px; }
-        .hero-sub { font-size: 19px; }
+      padding: 72px 0 64px;
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        align-items: start;
       }
-      .hero-media-card { margin-top: 56px; }
+      .hero-aside { justify-self: start; max-width: none; }
     }
 
     @include md {
-      padding: 48px 0 64px;
-      .hero-content {
-        h1 { font-size: 40px; }
-        .hero-sub { font-size: 16px; margin-bottom: 28px; }
-        .cta-row { gap: 12px; flex-direction: column; align-items: stretch; }
-        .btn-primary { width: 100%; }
-      }
-      .hero-media-card { margin-top: 40px; border-radius: $radius-card; }
+      padding: 48px 0 56px;
+      .hero-meta { margin-bottom: 36px; }
     }
   }
 
-  // ---------- Engineering / What We Do ----------
-  .engineering-section {
-    padding: $section-pad-y 0;
-    background: $brand-bg-soft;
+  // ---------- Kinetic Potential image card ----------
+  .kinetic-potential {
+    padding: 0 0 80px;
 
-    .engineering-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 88px;
-      align-items: center;
-    }
+    .kinetic-card {
+      border: $hairline;
+      background: $brand-bg;
 
-    .engineering-text {
-      .section-title { margin: 12px 0 20px; }
-      .section-lead { margin-bottom: 36px; }
-    }
+      &__image {
+        width: 100%;
+        aspect-ratio: 21 / 9;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        filter: grayscale(100%) contrast(1.1) brightness(0.95);
+        border-bottom: $hairline;
+      }
 
-    .engineering-bullets {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+      &__meta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        padding: 24px;
+        align-items: end;
 
-      li {
-        display: flex;
-        align-items: flex-start;
-        gap: 14px;
-        color: $brand-text;
-        font-size: 17px;
-        line-height: 1.55;
-        letter-spacing: -0.008em;
-        padding-bottom: 18px;
-        border-bottom: 1px solid $brand-border;
-
-        &:last-child { border-bottom: 0; padding-bottom: 0; }
-
-        .check {
-          width: 22px;
-          height: 22px;
-          border-radius: 50%;
-          color: $brand-dark;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
-          margin-top: 2px;
-          svg { width: 18px; height: 18px; }
+        @include md {
+          grid-template-columns: 1fr;
+          gap: 16px;
         }
       }
+
+      &__meta-left {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      &__tag {
+        @include mono-label;
+        color: $brand-muted;
+      }
+
+      &__title {
+        @include display-text;
+        font-size: clamp(28px, 4vw, 56px);
+        color: $brand-ink;
+        margin: 0;
+      }
+
+      &__copy {
+        @include mono-label;
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        text-transform: none;
+        color: $brand-muted;
+        line-height: 1.65;
+        margin: 0;
+      }
     }
 
-    .engineering-image {
-      .img {
-        width: 100%;
-        height: 560px;
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-position: center;
-        border-radius: $radius-card-lg;
-        box-shadow: $shadow-card-hover;
+    @include md {
+      padding: 0 0 56px;
+    }
+  }
+
+  // ---------- Vertical Synthesis grid ----------
+  .vertical-synthesis {
+    .synthesis-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: $hairline;
+      border-left: $hairline;
+    }
+
+    .synthesis-card {
+      border-right: $hairline;
+      border-bottom: $hairline;
+      padding: 32px 28px;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: $brand-bg;
+      transition: background 0.18s $ease-out, color 0.18s $ease-out;
+
+      &__tag {
+        @include mono-label;
+        color: $brand-muted;
+      }
+
+      &__icon {
+        color: $brand-ink;
+        svg { width: 28px; height: 28px; }
+      }
+
+      &__title {
+        @include display-text;
+        font-size: clamp(20px, 2.2vw, 28px);
+        color: $brand-ink;
+        margin: 4px 0 0;
+      }
+
+      &__body {
+        font-family: $font-body;
+        font-size: 13px;
+        line-height: 1.55;
+        color: $brand-muted;
+        margin: 0;
+      }
+
+      &:hover {
+        background: $brand-ink;
+        .synthesis-card__title { color: #fff; }
+        .synthesis-card__body { color: rgba(255, 255, 255, 0.8); }
+        .synthesis-card__tag { color: $brand-accent; }
+        .synthesis-card__icon { color: $brand-accent; }
       }
     }
 
     @include lg {
-      padding: $section-pad-y-md 0;
-      .engineering-grid {
-        grid-template-columns: 1fr;
-        gap: 48px;
-      }
-      .engineering-image .img { height: 380px; }
+      .synthesis-grid { grid-template-columns: repeat(2, 1fr); }
     }
-
     @include md {
-      .engineering-image .img { height: 260px; border-radius: $radius-card; }
+      .synthesis-grid { grid-template-columns: 1fr; }
     }
   }
 
-  // ---------- Business Verticals ----------
+  // ---------- Business Verticals (full-width brutalist cards) ----------
   .business-verticals {
-    padding: $section-pad-y 0;
-    background: $brand-bg;
+    background: $brand-bg-soft;
 
     .vertical-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      gap: 0;
+      border-top: $hairline;
+      border-left: $hairline;
     }
 
     .vertical-card {
-      background: $brand-bg-grey;
-      border-radius: 22px;
-      padding: 40px 32px;
-      box-shadow: none;
-      border: 0;
-      min-height: 340px;
+      border-right: $hairline;
+      border-bottom: $hairline;
+      padding: 32px;
+      min-height: 320px;
+      background: $brand-bg;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      transition:
-        transform 0.32s $ease-out,
-        box-shadow 0.32s $ease-out,
-        background 0.32s $ease-out;
+      gap: 16px;
+      transition: background 0.18s $ease-out, color 0.18s $ease-out;
 
-      .card-icon {
-        background: transparent;
-        color: $brand-dark;
-        margin-bottom: 28px;
+      &__tag {
+        @include mono-label;
+        color: $brand-muted;
+      }
+
+      &__icon {
+        margin-top: auto;
+        color: $brand-ink;
         svg { width: 32px; height: 32px; stroke-width: 1.5; }
       }
 
-      h3 {
-        font-size: 24px;
-        font-weight: 600;
-        color: $brand-dark;
-        margin: 0 0 12px;
-        letter-spacing: -0.018em;
-      }
-      p {
-        font-size: 16px;
-        color: $brand-muted;
-        line-height: 1.5;
+      &__title {
+        @include display-text;
+        font-size: clamp(22px, 2.4vw, 30px);
+        color: $brand-ink;
         margin: 0;
-        letter-spacing: -0.005em;
+      }
+
+      &__body {
+        font-family: $font-body;
+        font-size: 13px;
+        color: $brand-text;
+        line-height: 1.55;
+        margin: 0;
       }
 
       &:hover {
-        background: #EFEFF2;
-        transform: translateY(-3px);
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+        background: $brand-ink;
+        .vertical-card__title { color: #fff; }
+        .vertical-card__body  { color: rgba(255, 255, 255, 0.8); }
+        .vertical-card__tag   { color: $brand-accent; }
+        .vertical-card__icon  { color: $brand-accent; }
       }
     }
 
     @include lg {
-      padding: $section-pad-y-md 0;
       .vertical-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @include md {
-      .vertical-grid { grid-template-columns: 1fr; gap: 14px; }
-      .vertical-card { min-height: auto; padding: 32px 24px; }
+      .vertical-grid { grid-template-columns: 1fr; }
+      .vertical-card { min-height: auto; padding: 28px 24px; }
     }
   }
 
-  // ---------- Home Contact lead capture ----------
+  // ---------- Yellow CTA Initiate The Shift ----------
   .home-contact {
-    padding: $section-pad-y 0;
-    background: $brand-bg-soft;
+    text-align: center;
 
     .home-contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: 28px;
-      align-items: stretch;
-    }
-
-    .home-contact-panel {
-      background: $brand-bg-grey;
-      color: $brand-dark;
-      border-radius: $radius-card-lg;
-      padding: 56px 48px;
+      max-width: 720px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      box-shadow: none;
-
-      .section-eyebrow {
-        color: $brand-muted;
-        margin-bottom: 16px;
-      }
-
-      h2 {
-        color: $brand-dark;
-        font-size: 44px;
-        font-weight: 600;
-        line-height: 1.08;
-        margin: 0 0 18px;
-        letter-spacing: -0.022em;
-      }
-
-      p {
-        color: $brand-text;
-        font-size: 17px;
-        line-height: 1.55;
-        margin: 0 0 32px;
-        max-width: 440px;
-        letter-spacing: -0.005em;
-      }
-
-      .home-contact-points {
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-        border-top: 1px solid $brand-border;
-
-        li {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          color: $brand-dark;
-          font-size: 15px;
-          padding: 14px 0;
-          border-bottom: 1px solid $brand-border;
-          letter-spacing: -0.005em;
-
-          .dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: $brand-dark;
-            flex-shrink: 0;
-          }
-        }
-      }
+      align-items: center;
+      gap: 18px;
     }
 
-    .home-contact-form {
-      padding: 48px 44px;
-      border-radius: $radius-card-lg;
-      background: $brand-card;
-      box-shadow: $shadow-card;
-      border: 0;
-
-      h3 {
-        font-size: 28px;
-        font-weight: 600;
-        color: $brand-dark;
-        margin: 0 0 28px;
-        letter-spacing: -0.02em;
-      }
+    .home-contact__index {
+      @include mono-label;
+      color: rgba(10, 10, 10, 0.65);
     }
 
-    @include lg {
-      padding: $section-pad-y-md 0;
-      .home-contact-grid {
-        grid-template-columns: 1fr;
-      }
-      .home-contact-panel { padding: 44px 32px; h2 { font-size: 32px; } }
-      .home-contact-form  { padding: 36px 28px; }
+    .home-contact__title {
+      @include display-text;
+      font-size: clamp(56px, 9vw, 140px);
+      color: $brand-ink;
+      margin: 0;
     }
+
+    .home-contact__lead {
+      font-family: $font-body;
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(10, 10, 10, 0.75);
+      max-width: 480px;
+      margin: 0;
+    }
+
+    .home-contact__capture {
+      width: 100%;
+      max-width: 480px;
+      margin-top: 8px;
+    }
+
+    .home-contact__status {
+      @include mono-label;
+      color: $brand-ink;
+      margin: 0;
+
+      &.is-error { color: #911; }
+    }
+
+    .home-contact__link {
+      @include mono-label;
+      color: $brand-ink;
+      border-bottom: 1px solid $brand-ink;
+      padding-bottom: 4px;
+
+      &:hover { color: $brand-bg; background: $brand-ink; }
+    }
+
     @include md {
-      .home-contact-panel { padding: 36px 28px; h2 { font-size: 28px; } }
-      .home-contact-form  { padding: 28px 22px; }
+      .home-contact__title { font-size: 14vw; }
     }
   }
 }

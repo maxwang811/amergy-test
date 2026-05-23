@@ -5,236 +5,243 @@
 
   // ---------- Expertise ----------
   .about-expertise {
-    padding: $section-pad-y 0;
-
     .expertise-grid {
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 88px;
-      align-items: center;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 64px;
+      align-items: start;
+
+      @include lg {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
     }
 
     .expertise-text {
-      .section-title { margin: 12px 0 20px; }
-      .section-lead  { margin-bottom: 36px; }
+      .section-head__index { margin-bottom: 16px; display: inline-block; }
+      .section-head__title { margin: 0 0 24px; }
+      .section-head__lead  { margin-bottom: 40px; }
     }
 
     .expertise-list {
       display: flex;
       flex-direction: column;
       gap: 0;
+      border-top: $hairline;
 
       li {
         display: flex;
         align-items: flex-start;
-        gap: 16px;
-        font-size: 17px;
-        line-height: 1.55;
+        gap: 24px;
+        font-family: $font-body;
+        font-size: 14px;
+        line-height: 1.6;
         color: $brand-text;
-        padding: 22px 0;
-        border-bottom: 1px solid $brand-border;
-        letter-spacing: -0.008em;
-
-        &:first-child { padding-top: 0; }
-        &:last-child  { border-bottom: 0; }
+        padding: 24px 0;
+        border-bottom: $hairline;
 
         strong {
-          color: $brand-dark;
-          font-weight: 600;
+          display: block;
+          @include display-text;
+          font-size: 22px;
+          color: $brand-ink;
+          margin-bottom: 8px;
         }
 
-        .check {
-          width: 22px;
-          height: 22px;
-          border-radius: 50%;
-          color: $brand-dark;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
+        .expertise-num {
+          @include mono-label;
+          color: $brand-muted;
           flex-shrink: 0;
-          margin-top: 4px;
-
-          svg { width: 18px; height: 18px; }
+          margin-top: 6px;
         }
       }
     }
 
-    .expertise-image .img {
-      width: 100%;
-      height: 560px;
-      background-repeat: no-repeat;
-      background-size: cover;
-      background-position: center;
-      border-radius: $radius-card-lg;
-      box-shadow: $shadow-card-hover;
-    }
+    .expertise-image {
+      border: $hairline;
+      .img {
+        width: 100%;
+        height: 560px;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        filter: grayscale(100%) contrast(1.05);
+        border-bottom: $hairline;
+      }
+      .expertise-image-meta {
+        display: flex;
+        justify-content: space-between;
+        padding: 16px 20px;
+        @include mono-label;
+        color: $brand-muted;
 
-    @include lg {
-      padding: $section-pad-y-md 0;
-      .expertise-grid { grid-template-columns: 1fr; gap: 48px; }
-      .expertise-image .img { height: 380px; }
-    }
+        span:first-child { color: $brand-ink; }
+      }
 
-    @include md {
-      .expertise-image .img { height: 260px; border-radius: $radius-card; }
+      @include lg {
+        .img { height: 380px; }
+      }
+      @include md {
+        .img { height: 260px; }
+      }
     }
   }
 
-  // ---------- Stat strip ----------
+  // ---------- Stat strip (inverse) ----------
   .about-stats {
-    padding: 0 0 $section-pad-y;
-
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      padding: 0;
-    }
+      gap: 0;
+      border-top: $hairline-dark;
+      border-left: $hairline-dark;
 
-    .stat-card {
-      text-align: center;
-      padding: 36px 16px;
-      background: $brand-bg-grey;
-      border-radius: 22px;
-      border: 0;
-      box-shadow: none;
-
-      .stat-value {
-        font-size: 56px;
-        font-weight: 600;
-        color: $brand-dark;
-        letter-spacing: -0.025em;
-        line-height: 1;
-        margin-bottom: 10px;
-      }
-      .stat-label {
-        color: $brand-muted;
-        font-size: 13px;
-        font-weight: 500;
-        letter-spacing: -0.005em;
+      .stat-card {
+        border-right: $hairline-dark;
+        border-bottom: $hairline-dark;
+        text-align: left;
       }
     }
 
     @include lg {
-      padding: 0 0 $section-pad-y-md;
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .stat-card .stat-value { font-size: 44px; }
     }
     @include md {
-      .stat-card { padding: 28px 14px; .stat-value { font-size: 36px; } }
+      .stats-grid { grid-template-columns: 1fr; }
     }
   }
 
   // ---------- Why Choose ----------
   .about-why {
-    padding: $section-pad-y 0;
     background: $brand-bg-soft;
 
     .why-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 0;
+      border-top: $hairline;
+      border-left: $hairline;
     }
 
     .why-card {
-      background: $brand-card;
-      border-radius: 22px;
-      padding: 40px 32px;
-      box-shadow: none;
-      border: 0;
-      transition:
-        transform 0.32s $ease-out,
-        box-shadow 0.32s $ease-out;
+      background: $brand-bg;
+      border-right: $hairline;
+      border-bottom: $hairline;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: background 0.18s $ease-out, color 0.18s $ease-out;
 
-      .card-icon {
-        background: transparent;
-        color: $brand-dark;
-        margin-bottom: 24px;
-        svg { width: 30px; height: 30px; }
-      }
-      h3 {
-        font-size: 22px;
-        color: $brand-dark;
-        margin: 0 0 12px;
-        font-weight: 600;
-        letter-spacing: -0.018em;
-      }
-      p {
+      &__tag {
+        @include mono-label;
         color: $brand-muted;
-        font-size: 16px;
-        line-height: 1.55;
+      }
+
+      &__icon {
+        color: $brand-ink;
+        svg { width: 28px; height: 28px; }
+      }
+
+      &__title {
+        @include display-text;
+        font-size: clamp(22px, 2.4vw, 30px);
+        color: $brand-ink;
         margin: 0;
-        letter-spacing: -0.005em;
+      }
+
+      &__body {
+        font-family: $font-body;
+        font-size: 13px;
+        color: $brand-muted;
+        line-height: 1.6;
+        margin: 0;
       }
 
       &:hover {
-        transform: translateY(-3px);
-        box-shadow: $shadow-card;
+        background: $brand-ink;
+        .why-card__title { color: #fff; }
+        .why-card__body { color: rgba(255, 255, 255, 0.8); }
+        .why-card__tag,
+        .why-card__icon { color: $brand-accent; }
       }
     }
 
     @include lg {
-      padding: $section-pad-y-md 0;
       .why-grid { grid-template-columns: 1fr; }
     }
   }
 
   // ---------- Team preview ----------
   .about-team-preview {
-    padding: $section-pad-y 0;
-
     .team-preview-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
+      gap: 0;
       margin-bottom: 56px;
-    }
-
-    .team-preview-card {
-      padding: 32px 24px;
-      text-align: center;
-      background: $brand-bg-grey;
-      border-radius: 22px;
-      transition: transform 0.32s $ease-out;
-
-      .avatar {
-        width: 140px;
-        height: 140px;
-        border-radius: 50%;
-        margin: 0 auto 20px;
-        background-size: cover;
-        background-position: center;
-        background-color: $brand-bg-grey;
-        border: 0;
-      }
-      h3 {
-        font-size: 18px;
-        font-weight: 600;
-        color: $brand-dark;
-        margin: 0 0 6px;
-        letter-spacing: -0.015em;
-      }
-      .role {
-        font-size: 13px;
-        color: $brand-muted;
-        font-weight: 400;
-        letter-spacing: -0.005em;
-      }
-
-      &:hover { transform: translateY(-3px); }
+      border-top: $hairline;
+      border-left: $hairline;
     }
 
     .team-preview-cta {
-      text-align: center;
+      display: flex;
+      justify-content: flex-start;
     }
 
     @include lg {
-      padding: $section-pad-y-md 0;
       .team-preview-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @include md {
-      .team-preview-grid { grid-template-columns: 1fr; gap: 16px; margin-bottom: 36px; }
-      .team-preview-card .avatar { width: 120px; height: 120px; }
+      .team-preview-grid { grid-template-columns: 1fr; margin-bottom: 32px; }
     }
+  }
+}
+
+// ---- Architect card (shared by About preview + Meet Team) ----
+.architect-card {
+  background: $brand-bg;
+  border-right: $hairline;
+  border-bottom: $hairline;
+  display: flex;
+  flex-direction: column;
+
+  &__avatar {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background-size: cover;
+    background-position: center top;
+    background-color: $brand-bg-grey;
+    filter: grayscale(100%) contrast(1.1);
+    border-bottom: $hairline;
+    transition: filter 0.2s $ease-out;
+  }
+
+  &__meta {
+    padding: 20px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__tag {
+    @include mono-label;
+    color: $brand-muted;
+  }
+
+  &__name {
+    @include display-text;
+    font-size: clamp(20px, 2.2vw, 28px);
+    color: $brand-ink;
+    margin: 0;
+  }
+
+  &__role {
+    @include mono-label;
+    color: $brand-ink;
+    font-weight: 400;
+  }
+
+  &:hover {
+    .architect-card__avatar { filter: grayscale(0%); }
   }
 }

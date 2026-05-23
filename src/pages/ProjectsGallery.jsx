@@ -5,10 +5,17 @@ import projects from '../data/projects.json';
 import { useReveal } from '../lib/useReveal.js';
 
 const TABS = [
-  { id: 'all',     label: 'All Projects' },
+  { id: 'all',     label: 'All' },
   { id: 'rooftop', label: 'Rooftop' },
-  { id: 'ground',  label: 'Ground Mount' },
+  { id: 'ground',  label: 'Ground' },
   { id: 'canopy',  label: 'Canopy' },
+];
+
+const STATS = [
+  { value: '15+', label: 'Years of operations' },
+  { value: '9K+', label: 'Homeowners served' },
+  { value: '300+', label: 'Clients across markets' },
+  { value: 'Multi', label: 'State coverage' },
 ];
 
 const INITIAL_LIMIT = 9;
@@ -20,11 +27,17 @@ export default function ProjectsGallery() {
 
   const tabsRef = useReveal();
   const gridRef = useReveal();
+  const featureRef = useReveal();
+  const statsRef = useReveal();
 
   const filtered = useMemo(
     () => (active === 'all' ? projects : projects.filter((p) => p.category === active)),
     [active]
   );
+
+  const featured = projects.filter((p) => p.featured);
+  const heroFeature = featured[0];
+  const subFeatures = featured.slice(1, 3);
 
   const visible = filtered.slice(0, limit);
   const hasMore = filtered.length > limit;
@@ -33,17 +46,95 @@ export default function ProjectsGallery() {
     <main className="projects-gallery-page">
       <PageBanner
         image="/images/hero/projects_gallery.jpg"
-        title="Our project portfolio."
-        eyebrow="Our work"
+        title="Project Portfolio"
+        eyebrow="Our Work"
+        index="[02]"
+        showImage={false}
       >
         <p>
           A selection of large-scale commercial and industrial solar projects
-          we&rsquo;ve developed, financed, and operated.
+          we&rsquo;ve developed, financed, and operated across the country.
         </p>
       </PageBanner>
 
-      <section className="gallery-gallery-part">
+      {heroFeature && (
+        <section className="portfolio-feature page-section page-section--no-border">
+          <div className="container">
+            <article className="feature-card reveal" ref={featureRef}>
+              <div
+                className="feature-card__image"
+                style={{ backgroundImage: `url('${heroFeature.image}')` }}
+                role="img"
+                aria-label={heroFeature.name}
+              />
+              <div className="feature-card__meta">
+                <span className="feature-card__tag">[FEATURED_01]</span>
+                <h2 className="feature-card__title">{heroFeature.name}</h2>
+                <p className="feature-card__copy">
+                  Commercial rooftop installation engineered, financed, and
+                  delivered by Amergy Solar.
+                </p>
+                <div className="feature-card__details">
+                  <span>{heroFeature.capacity}</span>
+                  <span className="feature-card__arrow" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+
+            {subFeatures.length > 0 && (
+              <div className="feature-sub-grid">
+                {subFeatures.map((p, idx) => (
+                  <article
+                    key={p.id}
+                    className="feature-sub-card"
+                  >
+                    <div
+                      className="feature-sub-card__image"
+                      style={{ backgroundImage: `url('${p.image}')` }}
+                      role="img"
+                      aria-label={p.name}
+                    />
+                    <div className="feature-sub-card__meta">
+                      <span className="feature-sub-card__tag">
+                        [FEATURED_{String(idx + 2).padStart(2, '0')}]
+                      </span>
+                      <h3 className="feature-sub-card__title">{p.name}</h3>
+                      <span className="feature-sub-card__cap">{p.capacity}</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      <section className="portfolio-stats page-section page-section--inverse">
         <div className="container">
+          <div className="stats-grid reveal" ref={statsRef}>
+            {STATS.map((s) => (
+              <div className="stat-card stat-card--inverse" key={s.label}>
+                <div className="stat-card__value">{s.value}</div>
+                <div className="stat-card__label">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="gallery-gallery-part page-section">
+        <div className="container">
+          <div className="section-head section-head--split">
+            <div>
+              <span className="section-head__index">[03] // ARCHIVE</span>
+              <h2 className="section-head__title">Project Archive</h2>
+            </div>
+            <p className="section-head__lead">
+              Filter the archive by category to explore individual installations
+              across rooftop, ground mount, and canopy projects.
+            </p>
+          </div>
+
           <div className="gallery-nav-part reveal" ref={tabsRef}>
             {TABS.map((tab) => (
               <button
@@ -63,8 +154,8 @@ export default function ProjectsGallery() {
           </div>
 
           <div className="project-grid reveal reveal-delay-1" ref={gridRef}>
-            {visible.map((p) => (
-              <ProjectTile key={p.id} project={p} />
+            {visible.map((p, idx) => (
+              <ProjectTile key={p.id} project={p} index={idx} />
             ))}
           </div>
 
@@ -72,7 +163,7 @@ export default function ProjectsGallery() {
             <div className="load-more-row">
               <button
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-primary btn-bracket"
                 onClick={() => setLimit((n) => n + LOAD_STEP)}
               >
                 Load more

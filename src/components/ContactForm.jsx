@@ -65,7 +65,7 @@ export default function ContactForm({ submitLabel = 'Send' }) {
       <div className="form-grid">
         <div className="item">
           <div className="item-left">
-            <label htmlFor="cf-name">Name</label>
+            <label htmlFor="cf-name">[01] Name</label>
             <input
               id="cf-name"
               type="text"
@@ -77,7 +77,7 @@ export default function ContactForm({ submitLabel = 'Send' }) {
             />
           </div>
           <div className="item-right">
-            <label htmlFor="cf-email">Email</label>
+            <label htmlFor="cf-email">[02] Email</label>
             <input
               id="cf-email"
               type="email"
@@ -92,7 +92,7 @@ export default function ContactForm({ submitLabel = 'Send' }) {
 
         <div className="item">
           <div className="item-left">
-            <label htmlFor="cf-tel">Tel</label>
+            <label htmlFor="cf-tel">[03] Phone</label>
             <input
               id="cf-tel"
               type="tel"
@@ -103,7 +103,7 @@ export default function ContactForm({ submitLabel = 'Send' }) {
             />
           </div>
           <div className="item-right">
-            <label htmlFor="cf-zip">ZIP Code</label>
+            <label htmlFor="cf-zip">[04] ZIP</label>
             <input
               id="cf-zip"
               type="text"
@@ -116,7 +116,7 @@ export default function ContactForm({ submitLabel = 'Send' }) {
         </div>
 
         <div className="item item-message">
-          <label htmlFor="cf-message">Message</label>
+          <label htmlFor="cf-message">[05] Message</label>
           <textarea
             id="cf-message"
             name="message"
@@ -130,10 +130,10 @@ export default function ContactForm({ submitLabel = 'Send' }) {
       <div className="send-row">
         <button
           type="submit"
-          className="btn btn-primary send"
+          className="send"
           disabled={status.state === 'loading'}
         >
-          {status.state === 'loading' ? 'Sending\u2026' : submitLabel}
+          {status.state === 'loading' ? '> Transmitting\u2026' : `[${submitLabel}]`}
         </button>
         {status.message && (
           <span

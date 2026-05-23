@@ -1,113 +1,147 @@
 @use 'variables' as *;
 
-// ---- Generic card ----
+// ---- Generic card: hairline rectangle ----
 .card {
   background: $brand-card;
-  border-radius: $radius-card;
-  box-shadow: $shadow-card;
-  padding: 36px;
-  border: 0;
+  border: $hairline;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 32px;
   transition:
-    transform 0.32s $ease-out,
-    box-shadow 0.32s $ease-out;
+    background 0.2s $ease-out,
+    color 0.2s $ease-out,
+    border-color 0.2s $ease-out;
+  position: relative;
 
   &:hover {
-    transform: translateY(-3px);
-    box-shadow: $shadow-card-hover;
+    background: $brand-ink;
+    color: #fff;
+    border-color: $brand-ink;
+
+    h1, h2, h3, h4, h5, h6 { color: #fff; }
+
+    .card-tag,
+    .card-eyebrow { color: $brand-accent; }
   }
 }
 
 .card-flat {
   background: $brand-card;
-  border-radius: $radius-card;
-  box-shadow: none;
+  border: $hairline;
+  border-radius: 0;
   padding: 28px;
-  border: 1px solid $brand-border;
 }
 
-// ---- Section heads ----
+// ---- Section heads (legacy callers) ----
 .card-eyebrow,
 .section-eyebrow {
-  display: inline-block;
+  @include mono-label;
   color: $brand-muted;
-  font-size: 13px;
-  font-weight: 500;
-  text-transform: none;
-  letter-spacing: -0.01em;
   margin-bottom: 16px;
+  display: inline-block;
 }
 
 .section-eyebrow-accent {
-  display: inline-block;
+  @include mono-label;
   color: $brand-accent-strong;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
   margin-bottom: 14px;
+  display: inline-block;
 }
 
 .section-title {
-  font-size: 56px;
-  font-weight: 600;
-  color: $brand-dark;
-  letter-spacing: -0.025em;
-  line-height: 1.07;
+  @include display-text;
+  font-size: clamp(40px, 6vw, 88px);
+  color: $brand-ink;
   margin: 0 0 18px;
-
-  @include lg { font-size: 44px; }
-  @include md { font-size: 34px; }
 }
 
 .section-lead {
-  font-size: 21px;
+  font-family: $font-body;
+  font-size: 15px;
   color: $brand-muted;
-  line-height: 1.5;
+  line-height: 1.55;
   margin: 0;
-  letter-spacing: -0.012em;
+  max-width: 520px;
 
-  @include md { font-size: 17px; }
+  @include md { font-size: 14px; }
 }
 
+// .section-head's brutalist layout lives in _layout.scss; preserve the
+// legacy "is-left" toggle so existing callers do not collapse the head.
 .section-head {
-  text-align: center;
-  max-width: 820px;
-  margin: 0 auto 72px;
-
   &.is-left {
     text-align: left;
-    margin-left: 0;
-    margin-right: 0;
   }
+}
 
-  @include md { margin-bottom: 48px; }
+// ---- Card tag label (small bracket index in corner) ----
+.card-tag {
+  @include mono-label;
+  color: $brand-muted;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+
+  &::before { content: '['; opacity: 0.6; }
+  &::after  { content: ']'; opacity: 0.6; }
 }
 
 // ---- Icon containers ----
 .card-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 0;
   background: transparent;
-  color: $brand-dark;
+  color: currentColor;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 22px;
+  border: $hairline;
 
-  img { width: 26px; height: 26px; }
-  svg { width: 28px; height: 28px; stroke-width: 1.6; }
+  img { width: 18px; height: 18px; }
+  svg { width: 20px; height: 20px; stroke-width: 1.6; }
 }
 
 .icon-circle-dark {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: $brand-dark;
+  width: 44px;
+  height: 44px;
+  border-radius: 0;
+  background: $brand-ink;
   color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  img { width: 26px; height: 26px; filter: brightness(0) invert(1); }
+  img { width: 22px; height: 22px; filter: brightness(0) invert(1); }
+}
+
+// ---- Stat card ----
+.stat-card {
+  border: $hairline;
+  padding: 32px;
+  background: $brand-bg;
+
+  &__value {
+    @include display-text;
+    font-size: clamp(48px, 6vw, 88px);
+    color: $brand-ink;
+    line-height: 0.9;
+    margin-bottom: 16px;
+  }
+
+  &__label {
+    @include mono-label;
+    color: $brand-muted;
+  }
+
+  &--inverse {
+    background: $brand-inverse-bg;
+    border-color: $brand-inverse-border;
+    color: $brand-inverse-text;
+
+    .stat-card__value { color: $brand-accent; }
+    .stat-card__label { color: $brand-inverse-text; opacity: 0.7; }
+  }
 }

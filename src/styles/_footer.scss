@@ -1,114 +1,186 @@
 @use 'variables' as *;
 
+// ---- Manifesto block: oversized brand + section links ----
+.manifesto-block {
+  background: $brand-inverse-bg;
+  color: $brand-inverse-text;
+  border-top: 1px solid $brand-inverse-border;
+  padding: 56px 0 32px;
+  overflow: hidden;
+
+  &__inner {
+    max-width: $container-wide;
+    margin: 0 auto;
+    padding: 0 $container-pad;
+  }
+
+  &__brand {
+    display: block;
+    font-family: $font-display;
+    font-size: clamp(56px, 13vw, 200px);
+    line-height: 0.88;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+    color: $brand-accent;
+    margin-bottom: 24px;
+    white-space: nowrap;
+  }
+
+  &__dot {
+    color: $brand-inverse-text;
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid $brand-inverse-border;
+
+    li {
+      border-bottom: 1px solid $brand-inverse-border;
+    }
+
+    a {
+      display: block;
+      font-family: $font-display;
+      font-size: clamp(48px, 11vw, 180px);
+      line-height: 0.88;
+      letter-spacing: 0.005em;
+      text-transform: uppercase;
+      color: $brand-inverse-text;
+      padding: 6px 0 14px;
+      transition: color 0.2s $ease-out;
+      white-space: nowrap;
+
+      &::before {
+        content: '_';
+        opacity: 0.4;
+        margin-right: 12px;
+      }
+
+      &:hover { color: $brand-accent; }
+    }
+  }
+}
+
+// ---- Compact footer below manifesto ----
 .footer-section {
-  background: $brand-bg-grey;
-  color: $brand-muted;
-  padding: 56px 0 28px;
+  background: $brand-bg;
+  color: $brand-text;
+  padding: 64px 0 28px;
+  font-family: $font-mono;
   font-size: 12px;
-  border-top: 1px solid $brand-border;
+  border-top: $hairline;
 
   a {
     color: $brand-text;
     text-decoration: none;
-    transition: color 0.24s $ease-out;
-    &:hover { color: $brand-dark; }
+    transition: color 0.18s $ease-out;
+    &:hover { color: $brand-accent-strong; }
   }
 
   .footer-grid {
     display: grid;
     grid-template-columns: 1.4fr 1fr 1.3fr;
-    gap: 56px;
+    gap: 48px;
     align-items: flex-start;
-    padding-bottom: 36px;
-    border-bottom: 1px solid $brand-border;
+    padding-bottom: 32px;
+    border-bottom: $hairline;
   }
 
   .footer-col-brand {
-    .footer-logo {
-      height: 26px;
-      width: auto;
-      margin-bottom: 18px;
+    .footer-mark {
+      font-family: $font-display;
+      font-size: 24px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: $brand-ink;
+      display: inline-block;
+      margin-bottom: 16px;
     }
+    .footer-mark-dot { color: $brand-accent; }
+
     .footer-tagline {
       color: $brand-muted;
+      font-family: $font-body;
       font-size: 13px;
       line-height: 1.55;
       max-width: 340px;
-      margin: 0 0 22px;
-      letter-spacing: -0.005em;
+      margin: 0 0 24px;
     }
+
     .footer-social {
       display: flex;
-      gap: 18px;
+      gap: 8px;
       a {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        border: 1px solid $brand-border;
         background: transparent;
-        transition: color 0.24s $ease-out, transform 0.24s $ease-out;
+        transition: background 0.18s $ease-out, border-color 0.18s $ease-out;
 
         img {
-          width: 16px;
-          height: 16px;
-          filter: brightness(0) saturate(100%) invert(48%);
+          width: 14px;
+          height: 14px;
+          filter: brightness(0);
           opacity: 0.9;
-          transition: filter 0.24s $ease-out, opacity 0.24s $ease-out;
+          transition: filter 0.18s $ease-out, opacity 0.18s $ease-out;
         }
 
         &:hover {
-          transform: translateY(-1px);
-          img {
-            filter: brightness(0) saturate(100%) invert(8%);
-            opacity: 1;
-          }
+          background: $brand-ink;
+          border-color: $brand-ink;
+          img { filter: brightness(0) invert(1); opacity: 1; }
         }
       }
     }
   }
 
   .footer-heading {
-    color: $brand-dark;
-    font-size: 12px;
-    font-weight: 600;
-    margin: 0 0 14px;
-    letter-spacing: -0.005em;
+    @include mono-label;
+    color: $brand-ink;
+    margin: 0 0 18px;
+    font-weight: 700;
 
-    &.footer-heading-spaced { margin-top: 24px; }
+    &.footer-heading-spaced { margin-top: 28px; }
   }
 
   .footer-links,
   .footer-contact {
     li {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       a, span {
         display: inline-block;
         line-height: 1.5;
         font-size: 12px;
+        font-family: $font-mono;
       }
     }
   }
 
   .footer-offices {
     li {
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       display: flex;
       flex-direction: column;
       gap: 2px;
+      padding-left: 12px;
+      border-left: 2px solid $brand-accent;
 
       .office-label {
-        color: $brand-dark;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: -0.005em;
-        margin-bottom: 2px;
+        @include mono-label;
+        color: $brand-ink;
+        margin-bottom: 4px;
       }
       .office-line {
         color: $brand-muted;
         line-height: 1.5;
         font-size: 12px;
+        font-family: $font-mono;
       }
     }
   }
@@ -116,16 +188,32 @@
   .footer-bottom {
     padding-top: 22px;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
 
-    .copyright {
+    .copyright,
+    .footer-legal {
+      @include mono-label;
       color: $brand-muted;
-      font-size: 12px;
     }
+
+    .footer-legal {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .footer-legal-sep { opacity: 0.5; }
   }
 }
 
 @include md {
+  .manifesto-block {
+    padding: 36px 0 20px;
+  }
+
   .footer-section {
     padding: 44px 0 20px;
 
@@ -138,7 +226,7 @@
     .footer-col-brand .footer-tagline { max-width: none; }
 
     .footer-bottom {
-      text-align: center;
+      justify-content: flex-start;
       .copyright { line-height: 1.6; }
     }
   }

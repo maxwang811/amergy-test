@@ -1,31 +1,37 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import PageBanner from '../components/PageBanner.jsx';
 import { allPosts, allCategories, formatPostDate } from '../lib/news.js';
 import { useReveal } from '../lib/useReveal.js';
 
-function PostCard({ post, delay = 0 }) {
+function PostCard({ post, index = 0, delay = 0 }) {
   const ref = useReveal();
   const delayClass = delay ? ` reveal-delay-${Math.min(delay, 3)}` : '';
   return (
     <article className={`post-card reveal${delayClass}`} ref={ref}>
-      {post.image && (
-        <Link to={`/news-list/${post.slug}`} className="post-card-thumb">
-          <img src={post.image} alt={post.title} />
-        </Link>
-      )}
+      <div className="post-card-meta">
+        <span className="post-card-index">
+          [{String(index + 1).padStart(2, '0')}]
+        </span>
+        <span className="post-card-category">{post.category}</span>
+        <span className="post-card-date">{formatPostDate(post.date)}</span>
+      </div>
+
+      <Link to={`/news-list/${post.slug}`} className="post-card-headline">
+        <h2 className="post-card-title">{post.title}</h2>
+      </Link>
+
       <div className="post-card-body">
-        <div className="post-card-meta">
-          <span className="post-card-category">{post.category}</span>
-          <span className="post-card-date">{formatPostDate(post.date)}</span>
+        {post.image && (
+          <Link to={`/news-list/${post.slug}`} className="post-card-thumb">
+            <img src={post.image} alt={post.title} />
+          </Link>
+        )}
+        <div className="post-card-copy">
+          <p className="post-card-excerpt">{post.excerpt}</p>
+          <Link to={`/news-list/${post.slug}`} className="post-card-more">
+            Read More <span className="arrow" aria-hidden="true">→</span>
+          </Link>
         </div>
-        <h2 className="post-card-title">
-          <Link to={`/news-list/${post.slug}`}>{post.title}</Link>
-        </h2>
-        <p className="post-card-excerpt">{post.excerpt}</p>
-        <Link to={`/news-list/${post.slug}`} className="post-card-more">
-          Continue reading <span className="arrow" aria-hidden="true">→</span>
-        </Link>
       </div>
     </article>
   );
@@ -34,7 +40,8 @@ function PostCard({ post, delay = 0 }) {
 export default function News() {
   const [category, setCategory] = useState('');
   const [query, setQuery] = useState('');
-  const [newsletter, setNewsletter] = useState({ email: '', state: 'idle' });
+
+  const heroRef = useReveal();
 
   const posts = useMemo(() => {
     let list = allPosts;
@@ -51,57 +58,52 @@ export default function News() {
   }, [category, query]);
 
   const recentPosts = useMemo(() => allPosts.slice(0, 5), []);
-
-  function onNewsletterSubmit(e) {
-    e.preventDefault();
-    if (!newsletter.email.trim()) return;
-    setNewsletter({ email: '', state: 'subscribed' });
-  }
+  const heroPost = allPosts[0];
 
   return (
     <main className="blog-list-page">
-      <PageBanner
-        image="/images/hero/blog_list.jpg"
-        title="News & insights."
-        eyebrow="From the field"
-      >
-        <p>
-          Updates and stories from our community solar, financing, and
-          commercial &amp; industrial solar projects.
-        </p>
-      </PageBanner>
+      <section className="news-hero">
+        <div className="container">
+          <div className="news-hero-grid reveal" ref={heroRef}>
+            <div className="news-hero-text">
+              <span className="news-hero-index">[03] // FEED</span>
+              <h1>News &amp; Insights</h1>
+              <p>
+                Updates and stories from our community solar, financing, and
+                commercial &amp; industrial solar projects.
+              </p>
+            </div>
+            {heroPost?.image && (
+              <Link
+                to={`/news-list/${heroPost.slug}`}
+                className="news-hero-media"
+                aria-label={heroPost.title}
+              >
+                <img src={heroPost.image} alt={heroPost.title} />
+              </Link>
+            )}
+          </div>
+        </div>
+      </section>
 
-      <section className="blog-news-list-content">
+      <section className="blog-news-list-content page-section page-section--no-border">
         <div className="container">
           <div className="news-layout">
-            <div className="news-main">
-              {posts.length === 0 && (
-                <p className="empty-state">
-                  No posts match your filter. Try clearing the search or
-                  selecting a different category.
-                </p>
-              )}
-
-              {posts.map((p, i) => (
-                <PostCard key={p.slug} post={p} delay={i % 3} />
-              ))}
-            </div>
-
             <aside className="news-sidebar">
               <div className="sidebar-widget">
-                <h4>Search</h4>
+                <h4>[01] Search</h4>
                 <div className="search-input">
                   <input
                     type="search"
                     value={query}
-                    placeholder="Search articles..."
+                    placeholder="// search archive"
                     onChange={(e) => setQuery(e.target.value)}
                   />
                 </div>
               </div>
 
               <div className="sidebar-widget">
-                <h4>Categories</h4>
+                <h4>[02] Categories</h4>
                 <ul className="cat-list">
                   <li>
                     <button
@@ -109,7 +111,8 @@ export default function News() {
                       className={category === '' ? 'is-active' : ''}
                       onClick={() => setCategory('')}
                     >
-                      All
+                      <span className="cat-sign">{category === '' ? '−' : '+'}</span>
+                      All Topics
                     </button>
                   </li>
                   {allCategories.map((c) => (
@@ -119,6 +122,7 @@ export default function News() {
                         className={category === c ? 'is-active' : ''}
                         onClick={() => setCategory(c)}
                       >
+                        <span className="cat-sign">{category === c ? '−' : '+'}</span>
                         {c}
                       </button>
                     </li>
@@ -127,7 +131,7 @@ export default function News() {
               </div>
 
               <div className="sidebar-widget">
-                <h4>Recent posts</h4>
+                <h4>[03] Recent</h4>
                 <ul className="recent-list">
                   {recentPosts.map((p) => (
                     <li key={p.slug}>
@@ -141,33 +145,20 @@ export default function News() {
                   ))}
                 </ul>
               </div>
-
-              <div className="sidebar-widget sidebar-newsletter">
-                <h4>Stay updated</h4>
-                <p>
-                  Get the latest insights on commercial solar, financing, and
-                  policy delivered to your inbox.
-                </p>
-                <form onSubmit={onNewsletterSubmit} className="newsletter-form">
-                  <input
-                    type="email"
-                    placeholder="Your email address"
-                    value={newsletter.email}
-                    onChange={(e) =>
-                      setNewsletter({ email: e.target.value, state: 'idle' })
-                    }
-                  />
-                  <button type="submit" className="btn btn-primary btn-sm">
-                    Subscribe
-                  </button>
-                </form>
-                {newsletter.state === 'subscribed' && (
-                  <div className="newsletter-success">
-                    Thanks for subscribing.
-                  </div>
-                )}
-              </div>
             </aside>
+
+            <div className="news-main">
+              {posts.length === 0 && (
+                <p className="empty-state">
+                  // No posts match your filter. Clear the search or pick a
+                  different category.
+                </p>
+              )}
+
+              {posts.map((p, i) => (
+                <PostCard key={p.slug} post={p} index={i} delay={i % 3} />
+              ))}
+            </div>
           </div>
         </div>
       </section>

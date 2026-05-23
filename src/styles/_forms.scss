@@ -7,12 +7,12 @@
   .form-grid {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 24px;
 
     .item {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      gap: 24px;
     }
 
     .item-message {
@@ -26,44 +26,39 @@
     }
 
     label {
-      display: block;
-      font-weight: 500;
+      @include mono-label;
       color: $brand-muted;
-      font-size: 12px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      letter-spacing: 0.08em;
+      margin-bottom: 10px;
     }
 
     input,
     textarea {
       width: 100%;
-      background: $brand-bg-grey;
-      border: 1px solid transparent;
-      border-radius: $radius-md;
-      font-family: inherit;
-      font-size: 16px;
-      color: $brand-dark;
-      padding: 14px 16px;
+      background: transparent;
+      border: 0;
+      border-bottom: $hairline;
+      border-radius: 0;
+      font-family: $font-body;
+      font-size: 15px;
+      color: $brand-ink;
+      padding: 12px 0;
       outline: none;
-      transition:
-        background 0.24s $ease-out,
-        border-color 0.24s $ease-out,
-        box-shadow 0.24s $ease-out;
+      transition: border-color 0.2s $ease-out;
       line-height: 1.4;
 
       &::placeholder {
         color: $brand-muted;
+        font-family: $font-mono;
+        font-size: 13px;
       }
 
       &:hover {
-        background: #ECECEF;
+        border-bottom-color: $brand-ink;
       }
 
       &:focus {
-        background: #fff;
-        border-color: $brand-dark;
-        box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.06);
+        border-bottom-color: $brand-accent;
+        border-bottom-width: 2px;
       }
     }
 
@@ -74,47 +69,72 @@
   }
 
   .send-row {
-    margin-top: 28px;
+    margin-top: 36px;
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 24px;
     flex-wrap: wrap;
 
     .send {
-      background: $brand-dark;
+      background: $brand-ink;
       color: #fff;
-      border: 0;
-      border-radius: $radius-pill;
-      padding: 14px 28px;
-      font-size: 15px;
+      border: 1px solid $brand-ink;
+      border-radius: 0;
+      padding: 16px 32px;
+      font-family: $font-mono;
+      font-size: 12px;
       font-weight: 500;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       cursor: pointer;
       transition:
-        background 0.24s $ease-out,
-        transform 0.24s $ease-out,
-        box-shadow 0.24s $ease-out;
+        background 0.2s $ease-out,
+        color 0.2s $ease-out,
+        border-color 0.2s $ease-out;
 
       &:hover {
-        background: #000;
-        transform: translateY(-1px);
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        background: $brand-accent;
+        color: $brand-accent-ink;
+        border-color: $brand-accent;
       }
 
       &:disabled {
         opacity: 0.45;
         cursor: not-allowed;
-        transform: none;
-        box-shadow: none;
       }
     }
 
     .form-status {
-      font-size: 13.5px;
+      @include mono-label;
       color: $brand-muted;
 
-      &.is-error { color: #c0392b; }
-      &.is-success { color: #1a7f37; }
+      &.is-error { color: #C0392B; }
+      &.is-success { color: $brand-ink; }
+    }
+  }
+
+  // ---- Variant used on yellow CTA panel ----
+  &--inverse {
+    .form-grid {
+      label { color: rgba(10, 10, 10, 0.6); }
+      input, textarea {
+        color: $brand-ink;
+        border-bottom-color: $brand-ink;
+        &::placeholder { color: rgba(10, 10, 10, 0.5); }
+        &:focus { border-bottom-color: $brand-ink; }
+      }
+    }
+
+    .send-row .send {
+      background: $brand-ink;
+      color: $brand-accent;
+      border-color: $brand-ink;
+
+      &:hover {
+        background: #fff;
+        color: $brand-ink;
+        border-color: $brand-ink;
+      }
     }
   }
 
@@ -123,5 +143,43 @@
       grid-template-columns: 1fr;
     }
     .send-row { justify-content: stretch; .send { flex: 1; } }
+  }
+}
+
+// ---- Inline email capture ----
+.inline-capture {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: stretch;
+  border: 1px solid $brand-ink;
+  background: #fff;
+
+  input {
+    border: 0;
+    background: transparent;
+    padding: 16px 18px;
+    font-family: $font-mono;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $brand-ink;
+    outline: none;
+
+    &::placeholder { color: $brand-muted; }
+  }
+
+  button {
+    border: 0;
+    background: $brand-ink;
+    color: #fff;
+    padding: 0 24px;
+    font-family: $font-mono;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &:hover { background: $brand-accent; color: $brand-accent-ink; }
   }
 }

@@ -2,7 +2,7 @@ import PageBanner from '../components/PageBanner.jsx';
 import team from '../data/team.json';
 import { useReveal } from '../lib/useReveal.js';
 
-function TeamCard({ member, delay = 0 }) {
+function TeamCard({ member, index, delay = 0 }) {
   const ref = useReveal();
   const bio = Array.isArray(member.bio) ? member.bio.join(' ') : member.bio || '';
   const delayClass = delay ? ` reveal-delay-${Math.min(delay, 3)}` : '';
@@ -16,7 +16,10 @@ function TeamCard({ member, delay = 0 }) {
         aria-label={member.name}
       />
       <div className="team-card-body">
-        <h3>{member.name}</h3>
+        <span className="team-card-tag">
+          [ARCH_{String(index + 1).padStart(2, '0')}]
+        </span>
+        <h3 className="team-card-name">{member.name}</h3>
         <div className="team-card-role">{member.title}</div>
         <p className="team-card-bio">{bio}</p>
         {member.linkedin && (
@@ -27,7 +30,7 @@ function TeamCard({ member, delay = 0 }) {
             rel="noreferrer"
             aria-label={`${member.name} on LinkedIn`}
           >
-            <span>Connect on LinkedIn</span>
+            <span>LinkedIn</span>
             <span className="arrow" aria-hidden="true">→</span>
           </a>
         )}
@@ -41,8 +44,10 @@ export default function MeetTheTeam() {
     <main className="meet-page">
       <PageBanner
         image="/images/hero/meet_main.png"
-        title="Executive leadership."
-        eyebrow="Meet the team"
+        title="Executive Leadership"
+        eyebrow="Meet The Team"
+        index="[05]"
+        showImage={false}
       >
         <p>
           The experienced team behind Amergy Solar &mdash; driving every
@@ -51,11 +56,22 @@ export default function MeetTheTeam() {
         </p>
       </PageBanner>
 
-      <section className="meet-the-team-part">
+      <section className="meet-the-team-part page-section">
         <div className="container">
+          <div className="section-head section-head--split">
+            <div>
+              <span className="section-head__index">[01] // ARCHITECTS</span>
+              <h2 className="section-head__title">The Architects</h2>
+            </div>
+            <p className="section-head__lead">
+              Five executives leading strategy, engineering, financing, and
+              construction across every Amergy Solar deployment.
+            </p>
+          </div>
+
           <div className="team-grid">
             {team.map((m, i) => (
-              <TeamCard key={m.id} member={m} delay={i % 3} />
+              <TeamCard key={m.id} member={m} index={i} delay={i % 3} />
             ))}
           </div>
         </div>

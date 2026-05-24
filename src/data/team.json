@@ -23,7 +23,8 @@
     "id": "jim-decicco",
     "name": "Jim DeCicco",
     "title": "CIO",
-    "avatar": "/images/team/avatar_gray.svg",
+    "avatar": "/images/team/jim_decicco.png",
+    "avatarPosition": "center 35%",
     "linkedin": null,
     "bio": [
       "Jim has been in the solar business for over 17+ years. Prior to that, he was an Executive Vice President for a New York Stock Exchange real estate investment trust (REIT), a shopping center and apartment trust with properties in 41 states. At the trust, he was responsible for acquisitions, leasing and dealing with Wall Street and the banking industry.",
@@ -34,20 +35,11 @@
     "id": "frank-decicco",
     "name": "Frank DeCicco",
     "title": "CCO",
-    "avatar": "/images/team/avatar_gray.svg",
+    "avatar": "/images/team/frank_decicco.png",
+    "avatarPosition": "center 35%",
     "linkedin": "https://www.linkedin.com/in/frank-decicco-32056789",
     "bio": [
       "Frank had 20+ years of experience in Operations Management for a major Fortune 500 Company before entering the solar business. In 2010, Frank started out in the industry by selling residential solar systems. He later expanded into selling commercial solar and became the Commercial Sales Manager for one of the largest solar companies in the North East before joining the Amergy Solar team in 2018. To this date, he has put over 20MW of residential and C&I solar systems into operation."
-    ]
-  },
-  {
-    "id": "joshua-ferguson",
-    "name": "Joshua Ferguson",
-    "title": "VP of Construction",
-    "avatar": "/images/team/avatar_gray.svg",
-    "linkedin": null,
-    "bio": [
-      "Joshua joins us as Amergy's dynamic Vice President of Construction, boasting 18+ years in solar expertise. His extensive background encompasses solar design, installation, contract management, and operations. Joshua's adept leadership and meticulous attention to detail ensure seamless project oversight. He spearheads design, engineering, construction, and inspection processes with finesse. With his wealth of experience, Joshua drives our success and elevates our construction capabilities to new heights."
     ]
   }
 ]

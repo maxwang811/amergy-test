@@ -11,7 +11,12 @@ function TeamCard({ member, index, delay = 0 }) {
     <article className={`team-card reveal${delayClass}`} ref={ref}>
       <div
         className="team-card-avatar"
-        style={{ backgroundImage: `url('${member.avatar}')` }}
+        style={{
+          backgroundImage: `url('${member.avatar}')`,
+          ...(member.avatarPosition
+            ? { backgroundPosition: member.avatarPosition }
+            : {}),
+        }}
         role="img"
         aria-label={member.name}
       />
@@ -64,7 +69,7 @@ export default function MeetTheTeam() {
               <h2 className="section-head__title">The Architects</h2>
             </div>
             <p className="section-head__lead">
-              Five executives leading strategy, engineering, financing, and
+              The executives leading strategy, engineering, financing, and
               construction across every Amergy Solar deployment.
             </p>
           </div>

@@ -36,9 +36,7 @@
       background-size: cover;
       background-position: center top;
       background-color: $brand-bg-grey;
-      filter: grayscale(100%) contrast(1.1);
       border-bottom: $hairline;
-      transition: filter 0.2s $ease-out;
     }
 
     .team-card-body {
@@ -99,8 +97,5 @@
       }
     }
 
-    &:hover {
-      .team-card-avatar { filter: grayscale(0%); }
-    }
   }
 }

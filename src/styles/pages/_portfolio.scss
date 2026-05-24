@@ -19,7 +19,6 @@
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
-      filter: grayscale(100%) contrast(1.1);
       border-bottom: $hairline;
     }
 
@@ -96,7 +95,6 @@
         background-position: center;
         background-size: cover;
         background-repeat: no-repeat;
-        filter: grayscale(100%) contrast(1.05);
         border-bottom: $hairline;
       }
 
@@ -123,10 +121,6 @@
         @include mono-label;
         color: $brand-ink;
         margin-top: 8px;
-      }
-
-      &:hover .feature-sub-card__image {
-        filter: grayscale(0%) contrast(1);
       }
     }
   }
@@ -227,13 +221,7 @@
       background-repeat: no-repeat;
       background-size: cover;
       background-position: center;
-      filter: grayscale(100%) contrast(1.05);
-      transition: filter 0.2s $ease-out;
       border-bottom: $hairline;
-    }
-
-    &:hover {
-      .project-card-img { filter: grayscale(0%); }
     }
 
     .project-card-body {

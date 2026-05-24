@@ -2,7 +2,7 @@ import { useReveal } from '../lib/useReveal.js';
 
 /**
  * Brutalist page banner: mono metadata row, oversized condensed display
- * title, supporting lead on the right. Optional grayscale hero image below.
+ * title, supporting lead on the right. Optional hero image below.
  */
 export default function PageBanner({
   image,

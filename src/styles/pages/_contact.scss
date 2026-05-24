@@ -131,9 +131,7 @@
         aspect-ratio: 16 / 11;
         background-size: cover;
         background-position: center;
-        filter: grayscale(100%) contrast(1.05);
         border: $hairline;
-        transition: filter 0.2s $ease-out;
       }
 
       .office-card-body {
@@ -163,7 +161,6 @@
         margin: 0;
       }
 
-      &:hover .office-card-thumb { filter: grayscale(0%); }
     }
 
     .office-map {
@@ -171,7 +168,6 @@
       overflow: hidden;
       height: 280px;
       border: $hairline;
-      filter: grayscale(100%) contrast(1.05);
 
       iframe, > div {
         width: 100% !important;

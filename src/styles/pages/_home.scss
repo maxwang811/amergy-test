@@ -36,7 +36,7 @@
 
     .hero-headline {
       @include display-text;
-      font-size: clamp(72px, 13vw, 200px);
+      font-size: clamp(52px, 9.5vw, 144px);
       color: $brand-ink;
       margin: 0;
     }
@@ -121,7 +121,7 @@
 
       &__title {
         @include display-text;
-        font-size: clamp(28px, 4vw, 56px);
+        font-size: clamp(22px, 3vw, 42px);
         color: $brand-card-ink;
         margin: 0;
       }
@@ -289,7 +289,7 @@
 
     .home-contact__title {
       @include display-text;
-      font-size: clamp(56px, 9vw, 140px);
+      font-size: clamp(40px, 6.5vw, 100px);
       color: $brand-accent-ink;
       margin: 0;
     }
@@ -327,7 +327,7 @@
     }
 
     @include md {
-      .home-contact__title { font-size: 14vw; }
+      .home-contact__title { font-size: 10vw; }
     }
   }
 }

@@ -94,7 +94,7 @@ main {
 
   &__title {
     @include display-text;
-    font-size: clamp(40px, 6vw, 88px);
+    font-size: clamp(30px, 4.4vw, 64px);
     color: $brand-ink;
     margin: 0;
   }
@@ -168,7 +168,7 @@ main {
 
     h1 {
       @include display-text;
-      font-size: clamp(56px, 10vw, 160px);
+      font-size: clamp(40px, 7.2vw, 116px);
       color: $brand-ink;
       margin: 0;
     }

@@ -42,6 +42,8 @@ function TeamCard({ member, delay = 0 }) {
 }
 
 export default function MeetTheTeam() {
+  const [leader, ...members] = team;
+
   return (
     <main className="meet-page">
       <PageBanner
@@ -69,8 +71,14 @@ export default function MeetTheTeam() {
             </p>
           </div>
 
-          <div className="team-grid">
-            {team.map((m, i) => (
+          {leader && (
+            <div className="team-grid team-grid--leader">
+              <TeamCard member={leader} delay={0} />
+            </div>
+          )}
+
+          <div className="team-grid team-grid--members">
+            {members.map((m, i) => (
               <TeamCard key={m.id} member={m} delay={i % 3} />
             ))}
           </div>

@@ -6,17 +6,42 @@
   .meet-the-team-part {
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
       gap: 0;
       border-top: $hairline-card;
       border-left: $hairline-card;
     }
 
-    @include lg {
-      .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .team-grid--leader {
+      grid-template-columns: repeat(3, 1fr);
+      border: 0;
+
+      .team-card {
+        grid-column: 2 / 3;
+        border-top: $hairline-card;
+        border-left: $hairline-card;
+      }
     }
+
+    .team-grid--members {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include lg {
+      .team-grid--leader {
+        grid-template-columns: repeat(4, 1fr);
+
+        .team-card { grid-column: 2 / 4; }
+      }
+      .team-grid--members { grid-template-columns: repeat(2, 1fr); }
+    }
+
     @include md {
-      .team-grid { grid-template-columns: 1fr; }
+      .team-grid--leader {
+        grid-template-columns: 1fr;
+
+        .team-card { grid-column: 1 / -1; }
+      }
+      .team-grid--members { grid-template-columns: 1fr; }
     }
   }
 

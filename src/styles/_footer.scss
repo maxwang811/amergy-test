@@ -1,69 +1,6 @@
 @use 'variables' as *;
 
-// ---- Manifesto block: oversized brand + section links ----
-.manifesto-block {
-  background: $brand-bg-grey;
-  color: $brand-inverse-text;
-  border-top: 1px solid $brand-inverse-border;
-  padding: 56px 0 32px;
-  overflow: hidden;
-
-  &__inner {
-    max-width: $container-wide;
-    margin: 0 auto;
-    padding: 0 $container-pad;
-  }
-
-  &__brand {
-    display: block;
-    font-family: $font-display;
-    font-size: clamp(56px, 13vw, 200px);
-    line-height: 0.88;
-    letter-spacing: 0.005em;
-    text-transform: uppercase;
-    color: $brand-accent;
-    margin-bottom: 24px;
-    white-space: nowrap;
-  }
-
-  &__dot {
-    color: $brand-inverse-text;
-  }
-
-  &__links {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border-top: 1px solid $brand-inverse-border;
-
-    li {
-      border-bottom: 1px solid $brand-inverse-border;
-    }
-
-    a {
-      display: block;
-      font-family: $font-display;
-      font-size: clamp(48px, 11vw, 180px);
-      line-height: 0.88;
-      letter-spacing: 0.005em;
-      text-transform: uppercase;
-      color: $brand-inverse-text;
-      padding: 6px 0 14px;
-      transition: color 0.2s $ease-out;
-      white-space: nowrap;
-
-      &::before {
-        content: '_';
-        opacity: 0.4;
-        margin-right: 12px;
-      }
-
-      &:hover { color: $brand-accent; }
-    }
-  }
-}
-
-// ---- Compact footer below manifesto ----
+// ---- Compact footer ----
 .footer-section {
   background: $brand-bg;
   color: $brand-text;
@@ -210,10 +147,6 @@
 }
 
 @include md {
-  .manifesto-block {
-    padding: 36px 0 20px;
-  }
-
   .footer-section {
     padding: 44px 0 20px;
 

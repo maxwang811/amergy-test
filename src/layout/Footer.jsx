@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import ManifestoBlock from '../components/ManifestoBlock.jsx';
 
 const QUICK_LINKS = [
   { to: '/', label: 'Home' },
@@ -35,8 +34,6 @@ const SOCIAL = [
 export default function Footer() {
   return (
     <footer className="footer-section">
-      <ManifestoBlock />
-
       <div className="container">
         <div className="footer-grid">
           <div className="footer-col footer-col-brand">

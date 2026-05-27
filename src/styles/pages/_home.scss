@@ -7,7 +7,7 @@
   .home-hero {
     position: relative;
     background:
-      radial-gradient(120% 90% at 100% 0%, rgba(245, 197, 24, 0.22), transparent 55%),
+      radial-gradient(120% 90% at 100% 0%, rgba(245, 197, 24, 0.18), transparent 55%),
       $brand-bg;
     padding: 96px 0 80px;
     border-bottom: $hairline;
@@ -82,8 +82,9 @@
     padding: 0 0 80px;
 
     .kinetic-card {
-      border: $hairline;
-      background: $brand-bg;
+      border: $hairline-card;
+      background: $brand-card;
+      color: $brand-card-ink;
 
       &__image {
         width: 100%;
@@ -91,7 +92,7 @@
         background-position: center;
         background-size: cover;
         background-repeat: no-repeat;
-        border-bottom: $hairline;
+        border-bottom: $hairline-card;
       }
 
       &__meta {
@@ -115,13 +116,13 @@
 
       &__tag {
         @include mono-label;
-        color: $brand-muted;
+        color: $brand-card-muted;
       }
 
       &__title {
         @include display-text;
         font-size: clamp(28px, 4vw, 56px);
-        color: $brand-ink;
+        color: $brand-card-ink;
         margin: 0;
       }
 
@@ -131,7 +132,7 @@
         font-weight: 400;
         letter-spacing: 0.04em;
         text-transform: none;
-        color: $brand-muted;
+        color: $brand-card-muted;
         line-height: 1.65;
         margin: 0;
       }
@@ -148,35 +149,36 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 0;
-      border-top: $hairline;
-      border-left: $hairline;
+      border-top: $hairline-card;
+      border-left: $hairline-card;
     }
 
     .synthesis-card {
-      border-right: $hairline;
-      border-bottom: $hairline;
+      border-right: $hairline-card;
+      border-bottom: $hairline-card;
       padding: 32px 28px;
       min-height: 260px;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      background: $brand-bg;
-      transition: background 0.18s $ease-out, color 0.18s $ease-out;
+      background: $brand-card;
+      color: $brand-card-ink;
+      transition: border-color 0.18s $ease-out;
 
       &__tag {
         @include mono-label;
-        color: $brand-muted;
+        color: $brand-card-muted;
       }
 
       &__icon {
-        color: $brand-ink;
+        color: $brand-card-ink;
         svg { width: 28px; height: 28px; }
       }
 
       &__title {
         @include display-text;
         font-size: clamp(20px, 2.2vw, 28px);
-        color: $brand-ink;
+        color: $brand-card-ink;
         margin: 4px 0 0;
       }
 
@@ -184,16 +186,13 @@
         font-family: $font-body;
         font-size: 13px;
         line-height: 1.55;
-        color: $brand-muted;
+        color: $brand-card-muted;
         margin: 0;
       }
 
       &:hover {
-        background: $brand-ink;
-        .synthesis-card__title { color: #fff; }
-        .synthesis-card__body { color: rgba(255, 255, 255, 0.8); }
-        .synthesis-card__tag { color: $brand-accent; }
-        .synthesis-card__icon { color: $brand-accent; }
+        .synthesis-card__tag,
+        .synthesis-card__icon { color: $brand-accent-strong; }
       }
     }
 
@@ -213,53 +212,51 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 0;
-      border-top: $hairline;
-      border-left: $hairline;
+      border-top: $hairline-card;
+      border-left: $hairline-card;
     }
 
     .vertical-card {
-      border-right: $hairline;
-      border-bottom: $hairline;
+      border-right: $hairline-card;
+      border-bottom: $hairline-card;
       padding: 32px;
       min-height: 320px;
-      background: $brand-bg;
+      background: $brand-card;
+      color: $brand-card-ink;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      transition: background 0.18s $ease-out, color 0.18s $ease-out;
+      transition: border-color 0.18s $ease-out;
 
       &__tag {
         @include mono-label;
-        color: $brand-muted;
+        color: $brand-card-muted;
       }
 
       &__icon {
         margin-top: auto;
-        color: $brand-ink;
+        color: $brand-card-ink;
         svg { width: 32px; height: 32px; stroke-width: 1.5; }
       }
 
       &__title {
         @include display-text;
         font-size: clamp(22px, 2.4vw, 30px);
-        color: $brand-ink;
+        color: $brand-card-ink;
         margin: 0;
       }
 
       &__body {
         font-family: $font-body;
         font-size: 13px;
-        color: $brand-text;
+        color: $brand-card-ink;
         line-height: 1.55;
         margin: 0;
       }
 
       &:hover {
-        background: $brand-ink;
-        .vertical-card__title { color: #fff; }
-        .vertical-card__body  { color: rgba(255, 255, 255, 0.8); }
-        .vertical-card__tag   { color: $brand-accent; }
-        .vertical-card__icon  { color: $brand-accent; }
+        .vertical-card__tag,
+        .vertical-card__icon { color: $brand-accent-strong; }
       }
     }
 
@@ -287,13 +284,13 @@
 
     .home-contact__index {
       @include mono-label;
-      color: rgba(10, 10, 10, 0.65);
+      color: rgba(26, 17, 64, 0.65);
     }
 
     .home-contact__title {
       @include display-text;
       font-size: clamp(56px, 9vw, 140px);
-      color: $brand-ink;
+      color: $brand-accent-ink;
       margin: 0;
     }
 
@@ -301,7 +298,7 @@
       font-family: $font-body;
       font-size: 14px;
       line-height: 1.6;
-      color: rgba(10, 10, 10, 0.75);
+      color: rgba(26, 17, 64, 0.75);
       max-width: 480px;
       margin: 0;
     }
@@ -314,7 +311,7 @@
 
     .home-contact__status {
       @include mono-label;
-      color: $brand-ink;
+      color: $brand-accent-ink;
       margin: 0;
 
       &.is-error { color: #911; }
@@ -322,11 +319,11 @@
 
     .home-contact__link {
       @include mono-label;
-      color: $brand-ink;
-      border-bottom: 1px solid $brand-ink;
+      color: $brand-accent-ink;
+      border-bottom: 1px solid $brand-accent-ink;
       padding-bottom: 4px;
 
-      &:hover { color: $brand-bg; background: $brand-ink; }
+      &:hover { color: $brand-accent; background: $brand-accent-ink; }
     }
 
     @include md {

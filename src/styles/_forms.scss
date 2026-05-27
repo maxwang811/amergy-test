@@ -1,6 +1,9 @@
 @use 'variables' as *;
 
-// Shared form styles used by ContactForm in HomeContact + ContactUs.
+// Shared form styles. Defaults assume the form lives on a white card
+// surface (e.g. .contact-form-card). For forms placed directly on the
+// dark page, use `.contact-form--on-dark`. The yellow CTA panel keeps
+// `.contact-form--inverse`.
 .contact-form {
   width: 100%;
 
@@ -27,7 +30,7 @@
 
     label {
       @include mono-label;
-      color: $brand-muted;
+      color: $brand-card-muted;
       margin-bottom: 10px;
     }
 
@@ -36,24 +39,24 @@
       width: 100%;
       background: transparent;
       border: 0;
-      border-bottom: $hairline;
+      border-bottom: 1px solid $brand-card-border;
       border-radius: 0;
       font-family: $font-body;
       font-size: 15px;
-      color: $brand-ink;
+      color: $brand-card-ink;
       padding: 12px 0;
       outline: none;
       transition: border-color 0.2s $ease-out;
       line-height: 1.4;
 
       &::placeholder {
-        color: $brand-muted;
+        color: $brand-card-muted;
         font-family: $font-mono;
         font-size: 13px;
       }
 
       &:hover {
-        border-bottom-color: $brand-ink;
+        border-bottom-color: $brand-card-ink;
       }
 
       &:focus {
@@ -76,9 +79,9 @@
     flex-wrap: wrap;
 
     .send {
-      background: $brand-ink;
+      background: $brand-card-ink;
       color: #fff;
-      border: 1px solid $brand-ink;
+      border: 1px solid $brand-card-ink;
       border-radius: 0;
       padding: 16px 32px;
       font-family: $font-mono;
@@ -106,9 +109,39 @@
 
     .form-status {
       @include mono-label;
-      color: $brand-muted;
+      color: $brand-card-muted;
 
       &.is-error { color: #C0392B; }
+      &.is-success { color: $brand-card-ink; }
+    }
+  }
+
+  // ---- Variant used directly on the dark page (no card wrapper) ----
+  &--on-dark {
+    .form-grid {
+      label { color: $brand-muted; }
+      input, textarea {
+        color: $brand-ink;
+        border-bottom-color: $brand-border;
+        &::placeholder { color: $brand-muted; }
+        &:hover { border-bottom-color: $brand-ink; }
+        &:focus { border-bottom-color: $brand-accent; }
+      }
+    }
+
+    .send-row .send {
+      background: $brand-accent;
+      color: $brand-accent-ink;
+      border-color: $brand-accent;
+      &:hover {
+        background: #fff;
+        color: $brand-card-ink;
+        border-color: #fff;
+      }
+    }
+
+    .send-row .form-status {
+      color: $brand-text;
       &.is-success { color: $brand-ink; }
     }
   }
@@ -116,24 +149,24 @@
   // ---- Variant used on yellow CTA panel ----
   &--inverse {
     .form-grid {
-      label { color: rgba(10, 10, 10, 0.6); }
+      label { color: rgba(26, 17, 64, 0.6); }
       input, textarea {
-        color: $brand-ink;
-        border-bottom-color: $brand-ink;
-        &::placeholder { color: rgba(10, 10, 10, 0.5); }
-        &:focus { border-bottom-color: $brand-ink; }
+        color: $brand-accent-ink;
+        border-bottom-color: $brand-accent-ink;
+        &::placeholder { color: rgba(26, 17, 64, 0.5); }
+        &:focus { border-bottom-color: $brand-accent-ink; }
       }
     }
 
     .send-row .send {
-      background: $brand-ink;
+      background: $brand-accent-ink;
       color: $brand-accent;
-      border-color: $brand-ink;
+      border-color: $brand-accent-ink;
 
       &:hover {
         background: #fff;
-        color: $brand-ink;
-        border-color: $brand-ink;
+        color: $brand-accent-ink;
+        border-color: $brand-accent-ink;
       }
     }
   }
@@ -146,12 +179,12 @@
   }
 }
 
-// ---- Inline email capture ----
+// ---- Inline email capture (used on the yellow CTA panel) ----
 .inline-capture {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: stretch;
-  border: 1px solid $brand-ink;
+  border: 1px solid $brand-accent-ink;
   background: #fff;
 
   input {
@@ -162,16 +195,16 @@
     font-size: 12px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: $brand-ink;
+    color: $brand-accent-ink;
     outline: none;
 
-    &::placeholder { color: $brand-muted; }
+    &::placeholder { color: $brand-card-muted; }
   }
 
   button {
     border: 0;
-    background: $brand-ink;
-    color: #fff;
+    background: $brand-accent-ink;
+    color: $brand-accent;
     padding: 0 24px;
     font-family: $font-mono;
     font-size: 12px;
@@ -180,6 +213,6 @@
     text-transform: uppercase;
     cursor: pointer;
 
-    &:hover { background: $brand-accent; color: $brand-accent-ink; }
+    &:hover { background: #fff; color: $brand-accent-ink; }
   }
 }

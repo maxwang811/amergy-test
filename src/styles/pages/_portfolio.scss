@@ -8,8 +8,9 @@
     padding-top: 0;
 
     .feature-card {
-      border: $hairline;
-      background: $brand-bg;
+      border: $hairline-card;
+      background: $brand-card;
+      color: $brand-card-ink;
       margin-bottom: 32px;
     }
 
@@ -19,7 +20,7 @@
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
-      border-bottom: $hairline;
+      border-bottom: $hairline-card;
     }
 
     .feature-card__meta {
@@ -37,21 +38,21 @@
 
     .feature-card__tag {
       @include mono-label;
-      color: $brand-muted;
+      color: $brand-card-muted;
       grid-column: 1 / -1;
     }
 
     .feature-card__title {
       @include display-text;
       font-size: clamp(36px, 5vw, 72px);
-      color: $brand-ink;
+      color: $brand-card-ink;
       margin: 0;
     }
 
     .feature-card__copy {
       font-family: $font-body;
       font-size: 14px;
-      color: $brand-muted;
+      color: $brand-card-muted;
       line-height: 1.6;
       margin: 0;
     }
@@ -63,8 +64,8 @@
       justify-content: space-between;
       align-items: center;
       padding-top: 16px;
-      border-top: $hairline;
-      color: $brand-ink;
+      border-top: $hairline-card;
+      color: $brand-card-ink;
     }
 
     .feature-card__arrow {
@@ -83,11 +84,12 @@
     }
 
     .feature-sub-card {
-      border: $hairline;
-      background: $brand-bg;
+      border: $hairline-card;
+      background: $brand-card;
+      color: $brand-card-ink;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s $ease-out;
+      transition: border-color 0.2s $ease-out;
 
       .feature-sub-card__image {
         width: 100%;
@@ -95,7 +97,7 @@
         background-position: center;
         background-size: cover;
         background-repeat: no-repeat;
-        border-bottom: $hairline;
+        border-bottom: $hairline-card;
       }
 
       .feature-sub-card__meta {
@@ -107,21 +109,23 @@
 
       .feature-sub-card__tag {
         @include mono-label;
-        color: $brand-muted;
+        color: $brand-card-muted;
       }
 
       .feature-sub-card__title {
         @include display-text;
         font-size: clamp(22px, 2.6vw, 32px);
-        color: $brand-ink;
+        color: $brand-card-ink;
         margin: 0;
       }
 
       .feature-sub-card__cap {
         @include mono-label;
-        color: $brand-ink;
+        color: $brand-card-ink;
         margin-top: 8px;
       }
+
+      &:hover { border-color: $brand-accent; }
     }
   }
 
@@ -155,13 +159,14 @@
       flex-wrap: wrap;
       gap: 0;
       margin-bottom: 32px;
-      border: $hairline;
+      border: $hairline-card;
       border-right: 0;
+      background: $brand-card;
 
       .gallery-nav-item {
-        background: $brand-bg;
+        background: $brand-card;
         border: 0;
-        border-right: $hairline;
+        border-right: $hairline-card;
         border-radius: 0;
         padding: 14px 22px;
         cursor: pointer;
@@ -170,13 +175,13 @@
         font-weight: 500;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: $brand-ink;
+        color: $brand-card-ink;
         transition: background 0.18s $ease-out, color 0.18s $ease-out;
 
-        &:hover { background: $brand-bg-grey; }
+        &:hover { background: #F4F2FA; }
 
         &.active-item {
-          background: $brand-ink;
+          background: $brand-accent-ink;
           color: $brand-accent;
         }
       }
@@ -186,8 +191,8 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 0;
-      border-top: $hairline;
-      border-left: $hairline;
+      border-top: $hairline-card;
+      border-left: $hairline-card;
     }
 
     .load-more-row {
@@ -210,10 +215,11 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    background: $brand-bg;
-    border-right: $hairline;
-    border-bottom: $hairline;
-    transition: background 0.18s $ease-out, color 0.18s $ease-out;
+    background: $brand-card;
+    color: $brand-card-ink;
+    border-right: $hairline-card;
+    border-bottom: $hairline-card;
+    transition: border-color 0.18s $ease-out;
 
     .project-card-img {
       width: 100%;
@@ -221,7 +227,7 @@
       background-repeat: no-repeat;
       background-size: cover;
       background-position: center;
-      border-bottom: $hairline;
+      border-bottom: $hairline-card;
     }
 
     .project-card-body {
@@ -241,13 +247,13 @@
     .project-card-index,
     .project-card-category {
       @include mono-label;
-      color: $brand-muted;
+      color: $brand-card-muted;
     }
 
     .project-card-title {
       @include display-text;
       font-size: clamp(22px, 2.4vw, 30px);
-      color: $brand-ink;
+      color: $brand-card-ink;
       margin: 4px 0 0;
     }
 
@@ -255,15 +261,19 @@
       display: flex;
       justify-content: space-between;
       padding-top: 12px;
-      border-top: $hairline-soft;
+      border-top: 1px solid $brand-card-border;
       margin-top: 6px;
 
       .project-card-loc,
       .project-card-cap {
         @include mono-label;
-        color: $brand-ink;
+        color: $brand-card-ink;
       }
-      .project-card-loc { color: $brand-muted; }
+      .project-card-loc { color: $brand-card-muted; }
+    }
+
+    &:hover {
+      .project-card-title { color: $brand-accent-strong; }
     }
   }
 }

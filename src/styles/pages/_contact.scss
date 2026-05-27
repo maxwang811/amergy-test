@@ -11,8 +11,8 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 0;
-      border-top: $hairline;
-      border-left: $hairline;
+      border-top: $hairline-card;
+      border-left: $hairline-card;
     }
 
     .contact-method-card {
@@ -22,15 +22,15 @@
       gap: 24px;
       padding: 32px 36px;
       text-decoration: none;
-      color: inherit;
-      background: $brand-bg;
-      border-right: $hairline;
-      border-bottom: $hairline;
-      transition: background 0.18s $ease-out, color 0.18s $ease-out;
+      color: $brand-card-ink;
+      background: $brand-card;
+      border-right: $hairline-card;
+      border-bottom: $hairline-card;
+      transition: border-color 0.18s $ease-out;
 
       .contact-method-tag {
         @include mono-label;
-        color: $brand-muted;
+        color: $brand-card-muted;
         align-self: flex-start;
       }
 
@@ -43,35 +43,32 @@
 
       .contact-method-eyebrow {
         @include mono-label;
-        color: $brand-muted;
+        color: $brand-card-muted;
       }
 
       h3 {
         @include display-text;
         font-size: clamp(24px, 3vw, 36px);
-        color: $brand-ink;
+        color: $brand-card-ink;
         margin: 6px 0 4px;
       }
 
       p {
         font-family: $font-body;
-        color: $brand-muted;
+        color: $brand-card-muted;
         font-size: 13px;
         margin: 0;
       }
 
       .contact-method-arrow {
         font-size: 22px;
-        color: $brand-ink;
+        color: $brand-card-ink;
         transition: transform 0.2s $ease-out, color 0.18s $ease-out;
       }
 
       &:hover {
-        background: $brand-ink;
-        color: #fff;
-        h3 { color: #fff; }
-        p, .contact-method-tag, .contact-method-eyebrow { color: rgba(255, 255, 255, 0.65); }
-        .contact-method-arrow { color: $brand-accent; transform: translateX(4px); }
+        border-color: $brand-accent;
+        .contact-method-arrow { color: $brand-accent-strong; transform: translateX(4px); }
       }
     }
 
@@ -97,12 +94,15 @@
 
     .contact-form-card {
       padding: 40px;
-      background: $brand-bg;
-      border: $hairline;
+      background: $brand-card;
+      color: $brand-card-ink;
+      border: $hairline-card;
 
-      .section-head__index { display: inline-block; margin-bottom: 16px; }
-      .section-head__title { font-size: clamp(32px, 4vw, 56px); margin: 0 0 16px; }
-      .section-head__lead  { font-size: 14px; margin-bottom: 36px; max-width: 460px; }
+      h1, h2, h3, h4, h5, h6 { color: $brand-card-ink; }
+
+      .section-head__index { display: inline-block; margin-bottom: 16px; color: $brand-card-muted; }
+      .section-head__title { font-size: clamp(32px, 4vw, 56px); margin: 0 0 16px; color: $brand-card-ink; }
+      .section-head__lead  { font-size: 14px; margin-bottom: 36px; max-width: 460px; color: $brand-card-muted; }
     }
 
     .contact-offices {
@@ -155,7 +155,7 @@
 
       p {
         font-family: $font-body;
-        color: $brand-muted;
+        color: $brand-text;
         font-size: 13px;
         line-height: 1.55;
         margin: 0;

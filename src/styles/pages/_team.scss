@@ -8,8 +8,8 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 0;
-      border-top: $hairline;
-      border-left: $hairline;
+      border-top: $hairline-card;
+      border-left: $hairline-card;
     }
 
     @include lg {
@@ -25,18 +25,21 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    background: $brand-bg;
-    border-right: $hairline;
-    border-bottom: $hairline;
-    transition: background 0.18s $ease-out;
+    background: $brand-card;
+    color: $brand-card-ink;
+    border-right: $hairline-card;
+    border-bottom: $hairline-card;
+    transition: border-color 0.18s $ease-out;
+
+    &:hover .team-card-name { color: $brand-accent-strong; }
 
     .team-card-avatar {
       width: 100%;
       aspect-ratio: 4 / 3;
       background-size: cover;
       background-position: center top;
-      background-color: $brand-bg-grey;
-      border-bottom: $hairline;
+      background-color: #ECE9F4;
+      border-bottom: $hairline-card;
     }
 
     .team-card-body {
@@ -47,22 +50,23 @@
 
       .team-card-tag {
         @include mono-label;
-        color: $brand-muted;
+        color: $brand-card-muted;
       }
 
       .team-card-name {
         @include display-text;
         font-size: clamp(24px, 2.6vw, 32px);
-        color: $brand-ink;
+        color: $brand-card-ink;
         margin: 4px 0 2px;
+        transition: color 0.18s $ease-out;
       }
       .team-card-role {
         @include mono-label;
-        color: $brand-ink;
+        color: $brand-card-ink;
         margin-bottom: 14px;
       }
       .team-card-bio {
-        color: $brand-text;
+        color: $brand-card-ink;
         font-family: $font-body;
         font-size: 13px;
         line-height: 1.6;
@@ -76,11 +80,11 @@
       .team-card-linkedin {
         margin-top: 22px;
         @include mono-label;
-        color: $brand-ink;
+        color: $brand-card-ink;
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        border-bottom: 1px solid $brand-ink;
+        border-bottom: 1px solid $brand-card-ink;
         padding-bottom: 4px;
         align-self: flex-start;
 

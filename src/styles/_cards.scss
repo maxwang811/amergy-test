@@ -1,35 +1,40 @@
 @use 'variables' as *;
 
-// ---- Generic card: hairline rectangle ----
+// ---- Generic card: white island on the dark page ----
 .card {
   background: $brand-card;
-  border: $hairline;
+  color: $brand-card-ink;
+  border: $hairline-card;
   border-radius: 0;
   box-shadow: none;
   padding: 32px;
   transition:
-    background 0.2s $ease-out,
-    color 0.2s $ease-out,
-    border-color 0.2s $ease-out;
+    border-color 0.2s $ease-out,
+    transform 0.2s $ease-out;
   position: relative;
 
-  &:hover {
-    background: $brand-ink;
-    color: #fff;
-    border-color: $brand-ink;
+  h1, h2, h3, h4, h5, h6 { color: $brand-card-ink; }
 
-    h1, h2, h3, h4, h5, h6 { color: #fff; }
+  .card-tag,
+  .card-eyebrow,
+  .section-eyebrow { color: $brand-card-muted; }
+
+  &:hover {
+    border-color: $brand-accent;
 
     .card-tag,
-    .card-eyebrow { color: $brand-accent; }
+    .card-eyebrow { color: $brand-accent-strong; }
   }
 }
 
 .card-flat {
   background: $brand-card;
-  border: $hairline;
+  color: $brand-card-ink;
+  border: $hairline-card;
   border-radius: 0;
   padding: 28px;
+
+  h1, h2, h3, h4, h5, h6 { color: $brand-card-ink; }
 }
 
 // ---- Section heads (legacy callers) ----
@@ -43,7 +48,7 @@
 
 .section-eyebrow-accent {
   @include mono-label;
-  color: $brand-accent-strong;
+  color: $brand-accent;
   margin-bottom: 14px;
   display: inline-block;
 }
@@ -98,7 +103,7 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 22px;
-  border: $hairline;
+  border: 1px solid currentColor;
 
   img { width: 18px; height: 18px; }
   svg { width: 20px; height: 20px; stroke-width: 1.6; }
@@ -108,7 +113,7 @@
   width: 44px;
   height: 44px;
   border-radius: 0;
-  background: $brand-ink;
+  background: $brand-card-ink;
   color: #fff;
   display: inline-flex;
   align-items: center;
@@ -117,29 +122,35 @@
   img { width: 22px; height: 22px; filter: brightness(0) invert(1); }
 }
 
-// ---- Stat card ----
+// ---- Stat card (white island variant) ----
 .stat-card {
-  border: $hairline;
+  border: $hairline-card;
   padding: 32px;
-  background: $brand-bg;
+  background: $brand-card;
+  color: $brand-card-ink;
+
+  h1, h2, h3, h4, h5, h6 { color: $brand-card-ink; }
 
   &__value {
     @include display-text;
     font-size: clamp(48px, 6vw, 88px);
-    color: $brand-ink;
+    color: $brand-card-ink;
     line-height: 0.9;
     margin-bottom: 16px;
   }
 
   &__label {
     @include mono-label;
-    color: $brand-muted;
+    color: $brand-card-muted;
   }
 
+  // Inverse stat card kept for explicit dark-on-dark stat strips.
   &--inverse {
     background: $brand-inverse-bg;
     border-color: $brand-inverse-border;
     color: $brand-inverse-text;
+
+    h1, h2, h3, h4, h5, h6 { color: $brand-inverse-text; }
 
     .stat-card__value { color: $brand-accent; }
     .stat-card__label { color: $brand-inverse-text; opacity: 0.7; }

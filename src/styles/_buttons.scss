@@ -39,11 +39,11 @@
 .btn-sm { padding: 10px 16px;  font-size: 11px; }
 .btn-lg { padding: 18px 32px;  font-size: 13px; }
 
-// ---- Primary: black fill ----
+// ---- Primary: white fill (reads on the dark page) ----
 .btn-primary {
-  background: $brand-ink;
-  color: #fff;
-  border-color: $brand-ink;
+  background: #fff;
+  color: $brand-card-ink;
+  border-color: #fff;
 
   &:hover {
     background: $brand-accent;
@@ -59,9 +59,9 @@
   border-color: $brand-accent;
 
   &:hover {
-    background: $brand-ink;
-    color: #fff;
-    border-color: $brand-ink;
+    background: #fff;
+    color: $brand-accent-ink;
+    border-color: #fff;
   }
 }
 
@@ -73,18 +73,18 @@
   border: 0;
 
   &:hover {
-    color: $brand-accent-strong;
+    color: $brand-accent;
     background: transparent;
   }
 
   &.btn-lg { padding: 18px 4px; }
 }
 
-// ---- Dark solid (used inside light surfaces) ----
+// ---- Dark solid (used inside light surfaces like white cards) ----
 .btn-dark {
-  background: $brand-ink;
+  background: $brand-card-ink;
   color: #fff;
-  border-color: $brand-ink;
+  border-color: $brand-card-ink;
 
   &:hover {
     background: $brand-accent;
@@ -93,7 +93,7 @@
   }
 }
 
-// ---- Ghost: outline on dark or light ----
+// ---- Ghost: defaults to outline on the dark page ----
 .btn-ghost {
   background: transparent;
   color: $brand-ink;
@@ -101,16 +101,17 @@
 
   &:hover {
     background: $brand-ink;
-    color: #fff;
+    color: $brand-card-ink;
   }
 
+  // Explicit inverse: outline used on a light surface (white card)
   &--inverse {
-    color: #fff;
-    border-color: #fff;
+    color: $brand-card-ink;
+    border-color: $brand-card-ink;
 
     &:hover {
-      background: #fff;
-      color: $brand-ink;
+      background: $brand-card-ink;
+      color: #fff;
     }
   }
 }
@@ -118,12 +119,12 @@
 // ---- Outline (light surface) ----
 .btn-outline {
   background: transparent;
-  color: $brand-ink;
-  border-color: $brand-border;
+  color: $brand-card-ink;
+  border-color: $brand-card-border;
 
   &:hover {
-    border-color: $brand-ink;
-    background: $brand-bg-grey;
+    border-color: $brand-card-ink;
+    background: #F4F2FA;
   }
 }
 

@@ -1,36 +1,42 @@
-// Brutalist design tokens. Industrial black / white / yellow palette,
-// sharp corners, hairline borders, condensed display type.
+// Dark-purple design tokens. Deep indigo page surfaces, white cards with their
+// own ink/muted tokens, yellow accent preserved for CTAs and the Initiate
+// The Shift band. Sharp corners, hairline borders, condensed display type.
 
-// ---- Surfaces ----
-$brand-bg:        #FFFFFF;
-$brand-bg-soft:   #F4F4F4;
-$brand-bg-grey:   #EFEFEF;
-$brand-card:      #FFFFFF;
+// ---- Surfaces (dark page) ----
+$brand-bg:        #2A1F5C;
+$brand-bg-soft:   #241A52;
+$brand-bg-grey:   #1F1648;
 
-// ---- Text ----
-$brand-ink:       #0A0A0A;
+// ---- White card surface (light island on the dark page) ----
+$brand-card:        #FFFFFF;
+$brand-card-ink:    #1A1140;
+$brand-card-muted:  #6E6796;
+$brand-card-border: #E5E2F0;
+
+// ---- Text on the dark surface ----
+$brand-ink:       #FFFFFF;
 $brand-dark:      $brand-ink;
-$brand-text:      #1A1A1A;
-$brand-muted:     #7A7A7A;
-$brand-border:    #111111;
-$brand-border-soft: #E5E5E5;
+$brand-text:      #E6E0FF;
+$brand-muted:     #9C95C2;
+$brand-border:    rgba(255, 255, 255, 0.18);
+$brand-border-soft: rgba(255, 255, 255, 0.10);
 
 // Aliases kept so unmigrated partials still compile.
 $brand-navy:           $brand-ink;
 $brand-indigo:         $brand-ink;
-$brand-indigo-strong:  #000000;
+$brand-indigo-strong:  #FFFFFF;
 $brand-primary:        $brand-ink;
 
-// ---- Inverse (dark) surfaces ----
-$brand-inverse-bg:     #0A0A0A;
+// ---- Inverse (alias to the deepest purple for explicit dark sections) ----
+$brand-inverse-bg:     $brand-bg-grey;
 $brand-inverse-text:   #FFFFFF;
-$brand-inverse-muted:  #7A7A7A;
-$brand-inverse-border: #1A1A1A;
+$brand-inverse-muted:  #9C95C2;
+$brand-inverse-border: rgba(255, 255, 255, 0.14);
 
 // ---- Single saturated accent ----
 $brand-accent:        #F5C518;
 $brand-accent-strong: #E0B514;
-$brand-accent-ink:    #0A0A0A;
+$brand-accent-ink:    #1A1140;
 
 // ---- Overlays ----
 $overlay-dark:    rgba(0, 0, 0, 0.55);
@@ -77,6 +83,7 @@ $ease-out: cubic-bezier(0.2, 0, 0, 1);
 $hairline:        1px solid $brand-border;
 $hairline-soft:   1px solid $brand-border-soft;
 $hairline-dark:   1px solid $brand-inverse-border;
+$hairline-card:   1px solid $brand-card-border;
 
 // ---- Breakpoints ----
 $breakpoint-sm: 640px;

@@ -2,7 +2,6 @@ import { useReveal } from '../lib/useReveal.js';
 
 const PILLARS = [
   {
-    tag: '[VS_01]',
     title: 'Engineering',
     body: 'End-to-end engineering, procurement, design, and construction.',
     icon: (
@@ -12,7 +11,6 @@ const PILLARS = [
     ),
   },
   {
-    tag: '[VS_02]',
     title: 'PPA Financing',
     body: 'Power-purchase agreement financing with no capital expense.',
     icon: (
@@ -22,7 +20,6 @@ const PILLARS = [
     ),
   },
   {
-    tag: '[VS_03]',
     title: 'Asset Monitoring',
     body: 'Advanced monitoring and long-term asset management programs.',
     icon: (
@@ -32,7 +29,6 @@ const PILLARS = [
     ),
   },
   {
-    tag: '[VS_04]',
     title: 'Grid Independence',
     body: 'Consistent, dependable energy generation for decades to come.',
     icon: (
@@ -52,7 +48,6 @@ export default function WhatWeDo() {
       <div className="container">
         <div className="section-head section-head--split reveal" ref={headRef}>
           <div>
-            <span className="section-head__index">[02] // CAPABILITIES</span>
             <h2 className="section-head__title">Vertical Synthesis</h2>
           </div>
           <p className="section-head__lead">
@@ -65,7 +60,6 @@ export default function WhatWeDo() {
         <div className="synthesis-grid reveal reveal-delay-1" ref={gridRef}>
           {PILLARS.map((p) => (
             <article className="synthesis-card" key={p.title}>
-              <span className="synthesis-card__tag">{p.tag}</span>
               <span className="synthesis-card__icon" aria-hidden="true">{p.icon}</span>
               <h3 className="synthesis-card__title">{p.title}</h3>
               <p className="synthesis-card__body">{p.body}</p>

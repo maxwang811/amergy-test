@@ -17,7 +17,6 @@ export default function KineticPotential() {
           />
           <div className="kinetic-card__meta">
             <div className="kinetic-card__meta-left">
-              <span className="kinetic-card__tag">[KINETIC_01]</span>
               <h3 className="kinetic-card__title">Solar Potential</h3>
             </div>
             <p className="kinetic-card__copy">

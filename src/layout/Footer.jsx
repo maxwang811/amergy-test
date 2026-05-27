@@ -63,7 +63,7 @@ export default function Footer() {
           </div>
 
           <div className="footer-col">
-            <h4 className="footer-heading">[01] Quick Links</h4>
+            <h4 className="footer-heading">Quick Links</h4>
             <ul className="footer-links">
               {QUICK_LINKS.map(({ to, label }) => (
                 <li key={to}>
@@ -74,7 +74,7 @@ export default function Footer() {
           </div>
 
           <div className="footer-col">
-            <h4 className="footer-heading">[02] Contact</h4>
+            <h4 className="footer-heading">Contact</h4>
             <ul className="footer-contact">
               <li>
                 <a href="tel:8668577875">(866) 857-7875</a>
@@ -84,7 +84,7 @@ export default function Footer() {
               </li>
             </ul>
 
-            <h4 className="footer-heading footer-heading-spaced">[03] Offices</h4>
+            <h4 className="footer-heading footer-heading-spaced">Offices</h4>
             <ul className="footer-offices">
               {OFFICES.map((office) => (
                 <li key={office.label}>

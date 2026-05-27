@@ -55,7 +55,6 @@ export default function BusinessCards() {
       <div className="container">
         <div className="section-head section-head--split reveal" ref={headRef}>
           <div>
-            <span className="section-head__index">[03] // BUSINESS VERTICALS</span>
             <h2 className="section-head__title">Built for C&amp;I Solar</h2>
           </div>
           <p className="section-head__lead">
@@ -66,11 +65,8 @@ export default function BusinessCards() {
         </div>
 
         <div className="vertical-grid reveal reveal-delay-1" ref={gridRef}>
-          {VERTICALS.map((v, idx) => (
+          {VERTICALS.map((v) => (
             <article className="vertical-card" key={v.title}>
-              <span className="vertical-card__tag">
-                [VERTICAL_{String(idx + 1).padStart(2, '0')}]
-              </span>
               <span className="vertical-card__icon" aria-hidden="true">{v.icon}</span>
               <h3 className="vertical-card__title">{v.title}</h3>
               <p className="vertical-card__body">{v.body}</p>

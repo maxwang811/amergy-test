@@ -5,14 +5,12 @@ import { useReveal } from '../lib/useReveal.js';
 
 const CONTACT_METHODS = [
   {
-    tag: '[CH_01]',
     title: 'Call Directly',
     subtitle: 'Mon–Fri / 9:00–18:00 ET',
     value: '(866) 857-7875',
     href: 'tel:8668577875',
   },
   {
-    tag: '[CH_02]',
     title: 'Email Support',
     subtitle: 'Replies within one business day.',
     value: 'info@amergysolar.com',
@@ -58,7 +56,6 @@ export default function ContactUs() {
         image="/images/hero/contact.jpg"
         title="Get In Touch"
         eyebrow="Contact"
-        index="[06]"
         showImage={false}
       >
         <p>
@@ -72,7 +69,6 @@ export default function ContactUs() {
           <div className="contact-methods-grid reveal" ref={methodsRef}>
             {CONTACT_METHODS.map((m) => (
               <a className="contact-method-card" key={m.title} href={m.href}>
-                <span className="contact-method-tag">{m.tag}</span>
                 <div className="contact-method-text">
                   <span className="contact-method-eyebrow">{m.title}</span>
                   <h3>{m.value}</h3>
@@ -89,7 +85,6 @@ export default function ContactUs() {
         <div className="container">
           <div className="contact-body-grid">
             <div className="contact-form-card reveal" ref={formRef}>
-              <span className="section-head__index">[01] // TRANSMIT</span>
               <h2 className="section-head__title">Send a message</h2>
               <p className="section-head__lead">
                 Tell us about your facility and we&rsquo;ll be in touch within
@@ -99,10 +94,9 @@ export default function ContactUs() {
             </div>
 
             <div className="contact-offices reveal reveal-delay-1" ref={officesRef}>
-              <span className="section-head__index">[02] // FIELD OFFICES</span>
               <h2 className="section-head__title">Visit in person</h2>
               <ul className="office-list">
-                {OFFICES.map((o, idx) => (
+                {OFFICES.map((o) => (
                   <li className="office-card" key={o.label}>
                     <div
                       className="office-card-thumb"
@@ -111,9 +105,6 @@ export default function ContactUs() {
                       aria-label={o.city}
                     />
                     <div className="office-card-body">
-                      <span className="office-card-tag">
-                        [SITE_{String(idx + 1).padStart(2, '0')}]
-                      </span>
                       <h4>{o.city}</h4>
                       <p>{o.address}</p>
                     </div>

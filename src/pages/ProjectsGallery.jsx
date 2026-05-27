@@ -48,7 +48,6 @@ export default function ProjectsGallery() {
         image="/images/hero/projects_gallery.jpg"
         title="Project Portfolio"
         eyebrow="Our Work"
-        index="[02]"
         showImage={false}
       >
         <p>
@@ -68,7 +67,6 @@ export default function ProjectsGallery() {
                 aria-label={heroFeature.name}
               />
               <div className="feature-card__meta">
-                <span className="feature-card__tag">[FEATURED_01]</span>
                 <h2 className="feature-card__title">{heroFeature.name}</h2>
                 <p className="feature-card__copy">
                   Commercial rooftop installation engineered, financed, and
@@ -83,7 +81,7 @@ export default function ProjectsGallery() {
 
             {subFeatures.length > 0 && (
               <div className="feature-sub-grid">
-                {subFeatures.map((p, idx) => (
+                {subFeatures.map((p) => (
                   <article
                     key={p.id}
                     className="feature-sub-card"
@@ -95,9 +93,6 @@ export default function ProjectsGallery() {
                       aria-label={p.name}
                     />
                     <div className="feature-sub-card__meta">
-                      <span className="feature-sub-card__tag">
-                        [FEATURED_{String(idx + 2).padStart(2, '0')}]
-                      </span>
                       <h3 className="feature-sub-card__title">{p.name}</h3>
                       <span className="feature-sub-card__cap">{p.capacity}</span>
                     </div>
@@ -126,7 +121,6 @@ export default function ProjectsGallery() {
         <div className="container">
           <div className="section-head section-head--split">
             <div>
-              <span className="section-head__index">[03] // ARCHIVE</span>
               <h2 className="section-head__title">Project Archive</h2>
             </div>
             <p className="section-head__lead">

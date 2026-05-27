@@ -2,7 +2,7 @@ import PageBanner from '../components/PageBanner.jsx';
 import team from '../data/team.json';
 import { useReveal } from '../lib/useReveal.js';
 
-function TeamCard({ member, index, delay = 0 }) {
+function TeamCard({ member, delay = 0 }) {
   const ref = useReveal();
   const bio = Array.isArray(member.bio) ? member.bio.join(' ') : member.bio || '';
   const delayClass = delay ? ` reveal-delay-${Math.min(delay, 3)}` : '';
@@ -21,9 +21,6 @@ function TeamCard({ member, index, delay = 0 }) {
         aria-label={member.name}
       />
       <div className="team-card-body">
-        <span className="team-card-tag">
-          [ARCH_{String(index + 1).padStart(2, '0')}]
-        </span>
         <h3 className="team-card-name">{member.name}</h3>
         <div className="team-card-role">{member.title}</div>
         <p className="team-card-bio">{bio}</p>
@@ -51,7 +48,6 @@ export default function MeetTheTeam() {
         image="/images/hero/meet_main.png"
         title="Executive Leadership"
         eyebrow="Meet The Team"
-        index="[05]"
         showImage={false}
       >
         <p>
@@ -65,7 +61,6 @@ export default function MeetTheTeam() {
         <div className="container">
           <div className="section-head section-head--split">
             <div>
-              <span className="section-head__index">[01] // ARCHITECTS</span>
               <h2 className="section-head__title">The Architects</h2>
             </div>
             <p className="section-head__lead">
@@ -76,7 +71,7 @@ export default function MeetTheTeam() {
 
           <div className="team-grid">
             {team.map((m, i) => (
-              <TeamCard key={m.id} member={m} index={i} delay={i % 3} />
+              <TeamCard key={m.id} member={m} delay={i % 3} />
             ))}
           </div>
         </div>

@@ -73,7 +73,6 @@ export default function AboutUs() {
         image="/images/hero/meet_main.png"
         title="Engineering the future"
         eyebrow="Who We Are"
-        index="[04]"
         showImage={false}
       >
         <p>
@@ -88,7 +87,6 @@ export default function AboutUs() {
         <div className="container">
           <div className="expertise-grid">
             <div className="expertise-text reveal" ref={expertiseTextRef}>
-              <span className="section-head__index">[01] // EXPERTISE</span>
               <h2 className="section-head__title">
                 A reliable partner for C&amp;I solar.
               </h2>
@@ -99,11 +97,8 @@ export default function AboutUs() {
               </p>
 
               <ul className="expertise-list">
-                {EXPERTISE.map((item, idx) => (
+                {EXPERTISE.map((item) => (
                   <li key={item.label}>
-                    <span className="expertise-num">
-                      [{String(idx + 1).padStart(2, '0')}]
-                    </span>
                     <div>
                       <strong>{item.label}</strong>
                       <span>{item.body}</span>
@@ -121,7 +116,6 @@ export default function AboutUs() {
                 aria-label="Commercial solar installation"
               />
               <div className="expertise-image-meta">
-                <span>[REF_01]</span>
                 <span>NJ Commercial Rooftop</span>
               </div>
             </div>
@@ -146,7 +140,6 @@ export default function AboutUs() {
         <div className="container">
           <div className="section-head section-head--split reveal" ref={whyHeadRef}>
             <div>
-              <span className="section-head__index">[02] // WHY AMERGY</span>
               <h2 className="section-head__title">Stability. Expertise. Trust.</h2>
             </div>
             <p className="section-head__lead">
@@ -157,11 +150,8 @@ export default function AboutUs() {
           </div>
 
           <div className="why-grid reveal reveal-delay-1" ref={whyGridRef}>
-            {WHY.map((w, idx) => (
+            {WHY.map((w) => (
               <article className="why-card" key={w.label}>
-                <span className="why-card__tag">
-                  [REASON_{String(idx + 1).padStart(2, '0')}]
-                </span>
                 <span className="why-card__icon" aria-hidden="true">{w.icon}</span>
                 <h3 className="why-card__title">{w.label}</h3>
                 <p className="why-card__body">{w.body}</p>
@@ -175,7 +165,6 @@ export default function AboutUs() {
         <div className="container">
           <div className="section-head section-head--split reveal" ref={teamHeadRef}>
             <div>
-              <span className="section-head__index">[03] // LEADERSHIP</span>
               <h2 className="section-head__title">The Architects</h2>
             </div>
             <p className="section-head__lead">
@@ -185,7 +174,7 @@ export default function AboutUs() {
           </div>
 
           <div className="team-preview-grid reveal reveal-delay-1" ref={teamGridRef}>
-            {teamPreview.map((m, idx) => (
+            {teamPreview.map((m) => (
               <article className="architect-card" key={m.id}>
                 <div
                   className="architect-card__avatar"
@@ -194,9 +183,6 @@ export default function AboutUs() {
                   role="img"
                 />
                 <div className="architect-card__meta">
-                  <span className="architect-card__tag">
-                    [ARCH_{String(idx + 1).padStart(2, '0')}]
-                  </span>
                   <h3 className="architect-card__name">{m.name}</h3>
                   <span className="architect-card__role">{m.title}</span>
                 </div>

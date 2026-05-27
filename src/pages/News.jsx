@@ -3,15 +3,12 @@ import { Link } from 'react-router-dom';
 import { allPosts, allCategories, formatPostDate } from '../lib/news.js';
 import { useReveal } from '../lib/useReveal.js';
 
-function PostCard({ post, index = 0, delay = 0 }) {
+function PostCard({ post, delay = 0 }) {
   const ref = useReveal();
   const delayClass = delay ? ` reveal-delay-${Math.min(delay, 3)}` : '';
   return (
     <article className={`post-card reveal${delayClass}`} ref={ref}>
       <div className="post-card-meta">
-        <span className="post-card-index">
-          [{String(index + 1).padStart(2, '0')}]
-        </span>
         <span className="post-card-category">{post.category}</span>
         <span className="post-card-date">{formatPostDate(post.date)}</span>
       </div>
@@ -66,7 +63,6 @@ export default function News() {
         <div className="container">
           <div className="news-hero-grid reveal" ref={heroRef}>
             <div className="news-hero-text">
-              <span className="news-hero-index">[03] // FEED</span>
               <h1>News &amp; Insights</h1>
               <p>
                 Updates and stories from our community solar, financing, and
@@ -91,7 +87,7 @@ export default function News() {
           <div className="news-layout">
             <aside className="news-sidebar">
               <div className="sidebar-widget">
-                <h4>[01] Search</h4>
+                <h4>Search</h4>
                 <div className="search-input">
                   <input
                     type="search"
@@ -103,7 +99,7 @@ export default function News() {
               </div>
 
               <div className="sidebar-widget">
-                <h4>[02] Categories</h4>
+                <h4>Categories</h4>
                 <ul className="cat-list">
                   <li>
                     <button
@@ -131,7 +127,7 @@ export default function News() {
               </div>
 
               <div className="sidebar-widget">
-                <h4>[03] Recent</h4>
+                <h4>Recent</h4>
                 <ul className="recent-list">
                   {recentPosts.map((p) => (
                     <li key={p.slug}>
@@ -156,7 +152,7 @@ export default function News() {
               )}
 
               {posts.map((p, i) => (
-                <PostCard key={p.slug} post={p} index={i} delay={i % 3} />
+                <PostCard key={p.slug} post={p} delay={i % 3} />
               ))}
             </div>
           </div>

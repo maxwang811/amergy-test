@@ -5,7 +5,6 @@ export default function HomeHero() {
     <section className="home-hero">
       <div className="container">
         <div className="hero-meta">
-          <span className="hero-meta-index">[01]</span>
           <span className="hero-meta-label">Commercial &amp; Industrial Solar</span>
         </div>
 

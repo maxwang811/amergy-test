@@ -66,7 +66,7 @@ export default function Header() {
 
       <div className={`mobile-sheet ${open ? 'is-open' : ''}`} aria-hidden={!open}>
         <ul>
-          {NAV_LINKS.map(({ to, label, end }, idx) => (
+          {NAV_LINKS.map(({ to, label, end }) => (
             <li key={to}>
               <NavLink
                 to={to}
@@ -76,9 +76,6 @@ export default function Header() {
                   `mobile-nav-link ${isActive ? 'active' : ''}`
                 }
               >
-                <span className="mobile-nav-index">
-                  [{String(idx + 1).padStart(2, '0')}]
-                </span>
                 <span className="mobile-nav-label">{label}</span>
               </NavLink>
             </li>

@@ -56,9 +56,6 @@ export default function HomeContact() {
     <section className="home-contact page-section page-section--accent">
       <div className="container">
         <div className="home-contact-grid reveal" ref={panelRef}>
-          <span className="section-head__index home-contact__index">
-            [04] // INITIATE
-          </span>
           <h2 className="home-contact__title">
             Initiate
             <br />

@@ -74,28 +74,17 @@
 }
 
 // ---- Aura helper (yellow ring pulse around the CTA) ----
+// Implemented as a box-shadow pulse on the element itself so it never collides
+// with the ::after pseudo used by .btn-bracket to render the closing "]".
 .btn-aura {
-  &::after {
-    content: '';
-    position: absolute;
-    inset: -4px;
-    border: 1px solid rgba(245, 197, 24, 0.55);
-    opacity: 0;
-    transform: scale(0.94);
-    transition: opacity 0.3s $ease-out, transform 0.5s $ease-out;
-    pointer-events: none;
-  }
-
-  &:hover::after,
-  &:focus-visible::after {
-    opacity: 1;
-    transform: scale(1.04);
+  &:hover,
+  &:focus-visible {
     animation: aura-pulse 2.4s ease-in-out infinite;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn-aura::after { animation: none !important; }
+  .btn-aura { animation: none !important; }
 }
 
 // ---- Text link with chevron ----

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
 import { useScrubHero } from '../lib/scroll/useScrubHero.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
 import { useTypewriter } from '../lib/scroll/useTypewriter.js';
@@ -13,6 +14,51 @@ export default function HomeHero() {
   const eyebrowRef = useTypewriter({ speed: 26, delay: 0.3 });
   const ctaYellowRef = useMagnetic({ strength: 0.35, radius: 140 });
   const ctaGhostRef  = useMagnetic({ strength: 0.25, radius: 120 });
+
+  // #region agent log
+  const yellowProbe = useRef(null);
+  const setYellow = (node) => {
+    yellowProbe.current = node;
+    if (typeof ctaYellowRef === 'function') ctaYellowRef(node);
+    else if (ctaYellowRef) ctaYellowRef.current = node;
+  };
+  useEffect(() => {
+    const el = yellowProbe.current;
+    if (!el) return;
+    const _dbgLog = (message, data) => {
+      try {
+        fetch('http://127.0.0.1:7777/ingest/a41b0ce4-5810-49fc-a7b1-b390173e27d2', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': 'b013e6' },
+          body: JSON.stringify({ sessionId: 'b013e6', hypothesisId: 'H1/H3', location: `HomeHero.jsx:${message}`, message, data, timestamp: Date.now() }),
+        }).catch(() => {});
+      } catch (_) {}
+    };
+    const afterStyle = window.getComputedStyle(el, '::after');
+    const beforeStyle = window.getComputedStyle(el, '::before');
+    const btnStyle = window.getComputedStyle(el);
+    _dbgLog('pseudo-snapshot', {
+      classes: el.className,
+      btnOverflow: btnStyle.overflow,
+      btnPosition: btnStyle.position,
+      btnText: (el.textContent || '').trim(),
+      before: {
+        content: beforeStyle.content,
+        position: beforeStyle.position,
+        display: beforeStyle.display,
+        opacity: beforeStyle.opacity,
+      },
+      after: {
+        content: afterStyle.content,
+        position: afterStyle.position,
+        display: afterStyle.display,
+        inset: `${afterStyle.top}/${afterStyle.right}/${afterStyle.bottom}/${afterStyle.left}`,
+        opacity: afterStyle.opacity,
+        border: afterStyle.border,
+      },
+    });
+  }, []);
+  // #endregion
 
   return (
     <section className="home-hero home-hero--photo" ref={heroRef}>
@@ -55,7 +101,7 @@ export default function HomeHero() {
                 <Link
                   to="/contact-us"
                   className="btn btn-yellow btn-bracket btn-lg btn-aura"
-                  ref={ctaYellowRef}
+                  ref={setYellow}
                 >
                   Get in Touch
                 </Link>

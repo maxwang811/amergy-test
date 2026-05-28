@@ -231,7 +231,6 @@ export default function Investment() {
         eyebrow="Capital & Financing"
         showImage={false}
         heroVariant="parallax"
-        accent="brackets"
       >
         <p>
           Stable, contracted cash flows from operating solar assets &mdash; and

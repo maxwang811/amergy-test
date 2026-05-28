@@ -20,6 +20,9 @@ export function useMagnetic({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    // Disable the pointer-pull drift entirely (see tick()).
+    const MAGNETIC_ENABLED = false;
     if (prefersReducedMotion()) return;
     if (typeof window === 'undefined' || !window.matchMedia) return;
     if (!window.matchMedia('(pointer: fine)').matches) return;
@@ -32,11 +35,32 @@ export function useMagnetic({
     let currentX = 0;
     let currentY = 0;
 
+    // #region agent log
+    const _dbgTag = (el.textContent || '').trim().slice(0, 24);
+    let _dbgMoveCount = 0;
+    let _dbgInRangeCount = 0;
+    const _dbgLog = (message, data) => {
+      try {
+        fetch('http://127.0.0.1:7777/ingest/a41b0ce4-5810-49fc-a7b1-b390173e27d2', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': 'b013e6' },
+          body: JSON.stringify({ sessionId: 'b013e6', hypothesisId: 'H2/H4', location: `useMagnetic.js:${message}`, message, data, timestamp: Date.now() }),
+        }).catch(() => {});
+      } catch (_) {}
+    };
+    _dbgLog('mount', { tag: _dbgTag, strength, radius, scale });
+    // #endregion
+
     const tick = () => {
       currentX += (targetX - currentX) * 0.18;
       currentY += (targetY - currentY) * 0.18;
-      setX(currentX);
-      setY(currentY);
+      // Magnetic pointer-pull disabled: it moved buttons toward the cursor even
+      // when the pointer was only near (not over) the control, which read as the
+      // button "running away" from the user.
+      if (MAGNETIC_ENABLED) {
+        setX(currentX);
+        setY(currentY);
+      }
       if (Math.abs(targetX - currentX) > 0.02 || Math.abs(targetY - currentY) > 0.02) {
         raf = requestAnimationFrame(tick);
       } else {
@@ -51,6 +75,7 @@ export function useMagnetic({
       const dx = e.clientX - cx;
       const dy = e.clientY - cy;
       const dist = Math.hypot(dx, dy);
+      const inRange = dist <= radius;
       if (dist > radius) {
         targetX = 0;
         targetY = 0;
@@ -59,6 +84,14 @@ export function useMagnetic({
         targetY = dy * strength;
       }
       if (!raf) raf = requestAnimationFrame(tick);
+      // #region agent log
+      _dbgMoveCount += 1;
+      if (inRange) _dbgInRangeCount += 1;
+      // Sample on entry to range, and every 12th in-range event so we don't spam.
+      if (inRange && (_dbgInRangeCount === 1 || _dbgInRangeCount % 12 === 0)) {
+        _dbgLog('in-range', { runId: 'post-fix', tag: _dbgTag, dist: Math.round(dist), radius, dx: Math.round(dx), dy: Math.round(dy), targetX: Math.round(targetX), targetY: Math.round(targetY), enabled: MAGNETIC_ENABLED, appliedTransform: el.style.transform || gsap.getProperty(el, 'x') + ',' + gsap.getProperty(el, 'y') });
+      }
+      // #endregion
     };
 
     const onEnter = () => {

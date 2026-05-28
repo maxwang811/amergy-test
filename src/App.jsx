@@ -35,6 +35,16 @@ function ScrollToTop() {
 function RouteScrollSync() {
   const { pathname } = useLocation();
   useEffect(() => {
+    // #region agent log
+    try {
+      const before = (window.ScrollTrigger || (window).gsap?.core?.ScrollTrigger);
+      fetch('http://127.0.0.1:7777/ingest/a41b0ce4-5810-49fc-a7b1-b390173e27d2', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': '814684' },
+        body: JSON.stringify({ sessionId: '814684', location: 'App.jsx:RouteScrollSync', message: 'route-sync-kill', data: { pathname }, timestamp: Date.now() }),
+      }).catch(() => {});
+    } catch (_) {}
+    // #endregion
     killAllTriggers();
     const id = requestAnimationFrame(() => {
       requestAnimationFrame(() => refreshTriggers());
@@ -50,24 +60,36 @@ function RouteScrollSync() {
  * page background tint subtly, an Apple-style touch.
  */
 function PageProgressTint() {
+  const { pathname } = useLocation();
   useEffect(() => {
     if (prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      const main = document.querySelector('main');
-      if (!main) return;
-      gsap.to(main, {
-        '--page-progress': 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: document.documentElement,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.3,
-        },
+    let ctx;
+    // RouteScrollSync.killAllTriggers() runs on each navigation, so rebuild
+    // this trigger after layout for the new route has settled.
+    const raf1 = requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        ctx = gsap.context(() => {
+          const main = document.querySelector('main');
+          if (!main) return;
+          gsap.set(main, { '--page-progress': 0 });
+          gsap.to(main, {
+            '--page-progress': 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: document.documentElement,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 0.3,
+            },
+          });
+        });
       });
     });
-    return () => ctx.revert();
-  }, []);
+    return () => {
+      cancelAnimationFrame(raf1);
+      if (ctx) ctx.revert();
+    };
+  }, [pathname]);
   return null;
 }
 

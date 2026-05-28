@@ -1,25 +1,31 @@
 import PageBanner from '../components/PageBanner.jsx';
 import team from '../data/team.json';
-import { useReveal } from '../lib/useReveal.js';
+import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
+import { useSplitWords } from '../lib/scroll/useSplitWords.js';
+import { useImageParallax } from '../lib/scroll/useImageParallax.js';
+import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
-function TeamCard({ member, delay = 0 }) {
-  const ref = useReveal();
+function TeamCard({ member, variant = 'fadeUp' }) {
+  const ref = useScrollReveal({ variant, distance: 36 });
+  const avatarRef = useImageParallax({ strength: 8, inner: false });
   const bio = Array.isArray(member.bio) ? member.bio.join(' ') : member.bio || '';
-  const delayClass = delay ? ` reveal-delay-${Math.min(delay, 3)}` : '';
 
   return (
-    <article className={`team-card reveal${delayClass}`} ref={ref}>
-      <div
-        className="team-card-avatar"
-        style={{
-          backgroundImage: `url('${member.avatar}')`,
-          ...(member.avatarPosition
-            ? { backgroundPosition: member.avatarPosition }
-            : {}),
-        }}
-        role="img"
-        aria-label={member.name}
-      />
+    <article className="team-card reveal" ref={ref}>
+      <div className="team-card-avatar-clip">
+        <div
+          className="team-card-avatar"
+          style={{
+            backgroundImage: `url('${member.avatar}')`,
+            ...(member.avatarPosition
+              ? { backgroundPosition: member.avatarPosition }
+              : {}),
+          }}
+          role="img"
+          aria-label={member.name}
+          ref={avatarRef}
+        />
+      </div>
       <div className="team-card-body">
         <h3 className="team-card-name">{member.name}</h3>
         <div className="team-card-role">{member.title}</div>
@@ -43,6 +49,8 @@ function TeamCard({ member, delay = 0 }) {
 
 export default function MeetTheTeam() {
   const [leader, ...members] = team;
+  const titleSplit = useSplitWords();
+  const titleReveal = useScrollReveal({ variant: 'staggerWords' });
 
   return (
     <main className="meet-page">
@@ -64,7 +72,9 @@ export default function MeetTheTeam() {
         <div className="container">
           <div className="section-head section-head--split">
             <div>
-              <h2 className="section-head__title">The Architects</h2>
+              <h2 className="section-head__title" ref={mergeRefs(titleSplit, titleReveal)}>
+                The Architects
+              </h2>
             </div>
             <p className="section-head__lead">
               The executives leading strategy, engineering, financing, and
@@ -74,13 +84,13 @@ export default function MeetTheTeam() {
 
           {leader && (
             <div className="team-grid team-grid--leader">
-              <TeamCard member={leader} delay={0} />
+              <TeamCard member={leader} variant="clipReveal" />
             </div>
           )}
 
           <div className="team-grid team-grid--members">
-            {members.map((m, i) => (
-              <TeamCard key={m.id} member={m} delay={i % 3} />
+            {members.map((m) => (
+              <TeamCard key={m.id} member={m} variant="scaleIn" />
             ))}
           </div>
         </div>

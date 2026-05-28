@@ -121,7 +121,6 @@ main {
 // ---- Brutalist hero / page banner ----
 // Kept the `.main-img-part` class so PageBanner.jsx markup keeps working.
 .main-img-part {
-  --hero-progress: 0;
   background: $brand-bg;
   border-bottom: $hairline;
   padding: 120px 0 64px;
@@ -136,17 +135,9 @@ main {
     align-items: center;
     padding: 96px 0 80px;
 
-    .main-img-bg {
-      transform: translate3d(0, calc(var(--hero-progress) * 18%), 0)
-                 scale(calc(1 + var(--hero-progress) * 0.08));
-      will-change: transform;
-    }
+    .main-img-bg { will-change: transform, filter; }
 
-    .main-img-content {
-      transform: translate3d(0, calc(var(--hero-progress) * -48px), 0);
-      opacity: calc(1 - var(--hero-progress) * 0.9);
-      will-change: transform, opacity;
-    }
+    .main-img-content { will-change: transform, opacity, filter; }
   }
 
   .main-img-bg {

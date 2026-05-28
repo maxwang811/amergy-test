@@ -1,4 +1,7 @@
-import { useReveal } from '../lib/useReveal.js';
+import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
+import { useSplitWords } from '../lib/scroll/useSplitWords.js';
+import { useHorizontalScroll } from '../lib/scroll/useHorizontalScroll.js';
+import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 const ICONS = {
   community: (
@@ -47,15 +50,18 @@ const VERTICALS = [
 ];
 
 export default function BusinessCards() {
-  const headRef = useReveal();
-  const gridRef = useReveal();
+  const titleSplit = useSplitWords();
+  const titleReveal = useScrollReveal({ variant: 'staggerWords' });
+  const horizontalRef = useHorizontalScroll({ minWidth: 992 });
 
   return (
-    <section className="business-verticals page-section">
+    <section className="business-verticals page-section h-pin" ref={horizontalRef}>
       <div className="container">
-        <div className="section-head section-head--split reveal" ref={headRef}>
+        <div className="section-head section-head--split reveal">
           <div>
-            <h2 className="section-head__title">Built for C&amp;I Solar</h2>
+            <h2 className="section-head__title" ref={mergeRefs(titleSplit, titleReveal)}>
+              Built for C&amp;I Solar
+            </h2>
           </div>
           <p className="section-head__lead">
             Four pillars that allow us to deliver community solar, investment
@@ -63,10 +69,12 @@ export default function BusinessCards() {
             energy projects.
           </p>
         </div>
+      </div>
 
-        <div className="vertical-grid reveal reveal-delay-1" ref={gridRef}>
+      <div className="vertical-grid-outer">
+        <div className="vertical-grid reveal reveal-delay-1 h-track">
           {VERTICALS.map((v) => (
-            <article className="vertical-card" key={v.title}>
+            <article className="vertical-card fx-item" key={v.title}>
               <span className="vertical-card__icon" aria-hidden="true">{v.icon}</span>
               <h3 className="vertical-card__title">{v.title}</h3>
               <p className="vertical-card__body">{v.body}</p>

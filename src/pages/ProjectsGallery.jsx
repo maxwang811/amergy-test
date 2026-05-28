@@ -2,7 +2,11 @@ import { useState, useMemo } from 'react';
 import PageBanner from '../components/PageBanner.jsx';
 import ProjectTile from '../components/ProjectTile.jsx';
 import projects from '../data/projects.json';
-import { useReveal } from '../lib/useReveal.js';
+import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
+import { useSplitWords } from '../lib/scroll/useSplitWords.js';
+import { useImageParallax } from '../lib/scroll/useImageParallax.js';
+import { useCounter } from '../lib/scroll/useCounter.js';
+import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 const TABS = [
   { id: 'all',     label: 'All' },
@@ -21,14 +25,23 @@ const STATS = [
 const INITIAL_LIMIT = 9;
 const LOAD_STEP = 6;
 
+function StatValue({ value }) {
+  const ref = useCounter(value);
+  return <div className="stat-card__value" ref={ref}>{value}</div>;
+}
+
 export default function ProjectsGallery() {
   const [active, setActive] = useState('all');
   const [limit, setLimit] = useState(INITIAL_LIMIT);
 
-  const tabsRef = useReveal();
-  const gridRef = useReveal();
-  const featureRef = useReveal();
-  const statsRef = useReveal();
+  const tabsRef = useScrollReveal({ variant: 'fadeUp', stagger: 0.06 });
+  const gridRef = useScrollReveal({ variant: 'fadeUp', distance: 0 });
+  const featureRef = useScrollReveal({ variant: 'clipReveal' });
+  const featureImgParallax = useImageParallax({ strength: 10, inner: true });
+  const subFeaturesRef = useScrollReveal({ variant: 'scaleIn', stagger: 0.12 });
+  const statsRef = useScrollReveal({ variant: 'fadeUp', stagger: 0.1 });
+  const archTitleSplit = useSplitWords();
+  const archTitleReveal = useScrollReveal({ variant: 'staggerWords' });
 
   const filtered = useMemo(
     () => (active === 'all' ? projects : projects.filter((p) => p.category === active)),
@@ -61,12 +74,14 @@ export default function ProjectsGallery() {
         <section className="portfolio-feature page-section page-section--no-border">
           <div className="container">
             <article className="feature-card reveal" ref={featureRef}>
-              <div
-                className="feature-card__image"
-                style={{ backgroundImage: `url('${heroFeature.image}')` }}
-                role="img"
-                aria-label={heroFeature.name}
-              />
+              <div className="feature-card__image-clip" ref={featureImgParallax}>
+                <div
+                  className="feature-card__image"
+                  style={{ backgroundImage: `url('${heroFeature.image}')` }}
+                  role="img"
+                  aria-label={heroFeature.name}
+                />
+              </div>
               <div className="feature-card__meta">
                 <h2 className="feature-card__title">{heroFeature.name}</h2>
                 <p className="feature-card__copy">
@@ -81,11 +96,11 @@ export default function ProjectsGallery() {
             </article>
 
             {subFeatures.length > 0 && (
-              <div className="feature-sub-grid">
+              <div className="feature-sub-grid" ref={subFeaturesRef}>
                 {subFeatures.map((p) => (
                   <article
                     key={p.id}
-                    className="feature-sub-card"
+                    className="feature-sub-card fx-item"
                   >
                     <div
                       className="feature-sub-card__image"
@@ -109,8 +124,8 @@ export default function ProjectsGallery() {
         <div className="container">
           <div className="stats-grid reveal" ref={statsRef}>
             {STATS.map((s) => (
-              <div className="stat-card stat-card--inverse" key={s.label}>
-                <div className="stat-card__value">{s.value}</div>
+              <div className="stat-card stat-card--inverse fx-item" key={s.label}>
+                <StatValue value={s.value} />
                 <div className="stat-card__label">{s.label}</div>
               </div>
             ))}
@@ -122,7 +137,9 @@ export default function ProjectsGallery() {
         <div className="container">
           <div className="section-head section-head--split">
             <div>
-              <h2 className="section-head__title">Project Archive</h2>
+              <h2 className="section-head__title" ref={mergeRefs(archTitleSplit, archTitleReveal)}>
+                Project Archive
+              </h2>
             </div>
             <p className="section-head__lead">
               Filter the archive by category to explore individual installations

@@ -1,6 +1,8 @@
 import PageBanner from '../components/PageBanner.jsx';
 import ContactForm from '../components/ContactForm.jsx';
-import { useReveal } from '../lib/useReveal.js';
+import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
+import { useSplitWords } from '../lib/scroll/useSplitWords.js';
+import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 const CONTACT_METHODS = [
   {
@@ -24,9 +26,11 @@ const ASSURANCES = [
 ];
 
 export default function ContactUs() {
-  const methodsRef = useReveal();
-  const formRef    = useReveal();
-  const assureRef  = useReveal();
+  const methodsRef = useScrollReveal({ variant: 'fadeUp', stagger: 0.12 });
+  const formRef    = useScrollReveal({ variant: 'fadeUp', distance: 40 });
+  const formTitleSplit = useSplitWords();
+  const formTitleReveal = useScrollReveal({ variant: 'staggerWords', delay: 0.1 });
+  const assureRef  = useScrollReveal({ variant: 'fadeUp', stagger: 0.12, delay: 0.15 });
 
   return (
     <main className="contact-page">
@@ -47,7 +51,7 @@ export default function ContactUs() {
         <div className="container">
           <div className="contact-methods-grid reveal" ref={methodsRef}>
             {CONTACT_METHODS.map((m) => (
-              <a className="contact-method-card" key={m.title} href={m.href}>
+              <a className="contact-method-card fx-item" key={m.title} href={m.href}>
                 <div className="contact-method-text">
                   <span className="contact-method-eyebrow">{m.title}</span>
                   <h3>{m.value}</h3>
@@ -65,7 +69,9 @@ export default function ContactUs() {
           <div className="contact-body-center">
             <div className="contact-form-card reveal" ref={formRef}>
               <span className="section-head__index">[ 02 ] // Send a Message</span>
-              <h2 className="section-head__title">Send a message</h2>
+              <h2 className="section-head__title" ref={mergeRefs(formTitleSplit, formTitleReveal)}>
+                Send a message
+              </h2>
               <p className="section-head__lead">
                 Tell us about your facility and we&rsquo;ll be in touch within
                 one business day.
@@ -75,7 +81,7 @@ export default function ContactUs() {
 
             <ul className="contact-assurance reveal reveal-delay-1" ref={assureRef}>
               {ASSURANCES.map((item) => (
-                <li key={item}>{item}</li>
+                <li className="fx-item" key={item}>{item}</li>
               ))}
             </ul>
           </div>

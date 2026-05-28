@@ -1,4 +1,6 @@
-import { useReveal } from '../lib/useReveal.js';
+import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
+import { useSplitWords } from '../lib/scroll/useSplitWords.js';
+import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 const PILLARS = [
   {
@@ -40,15 +42,18 @@ const PILLARS = [
 ];
 
 export default function WhatWeDo() {
-  const headRef = useReveal();
-  const gridRef = useReveal();
+  const splitRef = useSplitWords();
+  const headRef = useScrollReveal({ variant: 'staggerWords' });
+  const gridRef = useScrollReveal({ variant: 'scaleIn', stagger: 0.12, distance: 48 });
 
   return (
     <section className="vertical-synthesis page-section">
       <div className="container">
-        <div className="section-head section-head--split reveal" ref={headRef}>
+        <div className="section-head section-head--split reveal">
           <div>
-            <h2 className="section-head__title">Vertical Synthesis</h2>
+            <h2 className="section-head__title" ref={mergeRefs(splitRef, headRef)}>
+              Vertical Synthesis
+            </h2>
           </div>
           <p className="section-head__lead">
             Four engineering pillars that combine to deliver reliable, turnkey
@@ -59,7 +64,7 @@ export default function WhatWeDo() {
 
         <div className="synthesis-grid reveal reveal-delay-1" ref={gridRef}>
           {PILLARS.map((p) => (
-            <article className="synthesis-card" key={p.title}>
+            <article className="synthesis-card fx-item" key={p.title}>
               <span className="synthesis-card__icon" aria-hidden="true">{p.icon}</span>
               <h3 className="synthesis-card__title">{p.title}</h3>
               <p className="synthesis-card__body">{p.body}</p>

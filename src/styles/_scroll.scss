@@ -1,0 +1,167 @@
+@use 'variables' as *;
+
+// =============================================================================
+// Scroll animation primitives
+// Visual scaffolding for the GSAP-driven hooks in src/lib/scroll/.
+// =============================================================================
+
+// ---- Top progress bar -------------------------------------------------------
+.scroll-progress {
+  position: fixed;
+  top: $header-height;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 1001;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.scroll-progress__fill {
+  height: 100%;
+  width: 100%;
+  background: $brand-accent;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+// ---- Split word reveals -----------------------------------------------------
+.fx-split {
+  // keep heading layout stable while the words get wrapped
+  white-space: normal;
+}
+
+.fx-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  // a tiny extra to keep descender-clipping at bay
+  padding-bottom: 0.04em;
+  line-height: inherit;
+}
+
+.fx-word__inner {
+  display: inline-block;
+  will-change: transform, opacity;
+  transform-origin: 0% 100%;
+}
+
+// ---- Reveal scaffolding -----------------------------------------------------
+.fx-armed {
+  // hooks attach this once they've taken ownership of the element. We do not
+  // pre-hide anything from CSS — GSAP's `from(...)` reads the rest state.
+  // The class exists so other code can opt into "GSAP is driving this" later.
+}
+
+// ---- Pinned process sequence -----------------------------------------------
+.fx-pin-stage {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 96px 0;
+}
+
+.fx-step-marker {
+  position: absolute;
+  top: 50%;
+  right: clamp(24px, 6vw, 96px);
+  transform: translateY(-50%);
+  height: 0.92em;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: $font-display;
+  font-size: clamp(160px, 22vw, 360px);
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.08);
+  letter-spacing: 0.005em;
+  z-index: 0;
+
+  @include lg {
+    display: none;
+  }
+}
+
+.fx-step-marker__inner {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  will-change: transform;
+}
+
+.fx-step-marker__digit {
+  display: block;
+  height: 1em;
+}
+
+.fx-step-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  z-index: 1;
+}
+
+.fx-step {
+  grid-column: 1;
+  grid-row: 1;
+  will-change: transform, opacity;
+}
+
+// ---- Horizontal scroll panel -----------------------------------------------
+.h-pin {
+  position: relative;
+  overflow: hidden;
+}
+
+.h-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  will-change: transform;
+
+  > * {
+    flex: 0 0 min(420px, 80vw);
+  }
+
+  @include lg {
+    flex-wrap: wrap;
+    transform: none !important;
+
+    > * { flex-basis: 100%; }
+  }
+}
+
+// ---- Page-progress backdrop tint -------------------------------------------
+// Subtle hue deepening as the user scrolls. The CSS var is written by
+// App.jsx via a single ScrollTrigger.
+:root {
+  --page-progress: 0;
+}
+
+main {
+  background: linear-gradient(
+    180deg,
+    $brand-bg 0%,
+    color-mix(in srgb, $brand-bg 100%, #000 calc(var(--page-progress, 0) * 18%)) 100%
+  );
+  transition: background-color 0.2s linear;
+}
+
+// ---- Reduced motion ---------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { display: none; }
+
+  .fx-word,
+  .fx-word__inner {
+    overflow: visible;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .fx-step {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

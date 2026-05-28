@@ -80,19 +80,21 @@ code, kbd, pre, samp {
 }
 
 // ---- Scroll reveal utility ----
+// GSAP now drives all `.reveal` elements via the hooks in src/lib/scroll/.
+// The CSS rest state is fully visible; the hook uses `gsap.from(...)` to
+// animate from a hidden state into this rest state. The `.is-in` modifier
+// is still toggled by the hooks for any consumers that style the post-
+// reveal state, but it is no longer required for visibility.
 .reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.45s $ease-out, transform 0.45s $ease-out;
   will-change: opacity, transform;
 }
 .reveal.is-in {
   opacity: 1;
   transform: none;
 }
-.reveal-delay-1 { transition-delay: 0.05s; }
-.reveal-delay-2 { transition-delay: 0.1s; }
-.reveal-delay-3 { transition-delay: 0.15s; }
+.reveal-delay-1,
+.reveal-delay-2,
+.reveal-delay-3 { will-change: opacity, transform; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,

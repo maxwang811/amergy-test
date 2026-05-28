@@ -1,3 +1,5 @@
+import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
+
 const CATEGORY_LABEL = {
   rooftop: 'Rooftop',
   ground:  'Ground',
@@ -29,8 +31,10 @@ export default function ProjectTile({ project, index }) {
   const indexLabel =
     typeof index === 'number' ? `[${String(index + 1).padStart(3, '0')}]` : null;
 
+  const ref = useScrollReveal({ variant: 'scaleIn', distance: 32 });
+
   return (
-    <article className="project-card">
+    <article className="project-card" ref={ref}>
       <div
         className="project-card-img"
         style={{ backgroundImage: `url('${project.image}')` }}

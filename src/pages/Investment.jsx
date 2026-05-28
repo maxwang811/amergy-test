@@ -1,6 +1,11 @@
 import { Link } from 'react-router-dom';
 import PageBanner from '../components/PageBanner.jsx';
-import { useReveal } from '../lib/useReveal.js';
+import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
+import { useSplitWords } from '../lib/scroll/useSplitWords.js';
+import { useCounter } from '../lib/scroll/useCounter.js';
+import { usePinnedSequence } from '../lib/scroll/usePinnedSequence.js';
+import { useHorizontalScroll } from '../lib/scroll/useHorizontalScroll.js';
+import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 const PATHS = [
   {
@@ -133,18 +138,33 @@ const FAQ = [
   },
 ];
 
+function StatValue({ value }) {
+  const ref = useCounter(value);
+  return <div className="stat-card__value" ref={ref}>{value}</div>;
+}
+
 export default function Investment() {
-  const pathsRef       = useReveal();
-  const investHeadRef  = useReveal();
-  const investGridRef  = useReveal();
-  const investStatsRef = useReveal();
-  const financeHeadRef = useReveal();
-  const financeGridRef = useReveal();
-  const processHeadRef = useReveal();
-  const processListRef = useReveal();
-  const faqHeadRef     = useReveal();
-  const faqListRef     = useReveal();
-  const ctaRef         = useReveal();
+  const pathsRef       = useScrollReveal({ variant: 'fadeUp', stagger: 0.18, distance: 40 });
+
+  const investTitleSplit  = useSplitWords();
+  const investTitleReveal = useScrollReveal({ variant: 'staggerWords' });
+  const investGridRef     = useHorizontalScroll({ minWidth: 992 });
+
+  const investStatsRef = useScrollReveal({ variant: 'fadeUp', stagger: 0.1 });
+
+  const financeTitleSplit  = useSplitWords();
+  const financeTitleReveal = useScrollReveal({ variant: 'staggerWords' });
+  const financeGridRef     = useScrollReveal({ variant: 'scaleIn', stagger: 0.12 });
+
+  const processTitleSplit  = useSplitWords();
+  const processTitleReveal = useScrollReveal({ variant: 'staggerWords' });
+  const processListRef     = usePinnedSequence({ minWidth: 992 });
+
+  const faqTitleSplit  = useSplitWords();
+  const faqTitleReveal = useScrollReveal({ variant: 'staggerWords' });
+  const faqListRef     = useScrollReveal({ variant: 'fadeUp', stagger: 0.08, distance: 24 });
+
+  const ctaRef         = useScrollReveal({ variant: 'scaleIn', distance: 60 });
 
   return (
     <main className="investment-page">
@@ -165,7 +185,7 @@ export default function Investment() {
         <div className="container">
           <div className="invest-paths reveal" ref={pathsRef}>
             {PATHS.map((p) => (
-              <a className="invest-path-card" key={p.href} href={p.href}>
+              <a className="invest-path-card fx-item" key={p.href} href={p.href}>
                 <div className="invest-path-card__text">
                   <span className="invest-path-card__eyebrow">{p.eyebrow}</span>
                   <h3>{p.title}</h3>
@@ -178,11 +198,13 @@ export default function Investment() {
         </div>
       </section>
 
-      <section id="invest" className="invest-section page-section">
+      <section id="invest" className="invest-section page-section h-pin" ref={investGridRef}>
         <div className="container">
-          <div className="section-head section-head--split reveal" ref={investHeadRef}>
+          <div className="section-head section-head--split reveal">
             <div>
-              <h2 className="section-head__title">A solar asset class, institutional in execution.</h2>
+              <h2 className="section-head__title" ref={mergeRefs(investTitleSplit, investTitleReveal)}>
+                A solar asset class, institutional in execution.
+              </h2>
             </div>
             <p className="section-head__lead">
               We originate, develop, and operate distributed solar projects with
@@ -191,10 +213,12 @@ export default function Investment() {
               across three states.
             </p>
           </div>
+        </div>
 
-          <div className="invest-grid reveal reveal-delay-1" ref={investGridRef}>
+        <div className="invest-grid-outer">
+          <div className="invest-grid reveal reveal-delay-1 h-track">
             {INVEST_PILLARS.map((p) => (
-              <article className="invest-card" key={p.label}>
+              <article className="invest-card fx-item" key={p.label}>
                 <span className="invest-card__icon" aria-hidden="true">{p.icon}</span>
                 <h3 className="invest-card__title">{p.label}</h3>
                 <p className="invest-card__body">{p.body}</p>
@@ -208,8 +232,8 @@ export default function Investment() {
         <div className="container">
           <div className="stats-grid reveal" ref={investStatsRef}>
             {INVEST_STATS.map((s) => (
-              <div className="stat-card stat-card--inverse" key={s.label}>
-                <div className="stat-card__value">{s.value}</div>
+              <div className="stat-card stat-card--inverse fx-item" key={s.label}>
+                <StatValue value={s.value} />
                 <div className="stat-card__label">{s.label}</div>
               </div>
             ))}
@@ -219,9 +243,11 @@ export default function Investment() {
 
       <section id="finance" className="finance-section page-section">
         <div className="container">
-          <div className="section-head section-head--split reveal" ref={financeHeadRef}>
+          <div className="section-head section-head--split reveal">
             <div>
-              <h2 className="section-head__title">Solar on your facility, structured to fit your balance sheet.</h2>
+              <h2 className="section-head__title" ref={mergeRefs(financeTitleSplit, financeTitleReveal)}>
+                Solar on your facility, structured to fit your balance sheet.
+              </h2>
             </div>
             <p className="section-head__lead">
               Three proven ways to put a system on your roof or land &mdash;
@@ -232,7 +258,7 @@ export default function Investment() {
 
           <div className="finance-grid reveal reveal-delay-1" ref={financeGridRef}>
             {FINANCE_OPTIONS.map((opt) => (
-              <article className="finance-card" key={opt.title}>
+              <article className="finance-card fx-item" key={opt.title}>
                 <span className="finance-card__tag">{opt.tag}</span>
                 <h3 className="finance-card__title">{opt.title}</h3>
                 <p className="finance-card__body">{opt.body}</p>
@@ -252,9 +278,11 @@ export default function Investment() {
 
       <section className="invest-process page-section page-section--soft">
         <div className="container">
-          <div className="section-head section-head--split reveal" ref={processHeadRef}>
+          <div className="section-head section-head--split reveal">
             <div>
-              <h2 className="section-head__title">From first conversation to operating asset.</h2>
+              <h2 className="section-head__title" ref={mergeRefs(processTitleSplit, processTitleReveal)}>
+                From first conversation to operating asset.
+              </h2>
             </div>
             <p className="section-head__lead">
               A predictable four-step path, whether you&rsquo;re investing
@@ -262,25 +290,37 @@ export default function Investment() {
             </p>
           </div>
 
-          <ol className="process-list reveal reveal-delay-1" ref={processListRef}>
-            {PROCESS.map((step) => (
-              <li className="process-step" key={step.n}>
-                <span className="process-step__num">{step.n}</span>
-                <div className="process-step__body">
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <div className="process-pin-stage fx-pin-stage" ref={processListRef}>
+            <span className="fx-step-marker" aria-hidden="true">
+              <span className="fx-step-marker__inner">
+                {PROCESS.map((step) => (
+                  <span className="fx-step-marker__digit" key={step.n}>{step.n}</span>
+                ))}
+              </span>
+            </span>
+
+            <ol className="process-list fx-step-track">
+              {PROCESS.map((step) => (
+                <li className="process-step fx-step" key={step.n}>
+                  <span className="process-step__num">{step.n}</span>
+                  <div className="process-step__body">
+                    <h3>{step.title}</h3>
+                    <p>{step.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
       <section className="invest-faq page-section">
         <div className="container">
-          <div className="section-head section-head--split reveal" ref={faqHeadRef}>
+          <div className="section-head section-head--split reveal">
             <div>
-              <h2 className="section-head__title">Answers we hear most.</h2>
+              <h2 className="section-head__title" ref={mergeRefs(faqTitleSplit, faqTitleReveal)}>
+                Answers we hear most.
+              </h2>
             </div>
             <p className="section-head__lead">
               Quick takes on returns, timelines, and tax treatment. Need more
@@ -291,7 +331,7 @@ export default function Investment() {
 
           <dl className="faq-list reveal reveal-delay-1" ref={faqListRef}>
             {FAQ.map((item) => (
-              <div className="faq-item" key={item.q}>
+              <div className="faq-item fx-item" key={item.q}>
                 <dt>{item.q}</dt>
                 <dd>{item.a}</dd>
               </div>

@@ -5,7 +5,6 @@
 
   // ---------- Hero ----------
   .home-hero {
-    --hero-progress: 0;
     position: relative;
     isolation: isolate;
     background-color: $brand-bg;
@@ -24,9 +23,7 @@
       background-repeat: no-repeat;
       z-index: -2;
       pointer-events: none;
-      transform: translate3d(0, calc(var(--hero-progress) * 18%), 0)
-                 scale(calc(1 + var(--hero-progress) * 0.08));
-      will-change: transform;
+      will-change: transform, filter;
     }
 
     .home-hero__overlay {
@@ -39,9 +36,7 @@
 
     .home-hero__content {
       width: 100%;
-      transform: translate3d(0, calc(var(--hero-progress) * -48px), 0);
-      opacity: calc(1 - var(--hero-progress) * 0.9);
-      will-change: transform, opacity;
+      will-change: transform, opacity, filter;
     }
 
     .container { position: relative; }
@@ -129,14 +124,23 @@
       border: $hairline-card;
       background: $brand-card;
       color: $brand-card-ink;
+      overflow: hidden;
 
-      &__image {
+      &__image-wrap {
         width: 100%;
         aspect-ratio: 21 / 9;
+        overflow: hidden;
+        position: relative;
+        border-bottom: $hairline-card;
+      }
+
+      &__image {
+        position: absolute;
+        inset: -8% 0;
         background-position: center;
         background-size: cover;
         background-repeat: no-repeat;
-        border-bottom: $hairline-card;
+        will-change: transform;
       }
 
       &__meta {
@@ -251,13 +255,38 @@
   // ---------- Business Verticals (full-width brutalist cards) ----------
   .business-verticals {
     background: $brand-bg-soft;
+    overflow: hidden;
+
+    .vertical-grid-outer {
+      width: 100%;
+      padding-left: $container-pad;
+      overflow: hidden;
+    }
 
     .vertical-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: flex;
+      flex-wrap: nowrap;
       gap: 0;
       border-top: $hairline-card;
       border-left: $hairline-card;
+      will-change: transform;
+
+      > .vertical-card {
+        flex: 0 0 min(420px, 82vw);
+      }
+
+      @include lg {
+        flex-wrap: wrap;
+        transform: none !important;
+
+        > .vertical-card {
+          flex-basis: 50%;
+        }
+      }
+
+      @include md {
+        > .vertical-card { flex-basis: 100%; }
+      }
     }
 
     .vertical-card {
@@ -304,11 +333,7 @@
       }
     }
 
-    @include lg {
-      .vertical-grid { grid-template-columns: repeat(2, 1fr); }
-    }
     @include md {
-      .vertical-grid { grid-template-columns: 1fr; }
       .vertical-card { min-height: auto; padding: 28px 24px; }
     }
   }

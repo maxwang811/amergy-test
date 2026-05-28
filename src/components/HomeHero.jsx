@@ -1,8 +1,12 @@
 import { Link } from 'react-router-dom';
-import { useHeroParallax } from '../lib/useHeroParallax.js';
+import { useScrubHero } from '../lib/scroll/useScrubHero.js';
+import { useSplitWords } from '../lib/scroll/useSplitWords.js';
+import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 export default function HomeHero() {
-  const heroRef = useHeroParallax();
+  const splitRef = useSplitWords();
+  const { heroRef, bgRef, contentRef, headlineRef } = useScrubHero();
+  const attachHeadline = mergeRefs(splitRef, headlineRef);
 
   return (
     <section className="home-hero home-hero--photo" ref={heroRef}>
@@ -10,16 +14,17 @@ export default function HomeHero() {
         className="home-hero__bg"
         style={{ backgroundImage: "url('/images/portfolio/Tinton Falls, NJ 1.8MW.jpg')" }}
         aria-hidden="true"
+        ref={bgRef}
       />
       <div className="home-hero__overlay" aria-hidden="true" />
-      <div className="home-hero__content">
+      <div className="home-hero__content" ref={contentRef}>
         <div className="container">
           <div className="hero-meta">
             <span className="hero-meta-label">Commercial &amp; Industrial Solar</span>
           </div>
 
           <div className="hero-grid">
-            <h1 className="hero-headline">
+            <h1 className="hero-headline" ref={attachHeadline}>
               Reliable
               <br />
               Energy.

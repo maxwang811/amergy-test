@@ -12,15 +12,24 @@
       background: $brand-card;
       color: $brand-card-ink;
       margin-bottom: 32px;
+      overflow: hidden;
+    }
+
+    .feature-card__image-clip {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      position: relative;
+      border-bottom: $hairline-card;
     }
 
     .feature-card__image {
-      width: 100%;
-      aspect-ratio: 16 / 9;
+      position: absolute;
+      inset: -8% 0;
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
-      border-bottom: $hairline-card;
+      will-change: transform;
     }
 
     .feature-card__meta {

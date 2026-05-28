@@ -84,18 +84,36 @@
 
   // ---------- Invest pillars ----------
   .invest-section {
+    overflow: hidden;
     .section-head__index { color: $brand-muted; margin-bottom: 12px; display: inline-block; }
   }
 
+  .invest-grid-outer {
+    width: 100%;
+    padding-left: $container-pad;
+    margin-top: 48px;
+    overflow: hidden;
+  }
+
   .invest-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: nowrap;
     gap: 0;
     border-top: $hairline-card;
     border-left: $hairline-card;
+    will-change: transform;
+
+    > .invest-card {
+      flex: 0 0 min(440px, 84vw);
+    }
 
     @include lg {
-      grid-template-columns: 1fr;
+      flex-wrap: wrap;
+      transform: none !important;
+
+      > .invest-card {
+        flex-basis: 100%;
+      }
     }
   }
 
@@ -246,18 +264,43 @@
     .section-head__index { color: $brand-muted; margin-bottom: 12px; display: inline-block; }
   }
 
+  .process-pin-stage {
+    position: relative;
+    border-top: $hairline;
+    border-left: $hairline;
+    border-right: $hairline;
+    border-bottom: $hairline;
+    background: $brand-bg-soft;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 96px 0;
+    overflow: hidden;
+    isolation: isolate;
+
+    @include lg {
+      min-height: 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      display: block;
+    }
+  }
+
   .process-list {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    border-top: $hairline;
-    border-left: $hairline;
+    position: relative;
+    width: 100%;
+    z-index: 1;
 
     @include lg {
+      display: grid;
       grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      border-top: $hairline;
+      border-left: $hairline;
     }
     @include md {
       grid-template-columns: 1fr;
@@ -265,14 +308,30 @@
   }
 
   .process-step {
-    border-right: $hairline;
-    border-bottom: $hairline;
-    padding: 36px 32px;
+    padding: 36px clamp(32px, 8vw, 96px);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
     color: $brand-ink;
-    transition: background 0.18s $ease-out;
+    grid-column: 1;
+    grid-row: 1;
+    max-width: 720px;
+    margin: 0 auto;
+
+    @include lg {
+      grid-column: auto;
+      grid-row: auto;
+      max-width: none;
+      margin: 0;
+      padding: 36px 32px;
+      border-right: $hairline;
+      border-bottom: $hairline;
+      transition: background 0.18s $ease-out;
+
+      &:hover {
+        background: $brand-bg-grey;
+      }
+    }
 
     &__num {
       @include mono-label;
@@ -283,26 +342,28 @@
     &__body {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
 
       h3 {
         @include display-text;
-        font-size: clamp(22px, 2.4vw, 30px);
+        font-size: clamp(28px, 4vw, 56px);
         color: $brand-ink;
         margin: 0;
+
+        @include lg {
+          font-size: clamp(22px, 2.4vw, 30px);
+        }
       }
 
       p {
         font-family: $font-body;
-        font-size: 13px;
+        font-size: 15px;
         color: $brand-text;
         line-height: 1.6;
         margin: 0;
-      }
-    }
 
-    &:hover {
-      background: $brand-bg-grey;
+        @include lg { font-size: 13px; }
+      }
     }
   }
 

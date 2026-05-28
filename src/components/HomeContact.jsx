@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useReveal } from '../lib/useReveal.js';
+import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
+import { useSplitWords } from '../lib/scroll/useSplitWords.js';
+import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 function isEmail(v) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -11,7 +13,9 @@ function isEmail(v) {
  * /api/contact endpoint with a friendly "newsletter-style" payload.
  */
 export default function HomeContact() {
-  const panelRef = useReveal();
+  const panelRef = useScrollReveal({ variant: 'scaleIn', distance: 56, stagger: 0.05 });
+  const titleSplit = useSplitWords();
+  const titleReveal = useScrollReveal({ variant: 'staggerWords', delay: 0.1 });
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState({ state: 'idle', message: '' });
 
@@ -56,7 +60,7 @@ export default function HomeContact() {
     <section className="home-contact page-section page-section--accent">
       <div className="container">
         <div className="home-contact-grid reveal" ref={panelRef}>
-          <h2 className="home-contact__title">
+          <h2 className="home-contact__title" ref={mergeRefs(titleSplit, titleReveal)}>
             Initiate
             <br />
             The Shift.

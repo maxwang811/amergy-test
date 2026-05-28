@@ -71,7 +71,7 @@ export default function AboutUs() {
     <main className="about-us-page">
       <PageBanner
         image="/images/hero/meet_main.png"
-        bgImage="/images/banner/banner2.png"
+        bgImage="/images/portfolio/ground_2.jpg"
         title="Engineering the future"
         eyebrow="Who We Are"
         showImage={false}

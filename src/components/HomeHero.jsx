@@ -8,7 +8,7 @@ export default function HomeHero() {
     <section className="home-hero home-hero--photo" ref={heroRef}>
       <div
         className="home-hero__bg"
-        style={{ backgroundImage: "url('/images/banner/banner1.png')" }}
+        style={{ backgroundImage: "url('/images/portfolio/Tinton Falls, NJ 1.8MW.jpg')" }}
         aria-hidden="true"
       />
       <div className="home-hero__overlay" aria-hidden="true" />

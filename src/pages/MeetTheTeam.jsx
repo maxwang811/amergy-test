@@ -48,7 +48,7 @@ export default function MeetTheTeam() {
     <main className="meet-page">
       <PageBanner
         image="/images/hero/meet_main.png"
-        bgImage="/images/banner/banner4.png"
+        bgImage="/images/portfolio/canopy_1.jpg"
         title="Executive Leadership"
         eyebrow="Meet The Team"
         showImage={false}

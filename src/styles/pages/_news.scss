@@ -5,8 +5,26 @@
 
   // ---------- Hero ----------
   .news-hero {
+    position: relative;
+    isolation: isolate;
     padding: 96px 0 64px;
     border-bottom: $hairline;
+
+    &--photo {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .news-hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(26, 17, 64, 0.78) 0%, rgba(42, 31, 92, 0.82) 100%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container { position: relative; }
 
     .news-hero-grid {
       display: grid;

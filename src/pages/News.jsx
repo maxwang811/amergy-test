@@ -59,7 +59,11 @@ export default function News() {
 
   return (
     <main className="blog-list-page">
-      <section className="news-hero">
+      <section
+        className="news-hero news-hero--photo"
+        style={{ backgroundImage: "url('/images/hero/blog_list.jpg')" }}
+      >
+        <div className="news-hero__overlay" aria-hidden="true" />
         <div className="container">
           <div className="news-hero-grid reveal" ref={heroRef}>
             <div className="news-hero-text">

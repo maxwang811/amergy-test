@@ -6,12 +6,27 @@
   // ---------- Hero ----------
   .home-hero {
     position: relative;
-    background:
-      radial-gradient(120% 90% at 100% 0%, rgba(245, 197, 24, 0.18), transparent 55%),
-      $brand-bg;
+    isolation: isolate;
+    background-color: $brand-bg;
     padding: 96px 0 80px;
     border-bottom: $hairline;
     overflow: hidden;
+
+    &--photo {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .home-hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(26, 17, 64, 0.78) 0%, rgba(42, 31, 92, 0.82) 100%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container { position: relative; }
 
     .hero-meta {
       display: flex;

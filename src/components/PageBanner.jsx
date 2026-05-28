@@ -11,12 +11,23 @@ export default function PageBanner({
   index,
   children,
   showImage = true,
+  bgImage,
 }) {
   const introRef = useReveal();
   const imageRef = useReveal();
 
   return (
-    <div className="main-img-part">
+    <div className={`main-img-part${bgImage ? ' main-img-part--photo' : ''}`}>
+      {bgImage && (
+        <>
+          <div
+            className="main-img-bg"
+            style={{ backgroundImage: `url('${bgImage}')` }}
+            aria-hidden="true"
+          />
+          <div className="main-img-overlay" aria-hidden="true" />
+        </>
+      )}
       <div className="main-img">
         <div className="over" />
         <div className="container">

@@ -46,6 +46,7 @@ export default function ProjectsGallery() {
     <main className="projects-gallery-page">
       <PageBanner
         image="/images/hero/projects_gallery.jpg"
+        bgImage="/images/banner/banner3.png"
         title="Project Portfolio"
         eyebrow="Our Work"
         showImage={false}

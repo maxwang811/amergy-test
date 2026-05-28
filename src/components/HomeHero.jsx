@@ -2,7 +2,11 @@ import { Link } from 'react-router-dom';
 
 export default function HomeHero() {
   return (
-    <section className="home-hero">
+    <section
+      className="home-hero home-hero--photo"
+      style={{ backgroundImage: "url('/images/banner/banner1.png')" }}
+    >
+      <div className="home-hero__overlay" aria-hidden="true" />
       <div className="container">
         <div className="hero-meta">
           <span className="hero-meta-label">Commercial &amp; Industrial Solar</span>

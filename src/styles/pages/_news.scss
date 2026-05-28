@@ -67,7 +67,7 @@
     .news-hero-text {
       h1 {
         @include display-text;
-        font-size: clamp(64px, 11vw, 180px);
+        font-size: clamp(40px, 7.2vw, 116px);
         color: $brand-ink;
         margin: 0 0 24px;
       }

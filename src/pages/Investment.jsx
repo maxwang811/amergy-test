@@ -182,7 +182,6 @@ export default function Investment() {
         <div className="container">
           <div className="section-head section-head--split reveal" ref={investHeadRef}>
             <div>
-              <span className="section-head__index">[ 01 ] // Invest With Us</span>
               <h2 className="section-head__title">A solar asset class, institutional in execution.</h2>
             </div>
             <p className="section-head__lead">
@@ -222,7 +221,6 @@ export default function Investment() {
         <div className="container">
           <div className="section-head section-head--split reveal" ref={financeHeadRef}>
             <div>
-              <span className="section-head__index">[ 02 ] // Customer Financing</span>
               <h2 className="section-head__title">Solar on your facility, structured to fit your balance sheet.</h2>
             </div>
             <p className="section-head__lead">
@@ -256,7 +254,6 @@ export default function Investment() {
         <div className="container">
           <div className="section-head section-head--split reveal" ref={processHeadRef}>
             <div>
-              <span className="section-head__index">[ 03 ] // How it works</span>
               <h2 className="section-head__title">From first conversation to operating asset.</h2>
             </div>
             <p className="section-head__lead">
@@ -283,7 +280,6 @@ export default function Investment() {
         <div className="container">
           <div className="section-head section-head--split reveal" ref={faqHeadRef}>
             <div>
-              <span className="section-head__index">[ 04 ] // FAQ</span>
               <h2 className="section-head__title">Answers we hear most.</h2>
             </div>
             <p className="section-head__lead">

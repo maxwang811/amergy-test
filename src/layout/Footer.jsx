@@ -5,6 +5,7 @@ const QUICK_LINKS = [
   { to: '/about-us', label: 'About Us' },
   { to: '/meet-the-team', label: 'Meet The Team' },
   { to: '/projects-gallery', label: 'Project Portfolio' },
+  { to: '/investment', label: 'Investment & Finance' },
   { to: '/news-list', label: 'News' },
   { to: '/contact-us', label: 'Contact Us' },
 ];

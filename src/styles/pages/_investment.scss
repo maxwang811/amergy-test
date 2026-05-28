@@ -1,0 +1,387 @@
+@use '../variables' as *;
+
+.investment-page {
+  background: $brand-bg;
+
+  // ---------- Dual-path picker ----------
+  .invest-paths-section {
+    padding-top: 64px;
+  }
+
+  .invest-paths {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border-top: $hairline-card;
+    border-left: $hairline-card;
+
+    @include md {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .invest-path-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 32px;
+    padding: 40px 40px 36px;
+    background: $brand-card;
+    color: $brand-card-ink;
+    border-right: $hairline-card;
+    border-bottom: $hairline-card;
+    text-decoration: none;
+    transition: border-color 0.18s $ease-out;
+
+    &__text {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    &__eyebrow {
+      @include mono-label;
+      color: $brand-card-muted;
+    }
+
+    h3 {
+      @include display-text;
+      font-size: clamp(26px, 3vw, 40px);
+      color: $brand-card-ink;
+      margin: 0;
+      transition: color 0.18s $ease-out;
+    }
+
+    p {
+      font-family: $font-body;
+      color: $brand-card-muted;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+      max-width: 420px;
+    }
+
+    &__arrow {
+      font-size: 26px;
+      color: $brand-card-ink;
+      transition: transform 0.2s $ease-out, color 0.18s $ease-out;
+    }
+
+    &:hover {
+      border-color: $brand-accent;
+
+      h3 { color: $brand-accent-strong; }
+      .invest-path-card__arrow {
+        color: $brand-accent-strong;
+        transform: translateX(4px);
+      }
+    }
+
+    @include md {
+      padding: 28px 24px 24px;
+    }
+  }
+
+  // ---------- Invest pillars ----------
+  .invest-section {
+    .section-head__index { color: $brand-muted; margin-bottom: 12px; display: inline-block; }
+  }
+
+  .invest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: $hairline-card;
+    border-left: $hairline-card;
+
+    @include lg {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .invest-card {
+    background: $brand-card;
+    color: $brand-card-ink;
+    border-right: $hairline-card;
+    border-bottom: $hairline-card;
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: border-color 0.18s $ease-out;
+
+    &__icon {
+      color: $brand-card-ink;
+      svg { width: 28px; height: 28px; }
+    }
+
+    &__title {
+      @include display-text;
+      font-size: clamp(22px, 2.4vw, 30px);
+      color: $brand-card-ink;
+      margin: 0;
+    }
+
+    &__body {
+      font-family: $font-body;
+      font-size: 13px;
+      color: $brand-card-muted;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    &:hover {
+      border-color: $brand-accent;
+      .invest-card__icon { color: $brand-accent-strong; }
+    }
+  }
+
+  // ---------- Stats strip ----------
+  .invest-stats {
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: $hairline-dark;
+      border-left: $hairline-dark;
+
+      .stat-card {
+        border-right: $hairline-dark;
+        border-bottom: $hairline-dark;
+        text-align: left;
+      }
+    }
+
+    @include lg {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @include md {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  }
+
+  // ---------- Finance options ----------
+  .finance-section {
+    .section-head__index { color: $brand-muted; margin-bottom: 12px; display: inline-block; }
+  }
+
+  .finance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: $hairline-card;
+    border-left: $hairline-card;
+
+    @include lg {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .finance-card {
+    background: $brand-card;
+    color: $brand-card-ink;
+    border-right: $hairline-card;
+    border-bottom: $hairline-card;
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: border-color 0.18s $ease-out;
+
+    &__tag {
+      @include mono-label;
+      color: $brand-card-muted;
+      align-self: flex-start;
+      padding: 4px 8px;
+      border: $hairline-card;
+    }
+
+    &__title {
+      @include display-text;
+      font-size: clamp(24px, 2.6vw, 32px);
+      color: $brand-card-ink;
+      margin: 0;
+    }
+
+    &__body {
+      font-family: $font-body;
+      font-size: 13px;
+      color: $brand-card-muted;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    &__rows {
+      margin: 8px 0 0;
+      padding: 0;
+      border-top: $hairline-card;
+    }
+
+    &__row {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: $hairline-card;
+
+      dt {
+        @include mono-label;
+        color: $brand-card-muted;
+      }
+
+      dd {
+        margin: 0;
+        font-family: $font-body;
+        font-size: 13px;
+        color: $brand-card-ink;
+        line-height: 1.5;
+      }
+    }
+
+    &:hover { border-color: $brand-accent; }
+  }
+
+  // ---------- Process ----------
+  .invest-process {
+    .section-head__index { color: $brand-muted; margin-bottom: 12px; display: inline-block; }
+  }
+
+  .process-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: $hairline;
+    border-left: $hairline;
+
+    @include lg {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @include md {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .process-step {
+    border-right: $hairline;
+    border-bottom: $hairline;
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: $brand-ink;
+    transition: background 0.18s $ease-out;
+
+    &__num {
+      @include mono-label;
+      color: $brand-accent;
+      font-size: 13px;
+    }
+
+    &__body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      h3 {
+        @include display-text;
+        font-size: clamp(22px, 2.4vw, 30px);
+        color: $brand-ink;
+        margin: 0;
+      }
+
+      p {
+        font-family: $font-body;
+        font-size: 13px;
+        color: $brand-text;
+        line-height: 1.6;
+        margin: 0;
+      }
+    }
+
+    &:hover {
+      background: $brand-bg-grey;
+    }
+  }
+
+  // ---------- FAQ ----------
+  .faq-list {
+    margin: 0;
+    padding: 0;
+    border-top: $hairline;
+
+    .faq-item {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 48px;
+      padding: 28px 0;
+      border-bottom: $hairline;
+
+      dt {
+        @include display-text;
+        font-size: clamp(18px, 1.8vw, 22px);
+        color: $brand-ink;
+      }
+
+      dd {
+        margin: 0;
+        font-family: $font-body;
+        font-size: 14px;
+        color: $brand-text;
+        line-height: 1.65;
+      }
+
+      @include md {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+  }
+
+  // ---------- CTA band ----------
+  .invest-cta {
+    .invest-cta-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 48px;
+      align-items: end;
+
+      @include lg {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    .invest-cta-text {
+      h2 {
+        @include display-text;
+        font-size: clamp(30px, 4vw, 56px);
+        color: $brand-inverse-text;
+        margin: 0 0 16px;
+      }
+
+      p {
+        font-family: $font-body;
+        font-size: 15px;
+        color: $brand-inverse-text;
+        opacity: 0.8;
+        max-width: 520px;
+        margin: 0;
+        line-height: 1.55;
+      }
+    }
+
+    .invest-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-self: end;
+
+      @include lg {
+        justify-self: start;
+      }
+    }
+  }
+}

@@ -78,109 +78,81 @@
     }
   }
 
-  // ---------- Form + offices ----------
+  // ---------- Centered form ----------
   .contact-body {
-    .contact-body-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 48px;
-      align-items: flex-start;
-
-      @include lg {
-        grid-template-columns: 1fr;
-        gap: 56px;
-      }
+    .contact-body-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
     }
 
     .contact-form-card {
-      padding: 40px;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 56px 64px;
       background: $brand-card;
       color: $brand-card-ink;
       border: $hairline-card;
 
       h1, h2, h3, h4, h5, h6 { color: $brand-card-ink; }
 
-      .section-head__index { display: inline-block; margin-bottom: 16px; color: $brand-card-muted; }
-      .section-head__title { font-size: clamp(32px, 4vw, 56px); margin: 0 0 16px; color: $brand-card-ink; }
-      .section-head__lead  { font-size: 14px; margin-bottom: 36px; max-width: 460px; color: $brand-card-muted; }
+      .section-head__index {
+        @include mono-label;
+        display: inline-block;
+        margin-bottom: 20px;
+        color: $brand-card-muted;
+      }
+      .section-head__title { font-size: clamp(36px, 4.4vw, 64px); margin: 0 0 16px; color: $brand-card-ink; }
+      .section-head__lead  { font-size: 15px; line-height: 1.55; margin-bottom: 40px; max-width: 520px; color: $brand-card-muted; }
     }
 
-    .contact-offices {
-      .section-head__index { display: inline-block; margin-bottom: 16px; }
-      .section-head__title { font-size: clamp(32px, 4vw, 56px); margin: 0 0 32px; }
-    }
-
-    .office-list {
+    .contact-assurance {
+      list-style: none;
+      margin: 32px 0 0;
+      padding: 0;
       display: flex;
-      flex-direction: column;
-      gap: 0;
-      margin-bottom: 24px;
-      border-top: $hairline;
-    }
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px 28px;
 
-    .office-card {
-      display: grid;
-      grid-template-columns: 160px 1fr;
-      gap: 24px;
-      padding: 16px 0;
-      align-items: stretch;
-      border-bottom: $hairline;
-
-      .office-card-thumb {
-        width: 100%;
-        aspect-ratio: 16 / 11;
-        background-size: cover;
-        background-position: center;
-        border: $hairline;
-      }
-
-      .office-card-body {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 6px;
-      }
-
-      .office-card-tag {
+      li {
         @include mono-label;
         color: $brand-muted;
-      }
+        position: relative;
+        padding-right: 28px;
 
-      h4 {
-        @include display-text;
-        font-size: clamp(20px, 2.4vw, 28px);
-        color: $brand-ink;
-        margin: 4px 0;
-      }
+        &::after {
+          content: '';
+          position: absolute;
+          right: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 4px;
+          height: 4px;
+          background: $brand-border;
+        }
 
-      p {
-        font-family: $font-body;
-        color: $brand-text;
-        font-size: 13px;
-        line-height: 1.55;
-        margin: 0;
-      }
-
-    }
-
-    .office-map {
-      padding: 0;
-      overflow: hidden;
-      height: 280px;
-      border: $hairline;
-
-      iframe, > div {
-        width: 100% !important;
-        height: 100% !important;
-        border: 0;
+        &:last-child {
+          padding-right: 0;
+          &::after { display: none; }
+        }
       }
     }
 
     @include md {
-      .contact-form-card { padding: 28px 22px; }
-      .office-card {
-        grid-template-columns: 1fr;
-        .office-card-thumb { aspect-ratio: 16 / 9; }
+      .contact-form-card { padding: 32px 24px; }
+      .contact-assurance {
+        gap: 10px 0;
+        flex-direction: column;
+        align-items: center;
+
+        li {
+          padding-right: 0;
+          &::after { display: none; }
+        }
       }
     }
   }

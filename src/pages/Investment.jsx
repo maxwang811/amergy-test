@@ -317,12 +317,6 @@ export default function Investment() {
               >
                 Talk to Investor Relations
               </Link>
-              <Link
-                to="/contact-us#financing"
-                className="btn btn-ghost btn-bracket"
-              >
-                Get a Financing Quote
-              </Link>
             </div>
           </div>
         </div>

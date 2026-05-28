@@ -260,51 +260,6 @@
     .section-head__index { color: $brand-muted; margin-bottom: 12px; display: inline-block; }
   }
 
-  .process-pin-stage {
-    position: relative;
-
-    // Below the pinned-sequence breakpoint the steps stack normally —
-    // override _scroll.scss's "all share one grid cell" rule so they don't
-    // overlap when the hook is inactive.
-    &.fx-pin-stage {
-      @media (max-width: $breakpoint-lg) {
-        min-height: 0;
-        padding: 0;
-
-        .process-list {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          border-top: $hairline;
-          border-left: $hairline;
-        }
-
-        .process-step {
-          grid-column: auto;
-          grid-row: auto;
-          opacity: 1 !important;
-          transform: none !important;
-        }
-      }
-
-      // Active (pinned) case: steps share a single cell, the hook fades them.
-      @media (min-width: ($breakpoint-lg + 1)) {
-        .process-list {
-          display: grid;
-          grid-template-columns: 1fr;
-          min-height: 60vh;
-          border-left: 0;
-          border-top: 0;
-        }
-
-        .process-step {
-          border: 0;
-          padding: 24px 0;
-          max-width: 720px;
-        }
-      }
-    }
-  }
-
   .process-list {
     list-style: none;
     margin: 0;

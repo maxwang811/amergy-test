@@ -7,7 +7,6 @@ import { useCounter } from '../lib/scroll/useCounter.js';
 import { useRevealMix } from '../lib/scroll/useRevealMix.js';
 import { useTiltCard } from '../lib/scroll/useTiltCard.js';
 import { useMagnetic } from '../lib/scroll/useMagnetic.js';
-import { usePinnedSequence } from '../lib/scroll/usePinnedSequence.js';
 import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 const PATHS = [
@@ -214,8 +213,6 @@ export default function Investment() {
     stagger: 0.14,
   });
 
-  const processRef     = usePinnedSequence();
-
   const faqTitleSplit  = useSplitWords();
   const faqTitleReveal = useScrollReveal({ variant: 'staggerWords' });
   const faqListRef     = useScrollReveal({ variant: 'risingTide', stagger: 0.1, distance: 60 });
@@ -334,27 +331,18 @@ export default function Investment() {
             </p>
           </div>
 
-          <div className="process-pin-stage fx-pin-stage" ref={processRef}>
-            <div className="fx-step-marker" aria-hidden="true">
-              <div className="fx-step-marker__inner">
-                {PROCESS.map((s) => (
-                  <span className="fx-step-marker__digit" key={s.n}>{s.n}</span>
-                ))}
-              </div>
-            </div>
-            <ol className="process-list fx-step-track">
-              {PROCESS.map((step) => (
-                <li className="process-step fx-step" key={step.n}>
-                  <span className="process-step__num">{step.n}</span>
-                  <div className="process-step__body">
-                    <h3>{step.title}</h3>
-                    <p>{step.body}</p>
-                  </div>
-                  <span className="process-step__line" aria-hidden="true" />
-                </li>
-              ))}
-            </ol>
-          </div>
+          <ol className="process-list">
+            {PROCESS.map((step) => (
+              <li className="process-step" key={step.n}>
+                <span className="process-step__num">{step.n}</span>
+                <div className="process-step__body">
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </div>
+                <span className="process-step__line" aria-hidden="true" />
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

@@ -252,88 +252,58 @@
     }
   }
 
-  // ---------- Business Verticals (full-width brutalist cards) ----------
+  // ---------- Business Verticals (matches Vertical Synthesis above) ----------
   .business-verticals {
-    background: $brand-bg-soft;
-    overflow: hidden;
-
-    .vertical-grid-outer {
-      width: 100%;
-      padding-left: $container-pad;
-      overflow: hidden;
-    }
-
     .vertical-grid {
-      display: flex;
-      flex-wrap: nowrap;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 0;
       border-top: $hairline-card;
       border-left: $hairline-card;
-      will-change: transform;
-
-      > .vertical-card {
-        flex: 0 0 min(420px, 82vw);
-      }
-
-      @include lg {
-        flex-wrap: wrap;
-        transform: none !important;
-
-        > .vertical-card {
-          flex-basis: 50%;
-        }
-      }
-
-      @include md {
-        > .vertical-card { flex-basis: 100%; }
-      }
     }
 
     .vertical-card {
       border-right: $hairline-card;
       border-bottom: $hairline-card;
-      padding: 32px;
-      min-height: 320px;
-      background: $brand-card;
-      color: $brand-card-ink;
+      padding: 32px 28px;
+      min-height: 260px;
       display: flex;
       flex-direction: column;
       gap: 16px;
+      background: $brand-card;
+      color: $brand-card-ink;
       transition: border-color 0.18s $ease-out;
 
-      &__tag {
-        @include mono-label;
-        color: $brand-card-muted;
-      }
-
       &__icon {
-        margin-top: auto;
         color: $brand-card-ink;
-        svg { width: 32px; height: 32px; stroke-width: 1.5; }
+        svg { width: 28px; height: 28px; }
       }
 
       &__title {
         @include display-text;
-        font-size: clamp(22px, 2.4vw, 30px);
+        font-size: clamp(20px, 2.2vw, 28px);
         color: $brand-card-ink;
-        margin: 0;
+        margin: 4px 0 0;
       }
 
       &__body {
         font-family: $font-body;
         font-size: 13px;
-        color: $brand-card-ink;
         line-height: 1.55;
+        color: $brand-card-muted;
         margin: 0;
       }
 
       &:hover {
-        .vertical-card__tag,
         .vertical-card__icon { color: $brand-accent-strong; }
       }
     }
 
+    @include lg {
+      .vertical-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     @include md {
+      .vertical-grid { grid-template-columns: 1fr; }
       .vertical-card { min-height: auto; padding: 28px 24px; }
     }
   }

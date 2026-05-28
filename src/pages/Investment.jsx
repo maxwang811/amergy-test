@@ -3,8 +3,6 @@ import PageBanner from '../components/PageBanner.jsx';
 import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
 import { useCounter } from '../lib/scroll/useCounter.js';
-import { usePinnedSequence } from '../lib/scroll/usePinnedSequence.js';
-import { useHorizontalScroll } from '../lib/scroll/useHorizontalScroll.js';
 import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 const PATHS = [
@@ -146,19 +144,11 @@ function StatValue({ value }) {
 export default function Investment() {
   const pathsRef       = useScrollReveal({ variant: 'fadeUp', stagger: 0.18, distance: 40 });
 
-  const investTitleSplit  = useSplitWords();
-  const investTitleReveal = useScrollReveal({ variant: 'staggerWords' });
-  const investGridRef     = useHorizontalScroll({ minWidth: 992 });
-
   const investStatsRef = useScrollReveal({ variant: 'fadeUp', stagger: 0.1 });
 
   const financeTitleSplit  = useSplitWords();
   const financeTitleReveal = useScrollReveal({ variant: 'staggerWords' });
   const financeGridRef     = useScrollReveal({ variant: 'scaleIn', stagger: 0.12 });
-
-  const processTitleSplit  = useSplitWords();
-  const processTitleReveal = useScrollReveal({ variant: 'staggerWords' });
-  const processListRef     = usePinnedSequence({ minWidth: 992 });
 
   const faqTitleSplit  = useSplitWords();
   const faqTitleReveal = useScrollReveal({ variant: 'staggerWords' });
@@ -198,11 +188,11 @@ export default function Investment() {
         </div>
       </section>
 
-      <section id="invest" className="invest-section page-section h-pin" ref={investGridRef}>
+      <section id="invest" className="invest-section page-section">
         <div className="container">
-          <div className="section-head section-head--split reveal">
+          <div className="section-head section-head--split">
             <div>
-              <h2 className="section-head__title" ref={mergeRefs(investTitleSplit, investTitleReveal)}>
+              <h2 className="section-head__title">
                 A solar asset class, institutional in execution.
               </h2>
             </div>
@@ -213,12 +203,10 @@ export default function Investment() {
               across three states.
             </p>
           </div>
-        </div>
 
-        <div className="invest-grid-outer">
-          <div className="invest-grid reveal reveal-delay-1 h-track">
+          <div className="invest-grid">
             {INVEST_PILLARS.map((p) => (
-              <article className="invest-card fx-item" key={p.label}>
+              <article className="invest-card" key={p.label}>
                 <span className="invest-card__icon" aria-hidden="true">{p.icon}</span>
                 <h3 className="invest-card__title">{p.label}</h3>
                 <p className="invest-card__body">{p.body}</p>
@@ -278,9 +266,9 @@ export default function Investment() {
 
       <section className="invest-process page-section page-section--soft">
         <div className="container">
-          <div className="section-head section-head--split reveal">
+          <div className="section-head section-head--split">
             <div>
-              <h2 className="section-head__title" ref={mergeRefs(processTitleSplit, processTitleReveal)}>
+              <h2 className="section-head__title">
                 From first conversation to operating asset.
               </h2>
             </div>
@@ -290,18 +278,10 @@ export default function Investment() {
             </p>
           </div>
 
-          <div className="process-pin-stage fx-pin-stage" ref={processListRef}>
-            <span className="fx-step-marker" aria-hidden="true">
-              <span className="fx-step-marker__inner">
-                {PROCESS.map((step) => (
-                  <span className="fx-step-marker__digit" key={step.n}>{step.n}</span>
-                ))}
-              </span>
-            </span>
-
-            <ol className="process-list fx-step-track">
+          <div className="process-pin-stage">
+            <ol className="process-list">
               {PROCESS.map((step) => (
-                <li className="process-step fx-step" key={step.n}>
+                <li className="process-step" key={step.n}>
                   <span className="process-step__num">{step.n}</span>
                   <div className="process-step__body">
                     <h3>{step.title}</h3>

@@ -1,6 +1,5 @@
 import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
-import { useHorizontalScroll } from '../lib/scroll/useHorizontalScroll.js';
 import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 const ICONS = {
@@ -50,16 +49,16 @@ const VERTICALS = [
 ];
 
 export default function BusinessCards() {
-  const titleSplit = useSplitWords();
-  const titleReveal = useScrollReveal({ variant: 'staggerWords' });
-  const horizontalRef = useHorizontalScroll({ minWidth: 992 });
+  const splitRef = useSplitWords();
+  const headRef = useScrollReveal({ variant: 'staggerWords' });
+  const gridRef = useScrollReveal({ variant: 'scaleIn', stagger: 0.12, distance: 48 });
 
   return (
-    <section className="business-verticals page-section h-pin" ref={horizontalRef}>
+    <section className="business-verticals page-section">
       <div className="container">
         <div className="section-head section-head--split reveal">
           <div>
-            <h2 className="section-head__title" ref={mergeRefs(titleSplit, titleReveal)}>
+            <h2 className="section-head__title" ref={mergeRefs(splitRef, headRef)}>
               Built for C&amp;I Solar
             </h2>
           </div>
@@ -69,10 +68,8 @@ export default function BusinessCards() {
             energy projects.
           </p>
         </div>
-      </div>
 
-      <div className="vertical-grid-outer">
-        <div className="vertical-grid reveal reveal-delay-1 h-track">
+        <div className="vertical-grid reveal reveal-delay-1" ref={gridRef}>
           {VERTICALS.map((v) => (
             <article className="vertical-card fx-item" key={v.title}>
               <span className="vertical-card__icon" aria-hidden="true">{v.icon}</span>

@@ -29,7 +29,9 @@
     .home-hero__overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(26, 17, 64, 0.78) 0%, rgba(42, 31, 92, 0.82) 100%);
+      // Light text-side gradient only: opaque on the left where the headline
+      // sits, fading to a clear photo on the right.
+      background: linear-gradient(90deg, rgba(244, 195, 28, 0.95) 0%, rgba(244, 195, 28, 0.82) 32%, rgba(244, 195, 28, 0.4) 55%, rgba(244, 195, 28, 0) 72%);
       z-index: -1;
       pointer-events: none;
     }
@@ -40,8 +42,8 @@
       filter: blur(60px);
       pointer-events: none;
       z-index: -1;
-      mix-blend-mode: screen;
-      opacity: 0.55;
+      mix-blend-mode: multiply;
+      opacity: 0.35;
       will-change: transform;
     }
 
@@ -50,7 +52,7 @@
       height: 480px;
       top: -120px;
       right: 8%;
-      background: radial-gradient(circle at 40% 40%, rgba(245, 197, 24, 0.45), transparent 65%);
+      background: radial-gradient(circle at 40% 40%, rgba(245, 197, 24, 0.30), transparent 65%);
       animation: float-orb-a 18s ease-in-out infinite;
     }
 
@@ -59,7 +61,7 @@
       height: 360px;
       bottom: -80px;
       left: 4%;
-      background: radial-gradient(circle at 50% 50%, rgba(160, 130, 255, 0.45), transparent 65%);
+      background: radial-gradient(circle at 50% 50%, rgba(160, 130, 255, 0.28), transparent 65%);
       animation: float-orb-b 22s ease-in-out infinite 2s;
     }
 

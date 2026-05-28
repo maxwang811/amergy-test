@@ -2,15 +2,15 @@
 
 // ---- Compact footer ----
 .footer-section {
-  background: $brand-bg;
-  color: $brand-text;
+  background: $brand-inverse-bg;
+  color: $brand-inverse-muted;
   padding: 64px 0 28px;
   font-family: $font-mono;
   font-size: 12px;
-  border-top: $hairline;
+  border-top: $hairline-dark;
 
   a {
-    color: $brand-text;
+    color: $brand-inverse-muted;
     text-decoration: none;
     transition: color 0.18s $ease-out;
     &:hover { color: $brand-accent; }
@@ -22,7 +22,7 @@
     gap: 48px;
     align-items: flex-start;
     padding-bottom: 32px;
-    border-bottom: $hairline;
+    border-bottom: $hairline-dark;
   }
 
   .footer-col-brand {
@@ -32,14 +32,14 @@
       letter-spacing: 0.02em;
       text-transform: uppercase;
       line-height: 1;
-      color: $brand-ink;
+      color: $brand-inverse-text;
       display: inline-block;
       margin-bottom: 16px;
     }
     .footer-mark-dot { color: $brand-accent; }
 
     .footer-tagline {
-      color: $brand-muted;
+      color: $brand-inverse-muted;
       font-family: $font-body;
       font-size: 13px;
       line-height: 1.55;
@@ -56,7 +56,7 @@
         justify-content: center;
         width: 36px;
         height: 36px;
-        border: 1px solid $brand-border;
+        border: 1px solid $brand-inverse-border;
         background: transparent;
         transition:
           background 0.25s $ease-out,
@@ -90,7 +90,7 @@
 
   .footer-heading {
     @include mono-label;
-    color: $brand-ink;
+    color: $brand-inverse-text;
     margin: 0 0 18px;
     font-weight: 700;
 
@@ -121,11 +121,11 @@
 
       .office-label {
         @include mono-label;
-        color: $brand-ink;
+        color: $brand-inverse-text;
         margin-bottom: 4px;
       }
       .office-line {
-        color: $brand-muted;
+        color: $brand-inverse-muted;
         line-height: 1.5;
         font-size: 12px;
         font-family: $font-mono;
@@ -144,7 +144,7 @@
     .copyright,
     .footer-legal {
       @include mono-label;
-      color: $brand-muted;
+      color: $brand-inverse-muted;
     }
 
     .footer-legal {

@@ -14,7 +14,7 @@
   height: 2px;
   z-index: 1001;
   pointer-events: none;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(26, 17, 64, 0.08);
 }
 
 .scroll-progress__fill {
@@ -40,7 +40,7 @@
   top: -2px;
   bottom: -2px;
   width: 1px;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(26, 17, 64, 0.18);
   transform: translateX(-50%);
 }
 
@@ -113,7 +113,7 @@
   font-family: $font-display;
   font-size: clamp(160px, 22vw, 360px);
   line-height: 1;
-  color: rgba(255, 255, 255, 0.08);
+  color: rgba(26, 17, 64, 0.06);
   letter-spacing: 0.005em;
   z-index: 0;
 
@@ -182,7 +182,7 @@ main {
   background: linear-gradient(
     180deg,
     $brand-bg 0%,
-    color-mix(in srgb, $brand-bg 100%, #000 calc(var(--page-progress, 0) * 18%)) 100%
+    color-mix(in srgb, $brand-bg 100%, $brand-bg-grey calc(var(--page-progress, 0) * 60%)) 100%
   );
   transition: background-color 0.2s linear;
 }

@@ -153,7 +153,9 @@ main {
   .main-img-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(26, 17, 64, 0.78) 0%, rgba(42, 31, 92, 0.82) 100%);
+    // Light text-side gradient only: opaque on the left where the headline
+    // sits, fading to a clear photo on the right.
+    background: linear-gradient(90deg, rgba(244, 195, 28, 0.95) 0%, rgba(244, 195, 28, 0.82) 32%, rgba(244, 195, 28, 0.4) 55%, rgba(244, 195, 28, 0) 72%);
     z-index: -1;
     pointer-events: none;
   }

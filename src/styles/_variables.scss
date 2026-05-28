@@ -1,34 +1,35 @@
-// Dark-purple design tokens. Deep indigo page surfaces, white cards with their
-// own ink/muted tokens, yellow accent preserved for CTAs and the Initiate
-// The Shift band. Sharp corners, hairline borders, condensed display type.
+// Light design tokens. White / near-white page surfaces, dark navy ink, yellow
+// accent preserved for CTAs and the Initiate The Shift band. Footer and inverse
+// bands stay dark via the inverse tokens. Sharp corners, hairline borders,
+// condensed display type.
 
-// ---- Surfaces (dark page) ----
-$brand-bg:        #2A1F5C;
-$brand-bg-soft:   #241A52;
-$brand-bg-grey:   #1F1648;
+// ---- Surfaces (light page) ----
+$brand-bg:        #FFFFFF;
+$brand-bg-soft:   #F7F6FB;
+$brand-bg-grey:   #F0EEF7;
 
-// ---- White card surface (light island on the dark page) ----
+// ---- White card surface (sits on the light page, defined by hairline border) ----
 $brand-card:        #FFFFFF;
 $brand-card-ink:    #1A1140;
 $brand-card-muted:  #6E6796;
 $brand-card-border: #E5E2F0;
 
-// ---- Text on the dark surface ----
-$brand-ink:       #FFFFFF;
+// ---- Text on the light surface ----
+$brand-ink:       #1A1140;
 $brand-dark:      $brand-ink;
-$brand-text:      #E6E0FF;
-$brand-muted:     #9C95C2;
-$brand-border:    rgba(255, 255, 255, 0.18);
-$brand-border-soft: rgba(255, 255, 255, 0.10);
+$brand-text:      #423B66;
+$brand-muted:     #6E6796;
+$brand-border:    rgba(26, 17, 64, 0.12);
+$brand-border-soft: rgba(26, 17, 64, 0.06);
 
 // Aliases kept so unmigrated partials still compile.
 $brand-navy:           $brand-ink;
 $brand-indigo:         $brand-ink;
-$brand-indigo-strong:  #FFFFFF;
+$brand-indigo-strong:  #1A1140;
 $brand-primary:        $brand-ink;
 
-// ---- Inverse (alias to the deepest purple for explicit dark sections) ----
-$brand-inverse-bg:     $brand-bg-grey;
+// ---- Inverse (explicit dark sections: footer, stat bands, mobile sheet) ----
+$brand-inverse-bg:     #1A1140;
 $brand-inverse-text:   #FFFFFF;
 $brand-inverse-muted:  #9C95C2;
 $brand-inverse-border: rgba(255, 255, 255, 0.14);

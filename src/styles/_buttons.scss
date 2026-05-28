@@ -44,11 +44,11 @@
 .btn-sm { padding: 10px 16px;  font-size: 11px; }
 .btn-lg { padding: 18px 32px;  font-size: 13px; }
 
-// ---- Primary: white fill (reads on the dark page) ----
+// ---- Primary: dark fill (reads on the light page) ----
 .btn-primary {
-  background: #fff;
-  color: $brand-card-ink;
-  border-color: #fff;
+  background: $brand-card-ink;
+  color: #fff;
+  border-color: $brand-card-ink;
 
   &:hover {
     background: $brand-accent;

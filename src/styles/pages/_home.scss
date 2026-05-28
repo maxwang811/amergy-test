@@ -5,17 +5,28 @@
 
   // ---------- Hero ----------
   .home-hero {
+    --hero-progress: 0;
     position: relative;
     isolation: isolate;
     background-color: $brand-bg;
+    min-height: calc(100svh - #{$header-height});
+    display: flex;
+    align-items: center;
     padding: 96px 0 80px;
     border-bottom: $hairline;
     overflow: hidden;
 
-    &--photo {
+    .home-hero__bg {
+      position: absolute;
+      inset: 0;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
+      z-index: -2;
+      pointer-events: none;
+      transform: translate3d(0, calc(var(--hero-progress) * 18%), 0)
+                 scale(calc(1 + var(--hero-progress) * 0.08));
+      will-change: transform;
     }
 
     .home-hero__overlay {
@@ -24,6 +35,13 @@
       background: linear-gradient(180deg, rgba(26, 17, 64, 0.78) 0%, rgba(42, 31, 92, 0.82) 100%);
       z-index: -1;
       pointer-events: none;
+    }
+
+    .home-hero__content {
+      width: 100%;
+      transform: translate3d(0, calc(var(--hero-progress) * -48px), 0);
+      opacity: calc(1 - var(--hero-progress) * 0.9);
+      will-change: transform, opacity;
     }
 
     .container { position: relative; }
@@ -89,6 +107,17 @@
     @include md {
       padding: 48px 0 56px;
       .hero-meta { margin-bottom: 36px; }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-hero {
+      min-height: 0;
+      .home-hero__bg,
+      .home-hero__content {
+        transform: none;
+        opacity: 1;
+      }
     }
   }
 

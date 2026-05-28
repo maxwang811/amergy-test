@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { allPosts, allCategories, formatPostDate } from '../lib/news.js';
 import { useReveal } from '../lib/useReveal.js';
+import { useHeroParallax } from '../lib/useHeroParallax.js';
 
 function PostCard({ post, delay = 0 }) {
   const ref = useReveal();
@@ -39,6 +40,7 @@ export default function News() {
   const [query, setQuery] = useState('');
 
   const heroRef = useReveal();
+  const heroSectionRef = useHeroParallax();
 
   const posts = useMemo(() => {
     let list = allPosts;
@@ -61,27 +63,34 @@ export default function News() {
     <main className="blog-list-page">
       <section
         className="news-hero news-hero--photo"
-        style={{ backgroundImage: "url('/images/hero/blog_list.jpg')" }}
+        ref={heroSectionRef}
       >
+        <div
+          className="news-hero__bg"
+          style={{ backgroundImage: "url('/images/hero/blog_list.jpg')" }}
+          aria-hidden="true"
+        />
         <div className="news-hero__overlay" aria-hidden="true" />
-        <div className="container">
-          <div className="news-hero-grid reveal" ref={heroRef}>
-            <div className="news-hero-text">
-              <h1>News &amp; Insights</h1>
-              <p>
-                Updates and stories from our community solar, financing, and
-                commercial &amp; industrial solar projects.
-              </p>
+        <div className="news-hero__content">
+          <div className="container">
+            <div className="news-hero-grid reveal" ref={heroRef}>
+              <div className="news-hero-text">
+                <h1>News &amp; Insights</h1>
+                <p>
+                  Updates and stories from our community solar, financing, and
+                  commercial &amp; industrial solar projects.
+                </p>
+              </div>
+              {heroPost?.image && (
+                <Link
+                  to={`/news-list/${heroPost.slug}`}
+                  className="news-hero-media"
+                  aria-label={heroPost.title}
+                >
+                  <img src={heroPost.image} alt={heroPost.title} />
+                </Link>
+              )}
             </div>
-            {heroPost?.image && (
-              <Link
-                to={`/news-list/${heroPost.slug}`}
-                className="news-hero-media"
-                aria-label={heroPost.title}
-              >
-                <img src={heroPost.image} alt={heroPost.title} />
-              </Link>
-            )}
           </div>
         </div>
       </section>

@@ -1,4 +1,5 @@
 import { useReveal } from '../lib/useReveal.js';
+import { useHeroParallax } from '../lib/useHeroParallax.js';
 
 /**
  * Brutalist page banner: mono metadata row, oversized condensed display
@@ -15,9 +16,13 @@ export default function PageBanner({
 }) {
   const introRef = useReveal();
   const imageRef = useReveal();
+  const heroRef = useHeroParallax();
 
   return (
-    <div className={`main-img-part${bgImage ? ' main-img-part--photo' : ''}`}>
+    <div
+      className={`main-img-part${bgImage ? ' main-img-part--photo' : ''}`}
+      ref={heroRef}
+    >
       {bgImage && (
         <>
           <div
@@ -28,7 +33,7 @@ export default function PageBanner({
           <div className="main-img-overlay" aria-hidden="true" />
         </>
       )}
-      <div className="main-img">
+      <div className="main-img main-img-content">
         <div className="over" />
         <div className="container">
           <div className="main-text-part reveal" ref={introRef}>

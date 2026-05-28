@@ -5,15 +5,27 @@
 
   // ---------- Hero ----------
   .news-hero {
+    --hero-progress: 0;
     position: relative;
     isolation: isolate;
+    min-height: calc(100svh - #{$header-height});
+    display: flex;
+    align-items: center;
     padding: 96px 0 64px;
     border-bottom: $hairline;
+    overflow: hidden;
 
-    &--photo {
+    .news-hero__bg {
+      position: absolute;
+      inset: 0;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
+      z-index: -2;
+      pointer-events: none;
+      transform: translate3d(0, calc(var(--hero-progress) * 18%), 0)
+                 scale(calc(1 + var(--hero-progress) * 0.08));
+      will-change: transform;
     }
 
     .news-hero__overlay {
@@ -22,6 +34,13 @@
       background: linear-gradient(180deg, rgba(26, 17, 64, 0.78) 0%, rgba(42, 31, 92, 0.82) 100%);
       z-index: -1;
       pointer-events: none;
+    }
+
+    .news-hero__content {
+      width: 100%;
+      transform: translate3d(0, calc(var(--hero-progress) * -48px), 0);
+      opacity: calc(1 - var(--hero-progress) * 0.9);
+      will-change: transform, opacity;
     }
 
     .container { position: relative; }
@@ -72,6 +91,17 @@
         height: 100%;
         aspect-ratio: 4 / 3;
         object-fit: cover;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .news-hero {
+      min-height: 0;
+      .news-hero__bg,
+      .news-hero__content {
+        transform: none;
+        opacity: 1;
       }
     }
   }

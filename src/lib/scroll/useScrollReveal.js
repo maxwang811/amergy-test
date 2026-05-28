@@ -10,6 +10,12 @@ import { gsap, prefersReducedMotion } from './gsap.js';
  *   - slideRight  — slide in from the left
  *   - scaleIn     — fade + scale from 0.94
  *   - clipReveal  — clip-path mask sweep from left to right
+ *   - blurIn      — opacity + filter blur(18px) → 0, expo.out (cinematic)
+ *   - unfold      — scaleY 0 → 1 from top + soft blur
+ *   - splitMask   — clip masks the element by half so the top lifts up and
+ *                   the bottom drops down simultaneously (needs the split
+ *                   helper applied to `.fx-split-mask`; falls back to fadeUp)
+ *   - risingTide  — slow rise from y=80 with blur, expo.out 1.5s, cinematic
  *   - staggerWords — assumes useSplitWords already populated `.fx-word__inner`
  *                    children; lifts each word with stagger
  *
@@ -117,6 +123,60 @@ export function useScrollReveal({
             duration: 1.2,
             ease: 'power4.out',
             stagger,
+            delay,
+            scrollTrigger: baseTrigger,
+          });
+          break;
+
+        case 'blurIn':
+          gsap.from(targets, {
+            opacity: 0,
+            filter: 'blur(18px)',
+            y: distance * 0.5,
+            duration: 1.4,
+            ease: 'expo.out',
+            stagger,
+            delay,
+            scrollTrigger: baseTrigger,
+          });
+          break;
+
+        case 'unfold':
+          gsap.set(targets, { transformOrigin: '50% 0%' });
+          gsap.from(targets, {
+            opacity: 0,
+            scaleY: 0,
+            filter: 'blur(8px)',
+            duration: 1.2,
+            ease: 'power4.out',
+            stagger,
+            delay,
+            scrollTrigger: baseTrigger,
+          });
+          break;
+
+        case 'splitMask':
+          gsap.from(targets, {
+            opacity: 0,
+            clipPath: 'inset(50% 0 50% 0)',
+            y: distance * 0.4,
+            filter: 'blur(4px)',
+            duration: 1.3,
+            ease: 'expo.out',
+            stagger,
+            delay,
+            scrollTrigger: baseTrigger,
+          });
+          break;
+
+        case 'risingTide':
+          gsap.from(targets, {
+            opacity: 0,
+            y: 80,
+            filter: 'blur(6px)',
+            duration: 1.6,
+            ease: 'expo.out',
+            stagger: Math.max(stagger, 0.12),
             delay,
             scrollTrigger: baseTrigger,
           });

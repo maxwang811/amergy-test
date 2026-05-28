@@ -4,6 +4,7 @@ import Header from './layout/Header.jsx';
 import Footer from './layout/Footer.jsx';
 import FloatingActions from './layout/FloatingActions.jsx';
 import ScrollProgressBar from './components/ScrollProgressBar.jsx';
+import AmbientLayer from './components/AmbientLayer.jsx';
 import Home from './pages/Home.jsx';
 import AboutUs from './pages/AboutUs.jsx';
 import MeetTheTeam from './pages/MeetTheTeam.jsx';
@@ -76,6 +77,7 @@ export default function App() {
       <ScrollToTop />
       <RouteScrollSync />
       <PageProgressTint />
+      <AmbientLayer />
       <Header />
       <ScrollProgressBar />
       <Routes>

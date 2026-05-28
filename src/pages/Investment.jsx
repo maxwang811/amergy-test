@@ -1,8 +1,13 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageBanner from '../components/PageBanner.jsx';
 import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
 import { useCounter } from '../lib/scroll/useCounter.js';
+import { useRevealMix } from '../lib/scroll/useRevealMix.js';
+import { useTiltCard } from '../lib/scroll/useTiltCard.js';
+import { useMagnetic } from '../lib/scroll/useMagnetic.js';
+import { usePinnedSequence } from '../lib/scroll/usePinnedSequence.js';
 import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 const PATHS = [
@@ -137,24 +142,86 @@ const FAQ = [
 ];
 
 function StatValue({ value }) {
-  const ref = useCounter(value);
+  const ref = useCounter(value, { mode: 'odometer', duration: 1.8 });
   return <div className="stat-card__value" ref={ref}>{value}</div>;
 }
 
+function FaqItem({ item, index }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={`faq-item fx-item ${open ? 'is-open' : ''}`}>
+      <button
+        type="button"
+        className="faq-item__head"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span className="faq-item__num">{String(index + 1).padStart(2, '0')}</span>
+        <span className="faq-item__q">{item.q}</span>
+        <span className="faq-item__plus" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            <line x1="12" y1="4" x2="12" y2="20" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" className="faq-item__plus-v" />
+          </svg>
+        </span>
+      </button>
+      <div className="faq-item__panel">
+        <div className="faq-item__panel-inner">
+          <p>{item.a}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FinanceCard({ option }) {
+  const tiltRef = useTiltCard({ max: 4, scale: 1 });
+  return (
+    <article className="finance-card fx-item has-tilt" ref={tiltRef}>
+      <span className="finance-card__tag">{option.tag}</span>
+      <h3 className="finance-card__title">{option.title}</h3>
+      <p className="finance-card__body">{option.body}</p>
+      <dl className="finance-card__rows">
+        {option.rows.map((r) => (
+          <div className="finance-card__row" key={r.k}>
+            <dt>{r.k}</dt>
+            <dd>{r.v}</dd>
+          </div>
+        ))}
+      </dl>
+      <span className="finance-card__glare" aria-hidden="true" />
+    </article>
+  );
+}
+
 export default function Investment() {
-  const pathsRef       = useScrollReveal({ variant: 'fadeUp', stagger: 0.18, distance: 40 });
+  const pathsRef       = useRevealMix({
+    variants: ['slideRight', 'slideLeft'],
+    stagger: 0.18,
+  });
+
+  const investGridRef  = useRevealMix({
+    variants: ['blurIn', 'risingTide', 'unfold'],
+    stagger: 0.16,
+  });
 
   const investStatsRef = useScrollReveal({ variant: 'fadeUp', stagger: 0.1 });
 
   const financeTitleSplit  = useSplitWords();
-  const financeTitleReveal = useScrollReveal({ variant: 'staggerWords' });
-  const financeGridRef     = useScrollReveal({ variant: 'scaleIn', stagger: 0.12 });
+  const financeTitleReveal = useScrollReveal({ variant: 'splitMask' });
+  const financeGridRef     = useRevealMix({
+    variants: ['slideRight', 'risingTide', 'slideLeft'],
+    stagger: 0.14,
+  });
+
+  const processRef     = usePinnedSequence();
 
   const faqTitleSplit  = useSplitWords();
   const faqTitleReveal = useScrollReveal({ variant: 'staggerWords' });
-  const faqListRef     = useScrollReveal({ variant: 'fadeUp', stagger: 0.08, distance: 24 });
+  const faqListRef     = useScrollReveal({ variant: 'risingTide', stagger: 0.1, distance: 60 });
 
   const ctaRef         = useScrollReveal({ variant: 'scaleIn', distance: 60 });
+  const ctaBtnRef      = useMagnetic({ strength: 0.35, radius: 140 });
 
   return (
     <main className="investment-page">
@@ -163,6 +230,8 @@ export default function Investment() {
         title="Investment & Project Finance"
         eyebrow="Capital & Financing"
         showImage={false}
+        heroVariant="parallax"
+        accent="brackets"
       >
         <p>
           Stable, contracted cash flows from operating solar assets &mdash; and
@@ -204,9 +273,9 @@ export default function Investment() {
             </p>
           </div>
 
-          <div className="invest-grid">
+          <div className="invest-grid reveal" ref={investGridRef}>
             {INVEST_PILLARS.map((p) => (
-              <article className="invest-card" key={p.label}>
+              <article className="invest-card fx-item" key={p.label}>
                 <span className="invest-card__icon" aria-hidden="true">{p.icon}</span>
                 <h3 className="invest-card__title">{p.label}</h3>
                 <p className="invest-card__body">{p.body}</p>
@@ -246,19 +315,7 @@ export default function Investment() {
 
           <div className="finance-grid reveal reveal-delay-1" ref={financeGridRef}>
             {FINANCE_OPTIONS.map((opt) => (
-              <article className="finance-card fx-item" key={opt.title}>
-                <span className="finance-card__tag">{opt.tag}</span>
-                <h3 className="finance-card__title">{opt.title}</h3>
-                <p className="finance-card__body">{opt.body}</p>
-                <dl className="finance-card__rows">
-                  {opt.rows.map((r) => (
-                    <div className="finance-card__row" key={r.k}>
-                      <dt>{r.k}</dt>
-                      <dd>{r.v}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </article>
+              <FinanceCard key={opt.title} option={opt} />
             ))}
           </div>
         </div>
@@ -278,15 +335,23 @@ export default function Investment() {
             </p>
           </div>
 
-          <div className="process-pin-stage">
-            <ol className="process-list">
+          <div className="process-pin-stage fx-pin-stage" ref={processRef}>
+            <div className="fx-step-marker" aria-hidden="true">
+              <div className="fx-step-marker__inner">
+                {PROCESS.map((s) => (
+                  <span className="fx-step-marker__digit" key={s.n}>{s.n}</span>
+                ))}
+              </div>
+            </div>
+            <ol className="process-list fx-step-track">
               {PROCESS.map((step) => (
-                <li className="process-step" key={step.n}>
+                <li className="process-step fx-step" key={step.n}>
                   <span className="process-step__num">{step.n}</span>
                   <div className="process-step__body">
                     <h3>{step.title}</h3>
                     <p>{step.body}</p>
                   </div>
+                  <span className="process-step__line" aria-hidden="true" />
                 </li>
               ))}
             </ol>
@@ -309,14 +374,11 @@ export default function Investment() {
             </p>
           </div>
 
-          <dl className="faq-list reveal reveal-delay-1" ref={faqListRef}>
-            {FAQ.map((item) => (
-              <div className="faq-item fx-item" key={item.q}>
-                <dt>{item.q}</dt>
-                <dd>{item.a}</dd>
-              </div>
+          <div className="faq-list reveal reveal-delay-1" ref={faqListRef}>
+            {FAQ.map((item, i) => (
+              <FaqItem key={item.q} item={item} index={i} />
             ))}
-          </dl>
+          </div>
         </div>
       </section>
 
@@ -333,7 +395,8 @@ export default function Investment() {
             <div className="invest-cta-actions">
               <Link
                 to="/contact-us#investor-relations"
-                className="btn btn-yellow btn-bracket"
+                className="btn btn-yellow btn-bracket btn-aura"
+                ref={ctaBtnRef}
               >
                 Talk to Investor Relations
               </Link>

@@ -238,6 +238,82 @@ main {
       aspect-ratio: 16 / 9;
     }
   }
+
+  // ----- Accent: yellow hairline drawn beneath the eyebrow -----------------
+  &--accent-line {
+    .banner-accent-line {
+      display: block;
+      width: 160px;
+      height: 2px;
+      margin: 12px 0 28px;
+      opacity: 0.95;
+    }
+  }
+
+  // ----- Accent: animated bracket frame around the headline ----------------
+  &--accent-brackets {
+    .banner-headline-wrap {
+      display: grid;
+      grid-template-columns: 18px 1fr 18px;
+      gap: 14px;
+      align-items: stretch;
+      position: relative;
+
+      @include md {
+        grid-template-columns: 14px 1fr 14px;
+        gap: 10px;
+      }
+    }
+
+    .banner-bracket {
+      width: 18px;
+      height: 100%;
+      min-height: 96px;
+      display: block;
+
+      path { stroke-linejoin: round; }
+
+      @include md { width: 14px; min-height: 64px; }
+    }
+  }
+
+  // ----- Accent: 3-tile image mosaic instead of single hero image ----------
+  &--accent-mosaic {
+    .banner-mosaic {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      grid-template-rows: 220px 220px;
+      gap: 12px;
+      width: 100%;
+
+      &__tile {
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        border: $hairline-card;
+        background-color: $brand-card;
+      }
+
+      &__tile--a {
+        grid-row: span 2;
+      }
+
+      @include md {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 160px 160px;
+
+        &__tile--a { grid-row: span 1; grid-column: span 2; }
+      }
+    }
+  }
+
+  // ----- Variant-specific tints --------------------------------------------
+  &--unmask .main-img-bg { will-change: clip-path, filter; }
+  &--clipExit .main-img-bg,
+  &--clipExit .main-img-content { will-change: clip-path; }
+  &--breathe .main-img-bg { will-change: transform, filter; }
+  &--drift   .main-img-bg { will-change: transform, filter; }
 }
 
 @media (prefers-reduced-motion: reduce) {

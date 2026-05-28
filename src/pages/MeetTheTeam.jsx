@@ -60,6 +60,8 @@ export default function MeetTheTeam() {
         title="Executive Leadership"
         eyebrow="Meet The Team"
         showImage={false}
+        heroVariant="drift"
+        eyebrowEffect="scramble"
       >
         <p>
           The experienced team behind Amergy Solar &mdash; driving every

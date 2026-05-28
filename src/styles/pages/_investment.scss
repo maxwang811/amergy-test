@@ -179,6 +179,7 @@
   }
 
   .finance-card {
+    position: relative;
     background: $brand-card;
     color: $brand-card-ink;
     border-right: $hairline-card;
@@ -188,6 +189,18 @@
     flex-direction: column;
     gap: 16px;
     transition: border-color 0.18s $ease-out;
+    overflow: hidden;
+
+    &__glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: calc(var(--tilt-glare, 0) * 0.35);
+      background: radial-gradient(circle at var(--tilt-x, 50%) var(--tilt-y, 50%),
+                                  rgba(245, 197, 24, 0.6),
+                                  transparent 45%);
+      transition: opacity 0.3s ease;
+    }
 
     &__tag {
       @include mono-label;
@@ -249,6 +262,47 @@
 
   .process-pin-stage {
     position: relative;
+
+    // Below the pinned-sequence breakpoint the steps stack normally —
+    // override _scroll.scss's "all share one grid cell" rule so they don't
+    // overlap when the hook is inactive.
+    &.fx-pin-stage {
+      @media (max-width: $breakpoint-lg) {
+        min-height: 0;
+        padding: 0;
+
+        .process-list {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          border-top: $hairline;
+          border-left: $hairline;
+        }
+
+        .process-step {
+          grid-column: auto;
+          grid-row: auto;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
+
+      // Active (pinned) case: steps share a single cell, the hook fades them.
+      @media (min-width: ($breakpoint-lg + 1)) {
+        .process-list {
+          display: grid;
+          grid-template-columns: 1fr;
+          min-height: 60vh;
+          border-left: 0;
+          border-top: 0;
+        }
+
+        .process-step {
+          border: 0;
+          padding: 24px 0;
+          max-width: 720px;
+        }
+      }
+    }
   }
 
   .process-list {
@@ -267,6 +321,7 @@
   }
 
   .process-step {
+    position: relative;
     padding: 36px 32px;
     display: flex;
     flex-direction: column;
@@ -274,16 +329,35 @@
     color: $brand-ink;
     border-right: $hairline;
     border-bottom: $hairline;
-    transition: background 0.18s $ease-out;
+    transition: background 0.3s $ease-out, transform 0.4s $ease-out;
 
     &:hover {
       background: $brand-bg-grey;
+      transform: translateY(-2px);
     }
 
     &__num {
       @include mono-label;
       color: $brand-accent;
       font-size: 13px;
+    }
+
+    &__line {
+      position: absolute;
+      left: 32px;
+      right: 32px;
+      bottom: -1px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, $brand-accent, transparent);
+      opacity: 0;
+      transform: scaleX(0.2);
+      transform-origin: 0 50%;
+      transition: opacity 0.4s $ease-out, transform 0.6s $ease-out;
+    }
+
+    &:hover .process-step__line {
+      opacity: 1;
+      transform: scaleX(1);
     }
 
     &__body {
@@ -308,36 +382,110 @@
     }
   }
 
-  // ---------- FAQ ----------
+  // ---------- FAQ (accordion) ----------
   .faq-list {
     margin: 0;
     padding: 0;
     border-top: $hairline;
+    display: flex;
+    flex-direction: column;
+  }
 
-    .faq-item {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 48px;
+  .faq-item {
+    border-bottom: $hairline;
+    overflow: hidden;
+
+    &__head {
+      width: 100%;
+      background: transparent;
+      border: 0;
       padding: 28px 0;
-      border-bottom: $hairline;
+      display: grid;
+      grid-template-columns: 56px 1fr 36px;
+      gap: 24px;
+      align-items: center;
+      cursor: pointer;
+      color: $brand-ink;
+      text-align: left;
+      transition: color 0.2s $ease-out, padding 0.3s $ease-out;
 
-      dt {
-        @include display-text;
-        font-size: clamp(18px, 1.8vw, 22px);
-        color: $brand-ink;
+      &:hover {
+        color: $brand-accent;
+        .faq-item__num { color: $brand-accent; }
+        .faq-item__plus { color: $brand-accent; }
       }
+    }
 
-      dd {
-        margin: 0;
-        font-family: $font-body;
-        font-size: 14px;
-        color: $brand-text;
-        line-height: 1.65;
+    &__num {
+      @include mono-label;
+      color: $brand-accent;
+      font-size: 13px;
+    }
+
+    &__q {
+      @include display-text;
+      font-size: clamp(18px, 1.8vw, 24px);
+      color: inherit;
+    }
+
+    &__plus {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: $hairline;
+      color: $brand-ink;
+      transition: transform 0.4s $ease-out, color 0.2s $ease-out, border-color 0.2s $ease-out;
+
+      svg { width: 18px; height: 18px; }
+
+      .faq-item__plus-v {
+        transform-origin: 12px 12px;
+        transition: transform 0.4s $ease-out, opacity 0.2s $ease-out;
       }
+    }
 
-      @include md {
-        grid-template-columns: 1fr;
-        gap: 12px;
+    &__panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+
+      &-inner {
+        overflow: hidden;
+        min-height: 0;
+        padding: 0 0 0 80px;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 0.3s $ease-out 0.05s, transform 0.4s $ease-out 0.05s;
+
+        p {
+          margin: 0 0 28px;
+          font-family: $font-body;
+          font-size: 14px;
+          color: $brand-text;
+          line-height: 1.7;
+          max-width: 720px;
+        }
+
+        @include md { padding-left: 0; }
+      }
+    }
+
+    &.is-open {
+      .faq-item__head { color: $brand-accent; }
+      .faq-item__num,
+      .faq-item__plus { color: $brand-accent; border-color: $brand-accent; }
+      .faq-item__plus-v { transform: rotate(90deg); opacity: 0; }
+      .faq-item__panel { grid-template-rows: 1fr; }
+      .faq-item__panel-inner { opacity: 1; transform: translateY(0); }
+    }
+
+    @include md {
+      &__head {
+        grid-template-columns: 40px 1fr 32px;
+        gap: 14px;
+        padding: 22px 0;
       }
     }
   }

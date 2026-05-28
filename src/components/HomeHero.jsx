@@ -1,12 +1,18 @@
 import { Link } from 'react-router-dom';
 import { useScrubHero } from '../lib/scroll/useScrubHero.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
+import { useTypewriter } from '../lib/scroll/useTypewriter.js';
+import { useMagnetic } from '../lib/scroll/useMagnetic.js';
 import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 export default function HomeHero() {
   const splitRef = useSplitWords();
-  const { heroRef, bgRef, contentRef, headlineRef } = useScrubHero();
+  const { heroRef, bgRef, contentRef, headlineRef } = useScrubHero({ variant: 'parallax' });
   const attachHeadline = mergeRefs(splitRef, headlineRef);
+
+  const eyebrowRef = useTypewriter({ speed: 26, delay: 0.3 });
+  const ctaYellowRef = useMagnetic({ strength: 0.35, radius: 140 });
+  const ctaGhostRef  = useMagnetic({ strength: 0.25, radius: 120 });
 
   return (
     <section className="home-hero home-hero--photo" ref={heroRef}>
@@ -17,10 +23,14 @@ export default function HomeHero() {
         ref={bgRef}
       />
       <div className="home-hero__overlay" aria-hidden="true" />
+      <div className="home-hero__orb home-hero__orb--a" aria-hidden="true" />
+      <div className="home-hero__orb home-hero__orb--b" aria-hidden="true" />
       <div className="home-hero__content" ref={contentRef}>
         <div className="container">
           <div className="hero-meta">
-            <span className="hero-meta-label">Commercial &amp; Industrial Solar</span>
+            <span className="hero-meta-label" ref={eyebrowRef}>
+              Commercial &amp; Industrial Solar
+            </span>
           </div>
 
           <div className="hero-grid">
@@ -42,10 +52,18 @@ export default function HomeHero() {
                 projects.
               </p>
               <div className="cta-row">
-                <Link to="/contact-us" className="btn btn-yellow btn-bracket btn-lg">
+                <Link
+                  to="/contact-us"
+                  className="btn btn-yellow btn-bracket btn-lg btn-aura"
+                  ref={ctaYellowRef}
+                >
                   Get in Touch
                 </Link>
-                <Link to="/about-us" className="btn btn-ghost btn-lg">
+                <Link
+                  to="/about-us"
+                  className="btn btn-ghost btn-lg"
+                  ref={ctaGhostRef}
+                >
                   Learn More <span className="arrow" aria-hidden="true">→</span>
                 </Link>
               </div>

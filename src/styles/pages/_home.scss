@@ -34,6 +34,35 @@
       pointer-events: none;
     }
 
+    .home-hero__orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: -1;
+      mix-blend-mode: screen;
+      opacity: 0.55;
+      will-change: transform;
+    }
+
+    .home-hero__orb--a {
+      width: 480px;
+      height: 480px;
+      top: -120px;
+      right: 8%;
+      background: radial-gradient(circle at 40% 40%, rgba(245, 197, 24, 0.45), transparent 65%);
+      animation: float-orb-a 18s ease-in-out infinite;
+    }
+
+    .home-hero__orb--b {
+      width: 360px;
+      height: 360px;
+      bottom: -80px;
+      left: 4%;
+      background: radial-gradient(circle at 50% 50%, rgba(160, 130, 255, 0.45), transparent 65%);
+      animation: float-orb-b 22s ease-in-out infinite 2s;
+    }
+
     .home-hero__content {
       width: 100%;
       will-change: transform, opacity, filter;
@@ -113,6 +142,7 @@
         transform: none;
         opacity: 1;
       }
+      .home-hero__orb { display: none; }
     }
   }
 
@@ -141,6 +171,19 @@
         background-size: cover;
         background-repeat: no-repeat;
         will-change: transform;
+      }
+
+      &--breathe .kinetic-card__image {
+        animation: kinetic-breathe 14s ease-in-out infinite;
+      }
+
+      @keyframes kinetic-breathe {
+        0%, 100% { transform: scale(1) translateY(0); }
+        50%      { transform: scale(1.04) translateY(-1%); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        &--breathe .kinetic-card__image { animation: none; }
       }
 
       &__meta {
@@ -263,6 +306,7 @@
     }
 
     .vertical-card {
+      position: relative;
       border-right: $hairline-card;
       border-bottom: $hairline-card;
       padding: 32px 28px;
@@ -272,7 +316,8 @@
       gap: 16px;
       background: $brand-card;
       color: $brand-card-ink;
-      transition: border-color 0.18s $ease-out;
+      transition: border-color 0.18s $ease-out, background 0.4s ease;
+      overflow: hidden;
 
       &__icon {
         color: $brand-card-ink;
@@ -292,6 +337,16 @@
         line-height: 1.55;
         color: $brand-card-muted;
         margin: 0;
+      }
+
+      &__glare {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: calc(var(--tilt-glare, 0) * 0.4);
+        background: radial-gradient(circle at var(--tilt-x, 50%) var(--tilt-y, 50%),
+                                    rgba(245, 197, 24, 0.7),
+                                    transparent 40%);
       }
 
       &:hover {

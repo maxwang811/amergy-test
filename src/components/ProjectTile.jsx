@@ -1,4 +1,6 @@
 import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
+import { useTiltCard } from '../lib/scroll/useTiltCard.js';
+import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 const CATEGORY_LABEL = {
   rooftop: 'Rooftop',
@@ -11,6 +13,8 @@ const FALLBACK_TITLE = {
   ground:  'Ground Mount',
   canopy:  'Solar Canopy',
 };
+
+const VARIANTS = ['scaleIn', 'blurIn', 'risingTide', 'clipReveal'];
 
 export default function ProjectTile({ project, index }) {
   const name = project.name || FALLBACK_TITLE[project.category] || 'Commercial Installation';
@@ -31,10 +35,13 @@ export default function ProjectTile({ project, index }) {
   const indexLabel =
     typeof index === 'number' ? `[${String(index + 1).padStart(3, '0')}]` : null;
 
-  const ref = useScrollReveal({ variant: 'scaleIn', distance: 32 });
+  const variant = VARIANTS[(index || 0) % VARIANTS.length];
+  const revealRef = useScrollReveal({ variant, distance: 32 });
+  const tiltRef = useTiltCard({ max: 4, scale: 1, glare: true });
+  const attach = mergeRefs(revealRef, tiltRef);
 
   return (
-    <article className="project-card" ref={ref}>
+    <article className="project-card has-tilt" ref={attach}>
       <div
         className="project-card-img"
         style={{ backgroundImage: `url('${project.image}')` }}
@@ -56,6 +63,7 @@ export default function ProjectTile({ project, index }) {
           </div>
         )}
       </div>
+      <span className="project-card-glare" aria-hidden="true" />
     </article>
   );
 }

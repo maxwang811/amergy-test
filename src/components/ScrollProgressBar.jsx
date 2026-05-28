@@ -1,29 +1,42 @@
 import { useEffect, useRef } from 'react';
-import { gsap, prefersReducedMotion } from '../lib/scroll/gsap.js';
+import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/scroll/gsap.js';
 
 /**
- * Thin yellow bar fixed under the header that tracks document scroll
- * progress. Mounted once in App.jsx. Driven by a single ScrollTrigger on
- * the documentElement, so it stays cheap and survives route changes (we
- * recreate the trigger inside a gsap.context which is torn down on unmount).
+ * Thin yellow progress bar fixed under the header, tracking document scroll.
+ * Adds:
+ *   - a leading dot that glides with the fill (a small reading "playhead")
+ *   - segment markers spaced per `.page-section` so the bar reads as a
+ *     chaptered timeline rather than a single ramp
+ *   - subtle accent glow via box-shadow
+ *
+ * Recomputes segment positions on resize and route change via ScrollTrigger
+ * refreshes (handled centrally by RouteScrollSync in App.jsx).
  */
 export default function ScrollProgressBar() {
   const fillRef = useRef(null);
+  const dotRef  = useRef(null);
+  const segsRef = useRef(null);
 
   useEffect(() => {
     const fill = fillRef.current;
-    if (!fill || prefersReducedMotion()) return;
+    const dot  = dotRef.current;
+    if (!fill) return;
+    if (prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      gsap.to(fill, {
-        scaleX: 1,
+      const obj = { p: 0 };
+      gsap.to(obj, {
+        p: 1,
         ease: 'none',
-        transformOrigin: '0% 50%',
         scrollTrigger: {
           trigger: document.documentElement,
           start: 'top top',
           end: 'bottom bottom',
           scrub: 0.1,
+        },
+        onUpdate: () => {
+          gsap.set(fill, { scaleX: obj.p, transformOrigin: '0% 50%' });
+          if (dot) gsap.set(dot, { left: `${(obj.p * 100).toFixed(2)}%` });
         },
       });
     });
@@ -31,9 +44,45 @@ export default function ScrollProgressBar() {
     return () => ctx.revert();
   }, []);
 
+  useEffect(() => {
+    const wrap = segsRef.current;
+    if (!wrap) return;
+
+    const place = () => {
+      wrap.innerHTML = '';
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      if (docH <= 0) return;
+      const sections = Array.from(document.querySelectorAll('main .page-section'));
+      sections.forEach((sec) => {
+        const top = sec.offsetTop;
+        const pct = Math.max(0, Math.min(1, top / docH));
+        if (pct === 0 || pct === 1) return;
+        const tick = document.createElement('span');
+        tick.className = 'scroll-progress__tick';
+        tick.style.left = `${(pct * 100).toFixed(2)}%`;
+        wrap.appendChild(tick);
+      });
+    };
+
+    place();
+    const onResize = () => place();
+    window.addEventListener('resize', onResize);
+    const refreshHandler = () => place();
+    ScrollTrigger.addEventListener('refresh', refreshHandler);
+    const t = setTimeout(place, 250);
+
+    return () => {
+      window.removeEventListener('resize', onResize);
+      ScrollTrigger.removeEventListener('refresh', refreshHandler);
+      clearTimeout(t);
+    };
+  }, []);
+
   return (
     <div className="scroll-progress" aria-hidden="true">
+      <div className="scroll-progress__ticks" ref={segsRef} />
       <div className="scroll-progress__fill" ref={fillRef} />
+      <div className="scroll-progress__dot" ref={dotRef} />
     </div>
   );
 }

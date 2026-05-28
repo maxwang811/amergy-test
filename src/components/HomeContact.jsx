@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
+import { useMagnetic } from '../lib/scroll/useMagnetic.js';
 import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 function isEmail(v) {
@@ -15,7 +16,8 @@ function isEmail(v) {
 export default function HomeContact() {
   const panelRef = useScrollReveal({ variant: 'scaleIn', distance: 56, stagger: 0.05 });
   const titleSplit = useSplitWords();
-  const titleReveal = useScrollReveal({ variant: 'staggerWords', delay: 0.1 });
+  const titleReveal = useScrollReveal({ variant: 'splitMask', delay: 0.1 });
+  const submitRef = useMagnetic({ strength: 0.3, radius: 110 });
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState({ state: 'idle', message: '' });
 
@@ -79,7 +81,7 @@ export default function HomeContact() {
               aria-label="Email address"
               required
             />
-            <button type="submit" disabled={status.state === 'loading'}>
+            <button type="submit" disabled={status.state === 'loading'} ref={submitRef}>
               {status.state === 'loading' ? 'Sending' : 'Submit'}
             </button>
           </form>

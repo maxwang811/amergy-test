@@ -4,6 +4,7 @@ import { allPosts, allCategories, formatPostDate } from '../lib/news.js';
 import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
 import { useScrubHero } from '../lib/scroll/useScrubHero.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
+import { useScramble } from '../lib/scroll/useScramble.js';
 import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 function PostCard({ post }) {
@@ -41,9 +42,10 @@ export default function News() {
   const [query, setQuery] = useState('');
 
   const splitRef = useSplitWords();
-  const { heroRef, bgRef, contentRef, headlineRef } = useScrubHero();
+  const { heroRef, bgRef, contentRef, headlineRef } = useScrubHero({ variant: 'clipExit' });
   const attachHeadline = mergeRefs(splitRef, headlineRef);
   const heroMediaRef = useScrollReveal({ variant: 'clipReveal', delay: 0.15 });
+  const heroEyebrowRef = useScramble({ duration: 0.8, delay: 0.2 });
 
   const posts = useMemo(() => {
     let list = allPosts;
@@ -79,6 +81,9 @@ export default function News() {
           <div className="container">
             <div className="news-hero-grid">
               <div className="news-hero-text">
+                <span className="news-hero-eyebrow" ref={heroEyebrowRef}>
+                  // Updates / Insights / {new Date().getFullYear()}
+                </span>
                 <h1 ref={attachHeadline}>News &amp; Insights</h1>
                 <p>
                   Updates and stories from our community solar, financing, and

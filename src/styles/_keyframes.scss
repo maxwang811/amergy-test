@@ -1,0 +1,147 @@
+@use 'variables' as *;
+
+// =============================================================================
+// Atmospheric keyframes for the cinematic motion layer. Anything purely
+// decorative goes here so we never sprinkle one-off @keyframes around the
+// partials. Animations that need scroll-coupling stay in GSAP.
+// =============================================================================
+
+@keyframes float-orb-a {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(36px, -42px, 0) scale(1.08); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes float-orb-b {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-48px, 32px, 0) scale(1.04); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes float-orb-c {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  33%  { transform: translate3d(28px, 28px, 0) scale(1.05); }
+  66%  { transform: translate3d(-22px, 14px, 0) scale(0.96); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes grid-drift {
+  from { background-position: 0 0; }
+  to   { background-position: 64px 64px; }
+}
+
+@keyframes grain-shift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  10%      { transform: translate3d(-2%, -3%, 0); }
+  30%      { transform: translate3d(4%, 2%, 0); }
+  50%      { transform: translate3d(-3%, 4%, 0); }
+  70%      { transform: translate3d(2%, -3%, 0); }
+  90%      { transform: translate3d(-4%, 1%, 0); }
+}
+
+@keyframes aura-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 0   rgba(245, 197, 24, 0.0),
+      0 0 0 0   rgba(245, 197, 24, 0.0);
+  }
+  50% {
+    box-shadow:
+      0 0 0 6px  rgba(245, 197, 24, 0.18),
+      0 0 36px 0 rgba(245, 197, 24, 0.32);
+  }
+}
+
+@keyframes bracket-open-left {
+  from { transform: translateX(0); opacity: 0.5; }
+  to   { transform: translateX(-4px); opacity: 1; }
+}
+
+@keyframes bracket-open-right {
+  from { transform: translateX(0); opacity: 0.5; }
+  to   { transform: translateX(4px); opacity: 1; }
+}
+
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes caret-blink {
+  0%, 49%  { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes line-pulse {
+  0%, 100% { opacity: 0.4; transform: scaleX(0.9); }
+  50%      { opacity: 1;   transform: scaleX(1); }
+}
+
+@keyframes spark-rise {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  20%  { opacity: 0.65; }
+  100% { transform: translate3d(0, -240px, 0); opacity: 0; }
+}
+
+@keyframes underline-sweep {
+  0%   { transform: scaleX(0); transform-origin: 0% 50%; }
+  100% { transform: scaleX(1); transform-origin: 0% 50%; }
+}
+
+// ---- Caret used by the typewriter helper -----------------------------------
+.has-caret::after {
+  content: '';
+  display: inline-block;
+  width: 1ch;
+  height: 1em;
+  margin-left: 2px;
+  background: $brand-accent;
+  vertical-align: -0.1em;
+  animation: caret-blink 0.85s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-caret::after { animation: none; opacity: 0; }
+}
+
+// ---- Aura-pulse helper class applied to yellow CTAs on hover/focus ---------
+.is-aura {
+  position: relative;
+  animation: aura-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-aura { animation: none; }
+}
+
+// ---- Odometer rendered by useCounter with mode='odometer' ------------------
+.odometer {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 0.9;
+  font-feature-settings: 'tnum';
+}
+
+.odometer__cell {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  vertical-align: top;
+  line-height: 1;
+}
+
+.odometer__strip {
+  display: inline-flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.odometer__digit {
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+}
+
+.odometer__suffix {
+  display: inline-block;
+}

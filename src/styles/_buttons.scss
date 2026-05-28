@@ -2,6 +2,7 @@
 
 // ---- Base ----
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -20,8 +21,12 @@
   transition:
     background 0.2s $ease-out,
     color 0.2s $ease-out,
-    border-color 0.2s $ease-out;
+    border-color 0.2s $ease-out,
+    box-shadow 0.3s $ease-out;
   white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  will-change: transform;
 
   &:disabled {
     opacity: 0.45;
@@ -30,7 +35,7 @@
 
   .arrow {
     display: inline-block;
-    transition: transform 0.2s $ease-out;
+    transition: transform 0.3s $ease-out;
   }
 
   &:hover .arrow { transform: translateX(3px); }
@@ -62,7 +67,35 @@
     background: #fff;
     color: $brand-accent-ink;
     border-color: #fff;
+    box-shadow:
+      0 0 0 4px rgba(245, 197, 24, 0.18),
+      0 14px 36px rgba(245, 197, 24, 0.28);
   }
+}
+
+// ---- Aura helper (yellow ring pulse around the CTA) ----
+.btn-aura {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 1px solid rgba(245, 197, 24, 0.55);
+    opacity: 0;
+    transform: scale(0.94);
+    transition: opacity 0.3s $ease-out, transform 0.5s $ease-out;
+    pointer-events: none;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 1;
+    transform: scale(1.04);
+    animation: aura-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-aura::after { animation: none !important; }
 }
 
 // ---- Text link with chevron ----
@@ -94,24 +127,37 @@
 }
 
 // ---- Ghost: defaults to outline on the dark page ----
+// Uses a background-image gradient layer that sweeps from 0% → 100% width on
+// hover. Avoids pseudo-elements so it can coexist with .btn-bracket brackets.
 .btn-ghost {
-  background: transparent;
+  background-color: transparent;
+  background-image: linear-gradient(90deg, $brand-accent 0%, $brand-accent 100%);
+  background-repeat: no-repeat;
+  background-position: 0% 50%;
+  background-size: 0% 100%;
   color: $brand-ink;
   border-color: $brand-ink;
+  transition:
+    background-size 0.45s cubic-bezier(0.7, 0, 0.2, 1),
+    color 0.25s $ease-out,
+    border-color 0.25s $ease-out,
+    box-shadow 0.3s $ease-out;
 
   &:hover {
-    background: $brand-ink;
-    color: $brand-card-ink;
+    color: $brand-accent-ink;
+    border-color: $brand-accent;
+    background-size: 100% 100%;
   }
 
   // Explicit inverse: outline used on a light surface (white card)
   &--inverse {
     color: $brand-card-ink;
     border-color: $brand-card-ink;
+    background-image: linear-gradient(90deg, $brand-card-ink 0%, $brand-card-ink 100%);
 
     &:hover {
-      background: $brand-card-ink;
       color: #fff;
+      border-color: $brand-card-ink;
     }
   }
 }
@@ -129,7 +175,21 @@
 }
 
 // ---- Bracket-wrapped label inside buttons (e.g. [CONTACT]) ----
+// On hover, the brackets drift outward and intensify — the "[brackets-open]"
+// micro-interaction.
 .btn-bracket {
-  &::before { content: '['; opacity: 0.5; margin-right: 2px; }
-  &::after  { content: ']'; opacity: 0.5; margin-left: 2px; }
+  &::before,
+  &::after {
+    display: inline-block;
+    opacity: 0.55;
+    transition: transform 0.35s $ease-out, opacity 0.25s $ease-out;
+  }
+
+  &::before { content: '['; margin-right: 2px; }
+  &::after  { content: ']'; margin-left: 2px; }
+
+  &:hover::before,
+  &:focus-visible::before { opacity: 1; transform: translateX(-4px); }
+  &:hover::after,
+  &:focus-visible::after  { opacity: 1; transform: translateX(4px); }
 }

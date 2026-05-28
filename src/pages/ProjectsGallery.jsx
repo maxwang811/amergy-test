@@ -26,7 +26,7 @@ const INITIAL_LIMIT = 9;
 const LOAD_STEP = 6;
 
 function StatValue({ value }) {
-  const ref = useCounter(value);
+  const ref = useCounter(value, { mode: 'odometer', duration: 1.8 });
   return <div className="stat-card__value" ref={ref}>{value}</div>;
 }
 
@@ -63,6 +63,13 @@ export default function ProjectsGallery() {
         title="Project Portfolio"
         eyebrow="Our Work"
         showImage={false}
+        heroVariant="clipExit"
+        accent="mosaic"
+        mosaicImages={[
+          '/images/portfolio/Jersey Shore Ice Rink, NJ--1.3MW.jpg',
+          '/images/portfolio/Tinton Falls, NJ 1.8MW.jpg',
+          '/images/portfolio/commercial_main.jpg',
+        ]}
       >
         <p>
           A selection of large-scale commercial and industrial solar projects

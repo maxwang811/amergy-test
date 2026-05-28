@@ -58,20 +58,31 @@
         height: 36px;
         border: 1px solid $brand-border;
         background: transparent;
-        transition: background 0.18s $ease-out, border-color 0.18s $ease-out;
+        transition:
+          background 0.25s $ease-out,
+          border-color 0.25s $ease-out,
+          transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 
         img {
           width: 14px;
           height: 14px;
           filter: brightness(0) invert(1);
           opacity: 0.85;
-          transition: filter 0.18s $ease-out, opacity 0.18s $ease-out;
+          transition:
+            filter 0.18s $ease-out,
+            opacity 0.18s $ease-out,
+            transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         &:hover {
           background: $brand-accent;
           border-color: $brand-accent;
-          img { filter: brightness(0); opacity: 1; }
+          transform: translateY(-3px) rotate(-4deg);
+          img {
+            filter: brightness(0);
+            opacity: 1;
+            transform: scale(1.18) rotate(6deg);
+          }
         }
       }
     }

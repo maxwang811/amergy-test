@@ -1,5 +1,8 @@
 import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
+import { useRevealMix } from '../lib/scroll/useRevealMix.js';
+import { useTiltCard } from '../lib/scroll/useTiltCard.js';
+import { useDrawSVG } from '../lib/scroll/useDrawSVG.js';
 import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 const ICONS = {
@@ -48,10 +51,26 @@ const VERTICALS = [
   },
 ];
 
+function VerticalCard({ vertical }) {
+  const tiltRef = useTiltCard({ max: 4, scale: 1 });
+  const iconRef = useDrawSVG({ duration: 1.0, delay: 0.15, start: 'top 85%' });
+  return (
+    <article className="vertical-card fx-item has-tilt" ref={tiltRef}>
+      <span className="vertical-card__icon" aria-hidden="true" ref={iconRef}>{vertical.icon}</span>
+      <h3 className="vertical-card__title">{vertical.title}</h3>
+      <p className="vertical-card__body">{vertical.body}</p>
+      <span className="vertical-card__glare" aria-hidden="true" />
+    </article>
+  );
+}
+
 export default function BusinessCards() {
   const splitRef = useSplitWords();
   const headRef = useScrollReveal({ variant: 'staggerWords' });
-  const gridRef = useScrollReveal({ variant: 'scaleIn', stagger: 0.12, distance: 48 });
+  const gridRef = useRevealMix({
+    variants: ['slideRight', 'risingTide', 'slideLeft', 'blurIn'],
+    stagger: 0.14,
+  });
 
   return (
     <section className="business-verticals page-section">
@@ -71,11 +90,7 @@ export default function BusinessCards() {
 
         <div className="vertical-grid reveal reveal-delay-1" ref={gridRef}>
           {VERTICALS.map((v) => (
-            <article className="vertical-card fx-item" key={v.title}>
-              <span className="vertical-card__icon" aria-hidden="true">{v.icon}</span>
-              <h3 className="vertical-card__title">{v.title}</h3>
-              <p className="vertical-card__body">{v.body}</p>
-            </article>
+            <VerticalCard key={v.title} vertical={v} />
           ))}
         </div>
       </div>

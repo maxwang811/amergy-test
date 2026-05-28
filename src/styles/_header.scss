@@ -49,6 +49,7 @@
   flex: 1;
   justify-content: center;
   height: 100%;
+  position: relative;
 
   ul {
     display: flex;
@@ -77,22 +78,46 @@
     align-items: center;
     transition: color 0.18s $ease-out;
 
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: $brand-accent;
+      transform: scaleX(0);
+      transform-origin: 0% 50%;
+      opacity: 0.65;
+      transition: transform 0.35s $ease-out;
+    }
+
     &:hover {
       color: $brand-accent;
+      &::before { transform: scaleX(1); }
     }
 
     &.active {
       color: $brand-accent;
-      &::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 3px;
-        background: $brand-accent;
-      }
     }
+  }
+
+  // Sliding underline tweened by JS (FLIP-style) between active links.
+  .site-nav-underline {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 0;
+    background: $brand-accent;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(0);
+    box-shadow: 0 0 12px rgba(245, 197, 24, 0.5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav-underline { transition: none; }
   }
 }
 
@@ -143,8 +168,9 @@
   color: $brand-inverse-text;
   padding: 32px 24px 48px;
   opacity: 0;
+  transform: translateY(-12px);
   pointer-events: none;
-  transition: opacity 0.2s $ease-out;
+  transition: opacity 0.28s $ease-out, transform 0.4s $ease-out;
   z-index: 999;
 
   ul {
@@ -186,6 +212,7 @@
   &.is-open {
     display: block;
     opacity: 1;
+    transform: translateY(0);
     pointer-events: auto;
   }
 }

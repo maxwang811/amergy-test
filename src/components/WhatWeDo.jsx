@@ -1,5 +1,7 @@
 import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
+import { useRevealMix } from '../lib/scroll/useRevealMix.js';
+import { useDrawSVG } from '../lib/scroll/useDrawSVG.js';
 import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 const PILLARS = [
@@ -41,10 +43,26 @@ const PILLARS = [
   },
 ];
 
+function PillarCard({ pillar }) {
+  const iconRef = useDrawSVG({ duration: 1.2, delay: 0.2, start: 'top 85%' });
+  return (
+    <article className="synthesis-card fx-item">
+      <span className="synthesis-card__icon" aria-hidden="true" ref={iconRef}>
+        {pillar.icon}
+      </span>
+      <h3 className="synthesis-card__title">{pillar.title}</h3>
+      <p className="synthesis-card__body">{pillar.body}</p>
+    </article>
+  );
+}
+
 export default function WhatWeDo() {
   const splitRef = useSplitWords();
   const headRef = useScrollReveal({ variant: 'staggerWords' });
-  const gridRef = useScrollReveal({ variant: 'scaleIn', stagger: 0.12, distance: 48 });
+  const gridRef = useRevealMix({
+    variants: ['clipReveal', 'blurIn', 'risingTide', 'unfold'],
+    stagger: 0.14,
+  });
 
   return (
     <section className="vertical-synthesis page-section">
@@ -64,11 +82,7 @@ export default function WhatWeDo() {
 
         <div className="synthesis-grid reveal reveal-delay-1" ref={gridRef}>
           {PILLARS.map((p) => (
-            <article className="synthesis-card fx-item" key={p.title}>
-              <span className="synthesis-card__icon" aria-hidden="true">{p.icon}</span>
-              <h3 className="synthesis-card__title">{p.title}</h3>
-              <p className="synthesis-card__body">{p.body}</p>
-            </article>
+            <PillarCard key={p.title} pillar={p} />
           ))}
         </div>
       </div>

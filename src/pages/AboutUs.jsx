@@ -60,7 +60,7 @@ const WHY = [
 ];
 
 function StatValue({ value }) {
-  const ref = useCounter(value);
+  const ref = useCounter(value, { mode: 'odometer', duration: 1.8 });
   return <div className="stat-card__value" ref={ref}>{value}</div>;
 }
 
@@ -92,6 +92,8 @@ export default function AboutUs() {
         title="Engineering the future"
         eyebrow="Who We Are"
         showImage={false}
+        heroVariant="unmask"
+        accent="line"
       >
         <p>
           Your partner in harnessing clean, renewable energy for a sustainable

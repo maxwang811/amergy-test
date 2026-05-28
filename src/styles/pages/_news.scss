@@ -60,6 +60,14 @@
     }
 
     .news-hero-text {
+      .news-hero-eyebrow {
+        @include mono-label;
+        color: $brand-muted;
+        display: inline-block;
+        margin: 0 0 24px;
+        letter-spacing: 0.14em;
+      }
+
       h1 {
         @include display-text;
         font-size: clamp(40px, 7.2vw, 116px);
@@ -347,6 +355,32 @@
   }
 }
 
+// ---- Reading progress (scoped to the article) ------------------------------
+.reading-progress {
+  position: fixed;
+  top: calc(#{$header-height} + 2px);
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+}
+
+.reading-progress__fill {
+  height: 100%;
+  width: 100%;
+  background: $brand-accent;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress { display: none; }
+}
+
 // ---- Single-post page ----
 .post-page {
   background: $brand-bg;
@@ -381,11 +415,19 @@
       padding: 48px 0;
       border-bottom: $hairline;
 
+      .post-thumb-clip {
+        width: 100%;
+        max-height: 540px;
+        overflow: hidden;
+        border: $hairline-card;
+        position: relative;
+      }
+
       .post-thumb {
         width: 100%;
         max-height: 540px;
         object-fit: cover;
-        border: $hairline-card;
+        display: block;
       }
     }
 

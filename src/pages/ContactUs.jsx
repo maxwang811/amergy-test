@@ -70,7 +70,6 @@ export default function ContactUs() {
         <div className="container">
           <div className="contact-body-center">
             <div className="contact-form-card reveal" ref={formRef}>
-              <span className="section-head__index">[ 02 ] // Send a Message</span>
               <h2 className="section-head__title" ref={mergeRefs(formTitleSplit, formTitleReveal)}>
                 Send a message
               </h2>

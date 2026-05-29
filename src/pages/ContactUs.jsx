@@ -40,8 +40,9 @@ export default function ContactUs() {
         title="Get In Touch"
         eyebrow="Contact / Direct"
         showImage={false}
-        heroVariant="breathe"
-        eyebrowEffect="typewriter"
+        heroVariant="clipExit"
+        eyebrowEffect="scramble"
+        scrub={1}
       />
 
       <section className="contact-methods page-section page-section--no-border">

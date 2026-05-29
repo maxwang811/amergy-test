@@ -33,9 +33,10 @@ export default function PageBanner({
   accent = 'none',
   eyebrowEffect = 'none',
   mosaicImages,
+  scrub = true,
 }) {
   const splitRef = useSplitWords();
-  const { heroRef, bgRef, contentRef, headlineRef } = useScrubHero({ variant: heroVariant });
+  const { heroRef, bgRef, contentRef, headlineRef } = useScrubHero({ variant: heroVariant, scrub });
   const imageRef = useScrollReveal({ variant: 'clipReveal', delay: 0.1 });
   const attachHeadline = mergeRefs(splitRef, headlineRef);
 

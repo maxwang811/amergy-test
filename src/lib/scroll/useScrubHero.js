@@ -110,14 +110,77 @@ export function useScrubHero({ variant = 'parallax' } = {}) {
         });
       }
 
+      // #region agent log
+      let _dbgLast = 0;
+      const _dbgLog = (message, hypothesisId, data) => {
+        try {
+          fetch('http://127.0.0.1:7777/ingest/a41b0ce4-5810-49fc-a7b1-b390173e27d2', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': '05ab9a' },
+            body: JSON.stringify({ sessionId: '05ab9a', runId: 'post-fix', hypothesisId, location: `useScrubHero.js:${message}`, message, data, timestamp: Date.now() }),
+          }).catch(() => {});
+        } catch (_) {}
+      };
+      // #endregion
+
       // ----- Exit timeline driven by scroll -----
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: hero,
           start: 'top top',
           end: 'bottom top',
-          scrub: 0.6,
+          scrub: true,
           invalidateOnRefresh: true,
+          // #region agent log
+          onRefresh: (self) => {
+            const rw = headlineRef.current
+              ? headlineRef.current.querySelectorAll('.fx-word__inner')
+              : [];
+            _dbgLog('onRefresh', 'H4/H6/H7', {
+              variant,
+              start: Math.round(self.start),
+              end: Math.round(self.end),
+              scroll: Math.round(self.scroll()),
+              winY: Math.round(window.scrollY),
+              heroOffsetH: hero.offsetHeight,
+              heroRectTop: Math.round(hero.getBoundingClientRect().top),
+              contentClip: contentRef.current ? getComputedStyle(contentRef.current).clipPath : null,
+              firstWordClip: rw[0] ? getComputedStyle(rw[0]).clipPath : null,
+              lastWordClip: rw.length ? getComputedStyle(rw[rw.length - 1]).clipPath : null,
+              firstWordOpacity: rw[0] ? getComputedStyle(rw[0]).opacity : null,
+              lastWordOpacity: rw.length ? getComputedStyle(rw[rw.length - 1]).opacity : null,
+            });
+          },
+          onUpdate: (self) => {
+            const now = Date.now();
+            const vel = self.getVelocity();
+            // Sample on fast scroll, otherwise throttle to ~140ms.
+            if (now - _dbgLast < 140 && Math.abs(vel) < 2500) return;
+            _dbgLast = now;
+            const cs = contentRef.current ? getComputedStyle(contentRef.current) : null;
+            const bs = bgRef.current ? getComputedStyle(bgRef.current) : null;
+            const words = headlineRef.current
+              ? headlineRef.current.querySelectorAll('.fx-word__inner')
+              : [];
+            const contentRect = contentRef.current ? contentRef.current.getBoundingClientRect() : null;
+            _dbgLog('onUpdate', 'H1/H3/H5/H7', {
+              variant,
+              progress: +self.progress.toFixed(3),
+              velocity: Math.round(vel),
+              scrollY: Math.round(window.scrollY),
+              contentOpacity: cs && cs.opacity,
+              contentFilter: cs && cs.filter,
+              contentTransform: cs && cs.transform,
+              contentClip: cs && cs.clipPath,
+              firstWordClip: words[0] ? getComputedStyle(words[0]).clipPath : null,
+              lastWordClip: words.length ? getComputedStyle(words[words.length - 1]).clipPath : null,
+              firstWordOpacity: words[0] ? getComputedStyle(words[0]).opacity : null,
+              lastWordOpacity: words.length ? getComputedStyle(words[words.length - 1]).opacity : null,
+              contentTop: contentRect ? Math.round(contentRect.top) : null,
+              contentHeight: contentRect ? Math.round(contentRect.height) : null,
+            });
+          },
+          // #endregion
         },
       });
 
@@ -197,6 +260,32 @@ export function useScrubHero({ variant = 'parallax' } = {}) {
               { yPercent: -120, rotate: -3, opacity: 0, stagger: 0.015, ease: 'none', immediateRender: false }, 0);
           }
       }
+
+      // #region agent log
+      // Sample the headline AT REST after mount to see if the entry wipe
+      // completes and stays unclipped (tests H6/H7 on clipExit pages).
+      [0.1, 0.7, 1.4, 2.5].forEach((t) => {
+        gsap.delayedCall(t, () => {
+          const rw = headlineRef.current
+            ? headlineRef.current.querySelectorAll('.fx-word__inner')
+            : [];
+          _dbgLog('rest-sample', 'H6/H7', {
+            variant,
+            tSec: t,
+            scrollY: Math.round(window.scrollY),
+            stProgress: tl.scrollTrigger ? +tl.scrollTrigger.progress.toFixed(3) : null,
+            contentClip: contentRef.current ? getComputedStyle(contentRef.current).clipPath : null,
+            contentTransform: contentRef.current ? getComputedStyle(contentRef.current).transform : null,
+            firstWordClip: rw[0] ? getComputedStyle(rw[0]).clipPath : null,
+            lastWordClip: rw.length ? getComputedStyle(rw[rw.length - 1]).clipPath : null,
+            firstWordOpacity: rw[0] ? getComputedStyle(rw[0]).opacity : null,
+            lastWordOpacity: rw.length ? getComputedStyle(rw[rw.length - 1]).opacity : null,
+            headlineRectRight: headlineRef.current ? Math.round(headlineRef.current.getBoundingClientRect().right) : null,
+            heroRectRight: hero ? Math.round(hero.getBoundingClientRect().right) : null,
+          });
+        });
+      });
+      // #endregion
     }, hero);
 
     return () => ctx.revert();

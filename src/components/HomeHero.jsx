@@ -16,6 +16,32 @@ export default function HomeHero() {
   const ctaGhostRef  = useMagnetic({ strength: 0.25, radius: 120 });
 
   // #region agent log
+  useEffect(() => {
+    const HERO_SRC = '/images/portfolio/Tinton Falls, NJ 1.8MW.jpg';
+    const t0 = performance.now();
+    const log = (message, data) => {
+      try {
+        fetch('http://127.0.0.1:7777/ingest/a41b0ce4-5810-49fc-a7b1-b390173e27d2', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': '05ab9a' },
+          body: JSON.stringify({ sessionId: '05ab9a', runId: 'post-fix', hypothesisId: 'H2', location: `HomeHero.jsx:${message}`, message, data, timestamp: Date.now() }),
+        }).catch(() => {});
+      } catch (_) {}
+    };
+    const img = new Image();
+    img.onload = () => log('hero-img-load', {
+      ms: Math.round(performance.now() - t0),
+      complete: img.complete,
+      naturalWidth: img.naturalWidth,
+      naturalHeight: img.naturalHeight,
+      cachedInstant: Math.round(performance.now() - t0) < 5,
+    });
+    img.onerror = () => log('hero-img-error', { src: HERO_SRC });
+    img.src = HERO_SRC;
+  }, []);
+  // #endregion
+
+  // #region agent log
   const yellowProbe = useRef(null);
   const setYellow = (node) => {
     yellowProbe.current = node;

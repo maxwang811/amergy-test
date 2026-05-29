@@ -85,10 +85,6 @@ export default function News() {
                   // Updates / Insights / {new Date().getFullYear()}
                 </span>
                 <h1 ref={attachHeadline}>News &amp; Insights</h1>
-                <p>
-                  Updates and stories from our community solar, financing, and
-                  commercial &amp; industrial solar projects.
-                </p>
               </div>
               {heroPost?.image && (
                 <Link

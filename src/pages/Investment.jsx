@@ -228,13 +228,7 @@ export default function Investment() {
         eyebrow="Capital & Financing"
         showImage={false}
         heroVariant="parallax"
-      >
-        <p>
-          Stable, contracted cash flows from operating solar assets &mdash; and
-          no-capital-expense financing for the facilities that host them. One
-          team, both sides of the deal.
-        </p>
-      </PageBanner>
+      />
 
       <section className="invest-paths-section page-section page-section--no-border">
         <div className="container">

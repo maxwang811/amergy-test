@@ -94,14 +94,7 @@ export default function AboutUs() {
         showImage={false}
         heroVariant="unmask"
         accent="line"
-      >
-        <p>
-          Your partner in harnessing clean, renewable energy for a sustainable
-          future. We specialize in serving the commercial and industrial
-          sectors with comprehensive solutions for community solar, investment
-          opportunities, and financing.
-        </p>
-      </PageBanner>
+      />
 
       <section className="about-expertise page-section">
         <div className="container">

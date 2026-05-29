@@ -70,12 +70,7 @@ export default function ProjectsGallery() {
           '/images/portfolio/Tinton Falls, NJ 1.8MW.jpg',
           '/images/portfolio/commercial_main.jpg',
         ]}
-      >
-        <p>
-          A selection of large-scale commercial and industrial solar projects
-          we&rsquo;ve developed, financed, and operated across the country.
-        </p>
-      </PageBanner>
+      />
 
       {heroFeature && (
         <section className="portfolio-feature page-section page-section--no-border">

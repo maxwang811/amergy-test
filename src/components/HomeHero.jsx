@@ -90,29 +90,21 @@ export default function HomeHero() {
               Solutions.
             </h1>
 
-            <div className="hero-aside">
-              <p className="hero-aside-lead">
-                Amergy Solar specializes in serving the commercial and industrial
-                sectors, with a primary focus on community solar, investment
-                opportunities, and financing for a wide range of renewable energy
-                projects.
-              </p>
-              <div className="cta-row">
-                <Link
-                  to="/contact-us"
-                  className="btn btn-yellow btn-bracket btn-lg btn-aura"
-                  ref={setYellow}
-                >
-                  Get in Touch
-                </Link>
-                <Link
-                  to="/about-us"
-                  className="btn btn-ghost btn-lg"
-                  ref={ctaGhostRef}
-                >
-                  Learn More <span className="arrow" aria-hidden="true">→</span>
-                </Link>
-              </div>
+            <div className="hero-cta-row">
+              <Link
+                to="/contact-us"
+                className="btn btn-purple btn-bracket btn-lg btn-aura"
+                ref={setYellow}
+              >
+                Get in Touch
+              </Link>
+              <Link
+                to="/about-us"
+                className="btn btn-ghost btn-lg"
+                ref={ctaGhostRef}
+              >
+                Learn More <span className="arrow" aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
         </div>

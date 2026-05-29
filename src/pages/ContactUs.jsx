@@ -42,12 +42,7 @@ export default function ContactUs() {
         showImage={false}
         heroVariant="breathe"
         eyebrowEffect="typewriter"
-      >
-        <p>
-          Reach out for a project consultation, financing question, or a free
-          assessment of your facility&rsquo;s solar potential.
-        </p>
-      </PageBanner>
+      />
 
       <section className="contact-methods page-section page-section--no-border">
         <div className="container">

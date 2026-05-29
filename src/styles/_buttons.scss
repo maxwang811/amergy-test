@@ -73,6 +73,22 @@
   }
 }
 
+// ---- Purple CTA (brand ink fill) ----
+.btn-purple {
+  background: $brand-ink;
+  color: #fff;
+  border-color: $brand-ink;
+
+  &:hover {
+    background: $brand-accent;
+    color: $brand-accent-ink;
+    border-color: $brand-accent;
+    box-shadow:
+      0 0 0 4px rgba(26, 17, 64, 0.18),
+      0 14px 36px rgba(26, 17, 64, 0.28);
+  }
+}
+
 // ---- Aura helper (yellow ring pulse around the CTA) ----
 // Implemented as a box-shadow pulse on the element itself so it never collides
 // with the ::after pseudo used by .btn-bracket to render the closing "]".

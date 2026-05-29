@@ -76,7 +76,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 56px;
+      margin-bottom: 32px;
 
       .hero-meta-index,
       .hero-meta-label {
@@ -88,32 +88,27 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      align-items: end;
-      gap: 64px;
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: 40px;
     }
 
     .hero-headline {
       @include display-text;
-      font-size: clamp(52px, 9.5vw, 144px);
+      font-size: clamp(40px, 6.6vw, 104px);
+      line-height: 0.95;
       color: $brand-ink;
       margin: 0;
     }
 
-    .hero-aside {
-      max-width: 360px;
-      justify-self: end;
+    .hero-cta-row {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
 
-      .hero-aside-lead {
-        font-family: $font-body;
-        font-size: 14px;
-        line-height: 1.55;
-        color: $brand-text;
-        margin: 0 0 28px;
-      }
-
-      .cta-row {
-        display: flex;
+      @include md {
         flex-direction: column;
         align-items: stretch;
         gap: 12px;
@@ -123,11 +118,8 @@
     @include lg {
       padding: 72px 0 64px;
       .hero-grid {
-        grid-template-columns: 1fr;
         gap: 32px;
-        align-items: start;
       }
-      .hero-aside { justify-self: start; max-width: none; }
     }
 
     @include md {

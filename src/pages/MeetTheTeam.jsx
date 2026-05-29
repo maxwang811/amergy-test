@@ -62,13 +62,7 @@ export default function MeetTheTeam() {
         showImage={false}
         heroVariant="drift"
         eyebrowEffect="scramble"
-      >
-        <p>
-          The experienced team behind Amergy Solar &mdash; driving every
-          project from financing and design through interconnection and
-          long-term operations.
-        </p>
-      </PageBanner>
+      />
 
       <section className="meet-the-team-part page-section">
         <div className="container">

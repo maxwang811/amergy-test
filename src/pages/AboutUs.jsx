@@ -9,7 +9,7 @@ import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 const EXPERTISE = [
   {
-    label: 'Community Solar',
+    label: 'Independent Power Producer',
     body: 'Accessible, cost-effective renewable energy options for communities and businesses alike.',
   },
   {
@@ -45,8 +45,8 @@ const WHY = [
         <path d="M14.7 6.3a4 4 0 00-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 005.4-5.4l-2.2 2.2-2.4-.6-.6-2.4 2.2-2.2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
       </svg>
     ),
-    label: 'Engineering Expertise',
-    body: 'End-to-end engineering, procurement, design, construction, and interconnection by a dedicated team of solar specialists.',
+    label: 'Vertically Integrated Facility',
+    body: 'In-house engineering, procurement, design, construction, and interconnection under one roof for full control and seamless delivery.',
   },
   {
     icon: (
@@ -183,7 +183,7 @@ export default function AboutUs() {
           <div className="section-head section-head--split reveal">
             <div>
               <h2 className="section-head__title" ref={mergeRefs(teamTitleSplit, teamTitleReveal)}>
-                The Architects
+                The Team
               </h2>
             </div>
             <p className="section-head__lead">

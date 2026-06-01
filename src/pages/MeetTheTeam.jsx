@@ -2,12 +2,10 @@ import PageBanner from '../components/PageBanner.jsx';
 import team from '../data/team.json';
 import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
-import { useImageParallax } from '../lib/scroll/useImageParallax.js';
 import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
 function TeamCard({ member, variant = 'fadeUp' }) {
   const ref = useScrollReveal({ variant, distance: 36 });
-  const avatarRef = useImageParallax({ strength: 8, inner: false });
   const bio = Array.isArray(member.bio) ? member.bio.join(' ') : member.bio || '';
 
   return (
@@ -23,7 +21,6 @@ function TeamCard({ member, variant = 'fadeUp' }) {
           }}
           role="img"
           aria-label={member.name}
-          ref={avatarRef}
         />
       </div>
       <div className="team-card-body">

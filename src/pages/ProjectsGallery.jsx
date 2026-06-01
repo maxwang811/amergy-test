@@ -17,9 +17,9 @@ const TABS = [
 
 const STATS = [
   { value: '15+', label: 'Years of operations' },
-  { value: '9K+', label: 'Homeowners served' },
-  { value: '300+', label: 'Clients across markets' },
-  { value: 'Multi', label: 'State coverage' },
+  { value: '90K+', label: 'Homeowners served' },
+  { value: '300+', label: 'C&I clients served' },
+  { value: '120K+', label: 'Tons of CO₂ reduced' },
 ];
 
 const INITIAL_LIMIT = 9;

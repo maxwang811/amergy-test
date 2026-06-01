@@ -24,9 +24,9 @@ const EXPERTISE = [
 
 const STATS = [
   { value: '15+',         label: 'Years of experience' },
-  { value: '9K+',         label: 'Homeowners served' },
-  { value: '300+',        label: 'Commercial clients' },
-  { value: 'NJ/NY/CA',    label: 'State coverage' },
+  { value: '90K+',         label: 'Homeowners served' },
+  { value: '300+',        label: 'C&I clients served' },
+  { value: '120K+',    label: 'Tons of CO₂ reduced' },
 ];
 
 const WHY = [

@@ -63,33 +63,33 @@ const INVEST_STATS = [
 
 const FINANCE_OPTIONS = [
   {
-    title: 'Power Purchase Agreement',
-    tag: 'No CapEx',
-    body: 'Amergy owns, builds, and operates the system. You buy the clean power at a fixed, below-utility rate.',
+    title: 'Pay For The Power',
+    tag: 'No money down',
+    body: 'We build, own, and take care of the solar system on your property. You simply pay for the clean power it makes — at a rate lower than your utility bill.',
     rows: [
-      { k: 'Upfront cost', v: '$0' },
-      { k: 'Ownership',    v: 'Amergy Solar' },
-      { k: 'Best for',     v: 'C&I hosts wanting savings from day one' },
+      { k: 'What you pay upfront', v: 'Nothing' },
+      { k: 'Who owns the system',  v: 'Amergy Solar' },
+      { k: 'Great if you want',    v: 'Lower bills starting day one' },
     ],
   },
   {
-    title: 'Solar Lease',
-    tag: 'Fixed monthly',
-    body: 'A predictable monthly payment for the rights to use the system, with maintenance bundled in.',
+    title: 'Rent The System',
+    tag: 'Same payment every month',
+    body: 'Pay one fixed amount each month to use the solar system. Maintenance is included, so there are no surprise costs to worry about.',
     rows: [
-      { k: 'Upfront cost', v: '$0' },
-      { k: 'Ownership',    v: 'Amergy Solar' },
-      { k: 'Best for',     v: 'Hosts prioritizing budget certainty' },
+      { k: 'What you pay upfront', v: 'Nothing' },
+      { k: 'Who owns the system',  v: 'Amergy Solar' },
+      { k: 'Great if you want',    v: 'A simple, predictable monthly cost' },
     ],
   },
   {
-    title: 'Direct Purchase / EPC',
-    tag: 'Own the asset',
-    body: 'Full turnkey EPC build with optional debt financing. You retain ITC, depreciation, and 100% of the savings.',
+    title: 'Own It Yourself',
+    tag: 'You own the system',
+    body: 'Buy the solar system outright or with financing. You own it, you collect the tax savings, and you keep 100% of the savings on your energy bills.',
     rows: [
-      { k: 'Upfront cost', v: 'CapEx or financed' },
-      { k: 'Ownership',    v: 'You' },
-      { k: 'Best for',     v: 'Tax-paying entities seeking max ROI' },
+      { k: 'What you pay upfront', v: 'Pay now or finance it' },
+      { k: 'Who owns the system',  v: 'You' },
+      { k: 'Great if you want',    v: 'The biggest long-term savings' },
     ],
   },
 ];

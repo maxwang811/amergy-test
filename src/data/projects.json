@@ -1,7 +1,7 @@
 [
   { "id": "jersey-shore",  "name": "Jersey Shore Ice Rink",  "capacity": "NJ — 1.3MW",          "image": "/images/portfolio/Jersey Shore Ice Rink, NJ--1.3MW.jpg",     "category": "rooftop", "featured": true },
   { "id": "igloo",         "name": "Igloo Ice Rink",         "capacity": "NJ 08054 — 920.58KW", "image": "/images/portfolio/Igloo Ice Rink, NJ 08054--920.58KW.jpg",   "category": "rooftop", "featured": true },
-  { "id": "bakery-field",  "name": "Bakery Field",           "capacity": "CA 2.1MW",            "image": "/images/portfolio/Bakery Field, CA 2.1MW.jpg",               "category": "ground",  "featured": true },
+  { "id": "bakery-field",  "name": "Bakersfield",           "capacity": "CA 2.1MW",            "image": "/images/portfolio/Bakery Field, CA 2.1MW.jpg",               "category": "ground",  "featured": true },
   { "id": "1961-richmond", "name": "1961 Richmond", "capacity": "NY 10302 — 522.71KW", "image": "/images/portfolio/1961 Richmond, NY 10302--522.71KW.png", "category": "rooftop", "featured": true },
   { "id": "aspen",         "name": "Aspen",         "capacity": "NJ 07869 — 958.32KW", "image": "/images/portfolio/Aspen, NJ 07869--958.32KW.jpg",         "category": "rooftop", "featured": true },
   { "id": "crystal-window","name": "Crystal Window","capacity": "NY 11354 — 770.385KW","image": "/images/portfolio/Crystal window, NY 11354--770.385KW.jpg","category": "rooftop", "featured": true },

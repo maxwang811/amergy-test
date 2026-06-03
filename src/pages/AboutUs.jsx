@@ -90,7 +90,6 @@ export default function AboutUs() {
         image="/images/hero/meet_main.png"
         bgImage="/images/hero/about_hero.jpg"
         title="Engineering the future"
-        eyebrow="Who We Are"
         showImage={false}
         heroVariant="unmask"
         accent="line"

@@ -61,7 +61,6 @@ export default function ProjectsGallery() {
         image="/images/hero/projects_gallery.jpg"
         bgImage="/images/hero/projects_hero.jpg"
         title="Project Portfolio"
-        eyebrow="Our Work"
         showImage={false}
         heroVariant="clipExit"
         accent="mosaic"

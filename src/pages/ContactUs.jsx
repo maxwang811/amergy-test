@@ -38,10 +38,8 @@ export default function ContactUs() {
         image="/images/hero/contact_hero.jpg"
         bgImage="/images/hero/contact_hero.jpg"
         title="Get In Touch"
-        eyebrow="Contact / Direct"
         showImage={false}
         heroVariant="clipExit"
-        eyebrowEffect="scramble"
         scrub={1}
       />
 

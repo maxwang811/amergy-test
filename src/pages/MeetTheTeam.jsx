@@ -55,10 +55,8 @@ export default function MeetTheTeam() {
         image="/images/hero/meet_main.png"
         bgImage="/images/hero/team_hero.jpg"
         title="Executive Leadership"
-        eyebrow="Meet The Team"
         showImage={false}
         heroVariant="drift"
-        eyebrowEffect="scramble"
       />
 
       <section className="meet-the-team-part page-section">

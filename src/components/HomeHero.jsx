@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { useEffect, useRef } from 'react';
 import { useScrubHero } from '../lib/scroll/useScrubHero.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
-import { useTypewriter } from '../lib/scroll/useTypewriter.js';
 import { useMagnetic } from '../lib/scroll/useMagnetic.js';
 import { mergeRefs } from '../lib/scroll/mergeRefs.js';
 
@@ -11,7 +10,6 @@ export default function HomeHero() {
   const { heroRef, bgRef, contentRef, headlineRef } = useScrubHero({ variant: 'parallax' });
   const attachHeadline = mergeRefs(splitRef, headlineRef);
 
-  const eyebrowRef = useTypewriter({ speed: 26, delay: 0.3 });
   const ctaYellowRef = useMagnetic({ strength: 0.35, radius: 140 });
   const ctaGhostRef  = useMagnetic({ strength: 0.25, radius: 120 });
 
@@ -99,12 +97,6 @@ export default function HomeHero() {
       <div className="home-hero__orb home-hero__orb--b" aria-hidden="true" />
       <div className="home-hero__content" ref={contentRef}>
         <div className="container">
-          <div className="hero-meta">
-            <span className="hero-meta-label" ref={eyebrowRef}>
-              Commercial &amp; Industrial Solar
-            </span>
-          </div>
-
           <div className="hero-grid">
             <h1 className="hero-headline" ref={attachHeadline}>
               Reliable

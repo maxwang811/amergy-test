@@ -225,7 +225,6 @@ export default function Investment() {
       <PageBanner
         bgImage="/images/hero/investment_hero.jpg"
         title="Investment & Project Finance"
-        eyebrow="Capital & Financing"
         showImage={false}
         heroVariant="parallax"
       />

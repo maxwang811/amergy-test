@@ -1,0 +1,31 @@
+@use 'variables' as *;
+
+// =============================================================================
+// Fixed decorative backdrop: a single composed scene (`bg-scene.svg`) holding a
+// glowing gold SUN ray-fan in the top-left, a faint navy orbital ring and dot
+// clusters, and a perspective/topographic grid in the bottom-right.
+//
+// Painted as a single viewport-fixed layer (`main::before`) that sits ABOVE the
+// page's base background but BEHIND all section content (z-index -1). The scene
+// is scaled with `cover` so the corner artwork always reaches the viewport
+// edges. Transparent/white sections reveal it; solid dark (`--inverse`) and
+// yellow (`--accent`) bands, plus opaque cards, paint over it.
+// =============================================================================
+
+main {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
+main::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url('/images/decor/bg-scene.svg');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+}

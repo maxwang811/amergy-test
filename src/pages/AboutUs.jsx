@@ -24,8 +24,8 @@ const EXPERTISE = [
 
 const STATS = [
   { value: '15+',         label: 'Years of experience' },
-  { value: '90K+',         label: 'Homeowners served' },
   { value: '300+',        label: 'C&I clients served' },
+  { value: '90K+',         label: 'Homeowners served' },
   { value: '120K+',    label: 'Tons of CO₂ reduced' },
 ];
 

@@ -223,7 +223,7 @@ export default function Investment() {
   return (
     <main className="investment-page">
       <PageBanner
-        bgImage="/images/portfolio/commercial_main.jpg"
+        bgImage="/images/hero/investment_hero.jpg"
         title="Investment & Project Finance"
         eyebrow="Capital & Financing"
         showImage={false}

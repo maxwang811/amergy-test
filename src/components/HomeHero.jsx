@@ -17,7 +17,7 @@ export default function HomeHero() {
 
   // #region agent log
   useEffect(() => {
-    const HERO_SRC = '/images/portfolio/Tinton Falls, NJ 1.8MW.jpg';
+    const HERO_SRC = '/images/hero/home_hero.jpg';
     const t0 = performance.now();
     const log = (message, data) => {
       try {
@@ -90,7 +90,7 @@ export default function HomeHero() {
     <section className="home-hero home-hero--photo" ref={heroRef}>
       <div
         className="home-hero__bg"
-        style={{ backgroundImage: "url('/images/portfolio/Tinton Falls, NJ 1.8MW.jpg')" }}
+        style={{ backgroundImage: "url('/images/hero/home_hero.jpg')" }}
         aria-hidden="true"
         ref={bgRef}
       />

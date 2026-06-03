@@ -59,7 +59,7 @@ export default function ProjectsGallery() {
     <main className="projects-gallery-page">
       <PageBanner
         image="/images/hero/projects_gallery.jpg"
-        bgImage="/images/portfolio/Jersey Shore Ice Rink, NJ--1.3MW.jpg"
+        bgImage="/images/hero/projects_hero.jpg"
         title="Project Portfolio"
         eyebrow="Our Work"
         showImage={false}

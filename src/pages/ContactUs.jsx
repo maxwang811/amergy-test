@@ -35,8 +35,8 @@ export default function ContactUs() {
   return (
     <main className="contact-page">
       <PageBanner
-        image="/images/hero/contact.jpg"
-        bgImage="/images/hero/contact.jpg"
+        image="/images/hero/contact_hero.jpg"
+        bgImage="/images/hero/contact_hero.jpg"
         title="Get In Touch"
         eyebrow="Contact / Direct"
         showImage={false}

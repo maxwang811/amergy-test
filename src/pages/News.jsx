@@ -72,7 +72,7 @@ export default function News() {
       >
         <div
           className="news-hero__bg"
-          style={{ backgroundImage: "url('/images/hero/blog_list.jpg')" }}
+          style={{ backgroundImage: "url('/images/hero/news_hero.jpg')" }}
           aria-hidden="true"
           ref={bgRef}
         />

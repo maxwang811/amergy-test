@@ -1,31 +1,63 @@
 @use 'variables' as *;
 
 // =============================================================================
-// Fixed decorative backdrop: a single composed scene (`bg-scene.svg`) holding a
-// glowing gold SUN ray-fan in the top-left, a faint navy orbital ring and dot
-// clusters, and a perspective/topographic grid in the bottom-right.
-//
-// Painted as a single viewport-fixed layer (`main::before`) that sits ABOVE the
-// page's base background but BEHIND all section content (z-index -1). The scene
-// is scaled with `cover` so the corner artwork always reaches the viewport
-// edges. Transparent/white sections reveal it; solid dark (`--inverse`) and
-// yellow (`--accent`) bands, plus opaque cards, paint over it.
+// Per-section line-art accents (SectionDecor.jsx). Brand-matched motifs —
+// solar ray-fans, orbital rings + dot clusters, perspective grids, and a solar
+// panel wireframe — tucked into the corners of white sections so they read as
+// deliberately designed rather than plain. The motif bleeds off the section
+// edge and is clipped to the section box. Purely decorative and behind content.
 // =============================================================================
 
-main {
+.section-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;          // clip the motif to the section box
+  pointer-events: none;
+  color: $brand-ink;         // navy strokes via currentColor
+
+  svg {
+    position: absolute;
+    width: clamp(280px, 38vw, 560px);
+    height: auto;
+    opacity: 0.12;
+  }
+
+  // Gold solar ray-fan reads brighter than the navy line work.
+  &--rays svg { color: $brand-accent; opacity: 0.26; }
+
+  // The panel wireframe carries a touch more weight so it stays legible.
+  &--panel svg { opacity: 0.16; }
+
+  // ---- Corner placement -----------------------------------------------------
+  // Motifs are authored radiating from the top-left of their viewBox; mirroring
+  // points the radiating origin into the section corner for the other corners.
+  &--top-left svg     { top: -6%;    left: -6%; }
+  &--top-right svg    { top: -6%;    right: -6%;  transform: scaleX(-1); }
+  &--bottom-left svg  { bottom: -8%; left: -6%;   transform: scaleY(-1); }
+  &--bottom-right svg { bottom: -8%; right: -6%;  transform: scale(-1, -1); }
+
+  // The panel is a one-way perspective object; keep it upright in any corner.
+  &--panel svg { transform: none; }
+
+  @include sm {
+    svg { width: 64vw; opacity: 0.10; }
+    &--rays svg  { opacity: 0.20; }
+    &--panel svg { opacity: 0.13; }
+  }
+}
+
+// Decorated sections own the positioning context and stacking; their real
+// content (.container) always sits above the decor layer. Applied broadly to
+// page sections (harmless on inverse/accent/soft bands, which get no decor).
+.page-section,
+.kinetic-potential {
   position: relative;
-  z-index: 1;
   isolation: isolate;
 }
 
-main::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: url('/images/decor/bg-scene.svg');
-  background-repeat: no-repeat;
-  background-position: center top;
-  background-size: cover;
+.page-section > .container,
+.kinetic-potential > .container {
+  position: relative;
+  z-index: 1;
 }

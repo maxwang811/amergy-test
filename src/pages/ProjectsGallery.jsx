@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import PageBanner from '../components/PageBanner.jsx';
 import ProjectTile from '../components/ProjectTile.jsx';
+import SectionDecor from '../components/SectionDecor.jsx';
 import projects from '../data/projects.json';
 import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
@@ -73,6 +74,7 @@ export default function ProjectsGallery() {
 
       {heroFeature && (
         <section className="portfolio-feature page-section page-section--no-border">
+          <SectionDecor variant="rings" placement="top-right" />
           <div className="container">
             <article className="feature-card reveal" ref={featureRef}>
               <div className="feature-card__image-clip" ref={featureImgParallax}>
@@ -135,6 +137,7 @@ export default function ProjectsGallery() {
       </section>
 
       <section className="gallery-gallery-part page-section">
+        <SectionDecor variant="grid" placement="bottom-left" />
         <div className="container">
           <div className="section-head section-head--split">
             <div>

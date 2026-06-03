@@ -1,4 +1,5 @@
 import PageBanner from '../components/PageBanner.jsx';
+import SectionDecor from '../components/SectionDecor.jsx';
 import team from '../data/team.json';
 import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
@@ -60,6 +61,7 @@ export default function MeetTheTeam() {
       />
 
       <section className="meet-the-team-part page-section">
+        <SectionDecor variant="grid" placement="bottom-right" />
         <div className="container">
           <div className="section-head section-head--split">
             <div>

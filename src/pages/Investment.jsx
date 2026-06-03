@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageBanner from '../components/PageBanner.jsx';
+import SectionDecor from '../components/SectionDecor.jsx';
 import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
 import { useCounter } from '../lib/scroll/useCounter.js';
@@ -230,6 +231,7 @@ export default function Investment() {
       />
 
       <section className="invest-paths-section page-section page-section--no-border">
+        <SectionDecor variant="rays" placement="top-right" />
         <div className="container">
           <div className="invest-paths reveal" ref={pathsRef}>
             {PATHS.map((p) => (
@@ -247,6 +249,7 @@ export default function Investment() {
       </section>
 
       <section id="invest" className="invest-section page-section">
+        <SectionDecor variant="rings" placement="top-left" />
         <div className="container">
           <div className="section-head section-head--split">
             <div>
@@ -288,6 +291,7 @@ export default function Investment() {
       </section>
 
       <section id="finance" className="finance-section page-section">
+        <SectionDecor variant="panel" placement="bottom-right" />
         <div className="container">
           <div className="section-head section-head--split reveal">
             <div>
@@ -340,6 +344,7 @@ export default function Investment() {
       </section>
 
       <section className="invest-faq page-section">
+        <SectionDecor variant="grid" placement="bottom-left" />
         <div className="container">
           <div className="section-head section-head--split reveal">
             <div>

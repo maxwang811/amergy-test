@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { allPosts, allCategories, formatPostDate } from '../lib/news.js';
+import SectionDecor from '../components/SectionDecor.jsx';
 import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
 import { useScrubHero } from '../lib/scroll/useScrubHero.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
@@ -97,6 +98,7 @@ export default function News() {
       </section>
 
       <section className="blog-news-list-content page-section page-section--no-border">
+        <SectionDecor variant="grid" placement="top-right" />
         <div className="container">
           <div className="news-layout">
             <aside className="news-sidebar">

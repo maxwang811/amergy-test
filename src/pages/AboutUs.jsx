@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import PageBanner from '../components/PageBanner.jsx';
+import SectionDecor from '../components/SectionDecor.jsx';
 import team from '../data/team.json';
 import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
@@ -96,6 +97,7 @@ export default function AboutUs() {
       />
 
       <section className="about-expertise page-section">
+        <SectionDecor variant="panel" placement="bottom-right" />
         <div className="container">
           <div className="expertise-grid">
             <div className="expertise-text reveal" ref={expertiseTextRef}>
@@ -151,6 +153,7 @@ export default function AboutUs() {
       </section>
 
       <section className="about-why page-section">
+        <SectionDecor variant="rings" placement="top-left" />
         <div className="container">
           <div className="section-head section-head--split reveal">
             <div>
@@ -178,6 +181,7 @@ export default function AboutUs() {
       </section>
 
       <section className="about-team-preview page-section">
+        <SectionDecor variant="rays" placement="top-right" />
         <div className="container">
           <div className="section-head section-head--split reveal">
             <div>

@@ -3,6 +3,7 @@ import { useSplitWords } from '../lib/scroll/useSplitWords.js';
 import { useRevealMix } from '../lib/scroll/useRevealMix.js';
 import { useDrawSVG } from '../lib/scroll/useDrawSVG.js';
 import { mergeRefs } from '../lib/scroll/mergeRefs.js';
+import SectionDecor from './SectionDecor.jsx';
 
 const PILLARS = [
   {
@@ -66,6 +67,7 @@ export default function WhatWeDo() {
 
   return (
     <section className="vertical-synthesis page-section">
+      <SectionDecor variant="rays" placement="top-right" />
       <div className="container">
         <div className="section-head section-head--split reveal">
           <div>

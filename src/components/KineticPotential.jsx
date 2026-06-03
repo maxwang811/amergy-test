@@ -2,6 +2,7 @@ import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
 import { useImageParallax } from '../lib/scroll/useImageParallax.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
 import { mergeRefs } from '../lib/scroll/mergeRefs.js';
+import SectionDecor from './SectionDecor.jsx';
 
 export default function KineticPotential() {
   const cardRef = useScrollReveal({ variant: 'clipReveal', distance: 0 });
@@ -12,6 +13,7 @@ export default function KineticPotential() {
 
   return (
     <section className="kinetic-potential">
+      <SectionDecor variant="rings" placement="top-left" />
       <div className="container">
         <article className="kinetic-card kinetic-card--breathe reveal" ref={cardRef}>
           <div className="kinetic-card__image-wrap" ref={imgWrapRef}>

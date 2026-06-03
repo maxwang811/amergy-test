@@ -1,5 +1,6 @@
 import PageBanner from '../components/PageBanner.jsx';
 import ContactForm from '../components/ContactForm.jsx';
+import SectionDecor from '../components/SectionDecor.jsx';
 import { useScrollReveal } from '../lib/scroll/useScrollReveal.js';
 import { useSplitWords } from '../lib/scroll/useSplitWords.js';
 import { mergeRefs } from '../lib/scroll/mergeRefs.js';
@@ -44,6 +45,7 @@ export default function ContactUs() {
       />
 
       <section className="contact-methods page-section page-section--no-border">
+        <SectionDecor variant="rays" placement="top-right" />
         <div className="container">
           <div className="contact-methods-grid reveal" ref={methodsRef}>
             {CONTACT_METHODS.map((m) => (
@@ -61,6 +63,7 @@ export default function ContactUs() {
       </section>
 
       <section className="contact-body page-section">
+        <SectionDecor variant="rings" placement="bottom-left" />
         <div className="container">
           <div className="contact-body-center">
             <div className="contact-form-card reveal" ref={formRef}>

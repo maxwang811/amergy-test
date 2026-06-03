@@ -4,6 +4,7 @@ import { useRevealMix } from '../lib/scroll/useRevealMix.js';
 import { useTiltCard } from '../lib/scroll/useTiltCard.js';
 import { useDrawSVG } from '../lib/scroll/useDrawSVG.js';
 import { mergeRefs } from '../lib/scroll/mergeRefs.js';
+import SectionDecor from './SectionDecor.jsx';
 
 const ICONS = {
   community: (
@@ -74,6 +75,7 @@ export default function BusinessCards() {
 
   return (
     <section className="business-verticals page-section">
+      <SectionDecor variant="grid" placement="bottom-left" />
       <div className="container">
         <div className="section-head section-head--split reveal">
           <div>

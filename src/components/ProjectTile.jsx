@@ -32,9 +32,6 @@ export default function ProjectTile({ project, index }) {
     location = parts.join(' ');
   }
 
-  const indexLabel =
-    typeof index === 'number' ? `[${String(index + 1).padStart(3, '0')}]` : null;
-
   const variant = VARIANTS[(index || 0) % VARIANTS.length];
   const revealRef = useScrollReveal({ variant, distance: 32 });
   const tiltRef = useTiltCard({ max: 4, scale: 1, glare: true });
@@ -50,7 +47,6 @@ export default function ProjectTile({ project, index }) {
       />
       <div className="project-card-body">
         <div className="project-card-meta-row">
-          {indexLabel && <span className="project-card-index">{indexLabel}</span>}
           <span className="project-card-category">
             {CATEGORY_LABEL[project.category] || project.category}
           </span>

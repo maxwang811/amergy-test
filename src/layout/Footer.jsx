@@ -39,7 +39,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-col footer-col-brand">
             <span className="footer-mark">
-              Amergy<span className="footer-mark-dot">.</span>Solar
+              Amergy
             </span>
             <p className="footer-tagline">
               Reliable energy, turnkey solutions, and real savings for the

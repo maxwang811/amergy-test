@@ -93,7 +93,7 @@ export default function Header() {
       <div className="site-header-inner">
         <NavLink to="/" className="brand" aria-label="Amergy Solar" onClick={closeMenu}>
           <span className="brand-wordmark">
-            AMERGY<span className="brand-dot">.</span>SOLAR
+            AMERGY
           </span>
         </NavLink>
 

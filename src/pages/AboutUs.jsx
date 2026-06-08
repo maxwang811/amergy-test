@@ -89,7 +89,7 @@ export default function AboutUs() {
     <main className="about-us-page">
       <PageBanner
         image="/images/hero/meet_main.png"
-        bgImage="/images/hero/about_hero.jpg"
+        bgImage="/images/hero/about_hero.png"
         title="Engineering the future"
         showImage={false}
         heroVariant="unmask"
